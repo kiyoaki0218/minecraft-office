@@ -2,11 +2,11 @@
 # 実行方法: /function corp_campus:setup_world
 
 # 建築・検証しやすいように天候・モブ湧き・時間進行を固定
-gamerule doDaylightCycle false
-gamerule doWeatherCycle false
-gamerule doMobSpawning false
-gamerule doTileDrops false
-gamerule keepInventory true
+gamerule advance_time false
+gamerule advance_weather false
+gamerule spawn_mobs false
+gamerule block_drops false
+gamerule keep_inventory true
 time set day
 weather clear
 
