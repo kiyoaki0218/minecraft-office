@@ -11,6 +11,7 @@ scoreboard objectives add cc_floor dummy {"text":"フロア","color":"gray"}
 scoreboard objectives add cc_room_id dummy {"text":"客室ID","color":"gray"}
 scoreboard objectives add cc_job_status dummy {"text":"業務状態","color":"gray"}
 scoreboard objectives add cc_log_seq dummy {"text":"ログ連番","color":"dark_gray"}
+scoreboard objectives add cc_door_cd dummy {"text":"警告間隔","color":"dark_gray"}
 
 # --- 2. プレイヤーの初期値（未設定のプレイヤーにだけ0を入れる。既存の値は変えない） ---
 scoreboard players add @a cc_role 0
@@ -19,6 +20,7 @@ scoreboard players add @a cc_jailed 0
 scoreboard players add @a cc_floor 0
 scoreboard players add @a cc_room_id 0
 scoreboard players add @a cc_job_status 0
+scoreboard players add @a cc_door_cd 0
 
 # --- 3. 全体共通の初期値（偽プレイヤー #global） ---
 scoreboard players set #global cc_alert 0

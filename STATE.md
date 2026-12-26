@@ -11,10 +11,10 @@
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
 | **現在のフェーズ** | Phase 2 進行中（Phase 0・1 完了） |
-| **直近で完了したStep** | **`Step 2-2`：コンビニPOSレジ決済（150 CR → 弁当）** |
-| **次に着手するStep** | **`Step 2-3`：自動ドア＆権限扉の簡易判定（cc_role）** |
-| **最新Gitコミット** | `feat: Step 2-2 convenience store POS checkout` |
-| **ワールド起動・動作状況** | Step 2-1（ICカード付与）はユーザーが受け取り確認済み。Step 2-2 は未確認（`/reload` 後、POSプレートに乗って確認） |
+| **直近で完了したStep** | **`Step 2-3`：自動ドア＆権限扉の簡易判定（cc_role + ICカード所持）** |
+| **次に着手するStep** | **`Step 2-4`：不法侵入警報 → 独房収監 → 監視室での解除ループ** |
+| **最新Gitコミット** | `feat: Step 2-3 automatic doors and role-based door check` |
+| **ワールド起動・動作状況** | Step 2-2（POS決済）はユーザーが動作確認済み（修正後）。Step 2-3 と POSのカード所持必須化は未確認 |
 
 ---
 
@@ -22,6 +22,13 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-26
+- **今回の追加（Step 2-3・POSカード必須化）**：
+  - `pos_buy.mcfunction`：メインハンドにICカード（`paper[custom_data~{cc_card:true}]`）が無いと買えない。カードなしは「ICカードをメインハンドに持ってください」、カードありで残高不足は従来の残高不足メッセージ。
+  - `door_tick.mcfunction`（`tick.mcfunction` から毎tick）：自動ドア（表玄関 `(40,65..67,11..13)`、コンビニ入口 `(45..47,65..67,8)`）はプレイヤーが近くにいる間だけ `light_blue_stained_glass` を空気に差し替え。
+  - 権限判定（メインハンドのICカード + `cc_role`、近くにいる間だけ開く）：中央ゲート `(44,65..66,10..14)` Guest以上、食堂ゲート `(49,65..66,11..13)` Employee以上、厨房扉1 `(52,65..66,5)` Service以上、厨房扉2 `(53,65..66,8)` Service以上、客室扉 `(45,72..73,14)` Hotel Guest以上、D棟接続扉 `(24,49..50,45..47)` Security以上。
+  - `door_deny.mcfunction`：権限なしで近づいたら低い音とアクションバー警告。`cc_door_cd`（新規スコアボード、`load` で作成）で40tickに1回だけ警告。
+  - ゲートは `polished_blackstone_wall` ⇄ `air`、鉄扉は `iron_door` の `open=true/false` を `setblock` で切替（近くに権限者がいなくなると閉じる）。
+  - **ゲーム内確認は未実施**。
 - **今回の追加（Step 2-2）**：
   - `pos_register.mcfunction`（`tick.mcfunction` から毎tick呼び出し）：POSプレート `(45..47, 65, 2)` に乗った瞬間を `cc_pos_ready` タグで検知し、`pos_buy` を実行（一度降りるまで再購入しない）。
   - `pos_buy.mcfunction`：`cc_credit` が150以上なら150減算、`#global cc_log_seq` を+1、`rabbit_stew`（`custom_data={cc_bento:true,price:150}`、表示名「コンビニ弁当」）を付与、`block.note_block.pling` 再生、アクションバーに残高を表示。不足時は `block.note_block.bass` と残高不足メッセージ。
@@ -62,7 +69,7 @@
   - 搬入・配膳の詰め物は最小限（1ブロック小物）。見た目の調整は Step 3-4 で実施。
   - ローカルに未pushのコミットがある（`8cca585`、`8884e7f`、Step 2-1 のコミット）。push はユーザーが `git push` で行う。
 - **次のAIへの1行指示**：
-  - `docs/corporate_campus_master_spec.md` の `Step 2-3`（表玄関・コンビニ入口の近接開閉と、中央ゲート/食堂/厨房/客室扉での `cc_role` 判定。`Guest`では厨房扉 `(52,65,5)` が開かず、`Service`で開く）だけを実装してください。
+  - `docs/corporate_campus_master_spec.md` の `Step 2-4`（立入禁止扉 `(56,65,19)` での `cc_role < 4` 侵入検知→`cc_alert=2`→60tick後に `(12,49,50)` へ転送して `cc_jailed=1`→監視室端末 `(16,57,48)` でリセットと独房扉 `(15,49,49)` 開錠）だけを実装してください。
 
 ---
 
