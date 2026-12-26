@@ -169,19 +169,20 @@ setblock 45 65 9 minecraft:dark_oak_slab[type=bottom]
 setblock 45 66 9 minecraft:lectern[facing=south]
 fill 51 65 9 51 69 9 minecraft:light_gray_concrete
 fill 64 65 9 64 69 9 minecraft:smooth_quartz
+# ※テーブル席の天面: 仕様書の spruce_carpet は存在しないブロックIDのため、同系色の brown_carpet で代用
 fill 40 65 10 40 69 10 minecraft:smooth_quartz
 fill 44 65 10 44 66 10 minecraft:polished_blackstone_wall
 fill 51 65 10 51 69 10 minecraft:light_gray_concrete
 setblock 54 65 10 minecraft:spruce_planks
-setblock 54 66 10 minecraft:spruce_carpet
+setblock 54 66 10 minecraft:brown_carpet
 setblock 55 65 10 minecraft:spruce_planks
-setblock 55 66 10 minecraft:spruce_carpet
+setblock 55 66 10 minecraft:brown_carpet
 setblock 58 65 10 minecraft:spruce_planks
-setblock 58 66 10 minecraft:spruce_carpet
+setblock 58 66 10 minecraft:brown_carpet
 setblock 59 65 10 minecraft:spruce_planks
-setblock 59 66 10 minecraft:spruce_carpet
+setblock 59 66 10 minecraft:brown_carpet
 setblock 62 65 10 minecraft:spruce_planks
-setblock 62 66 10 minecraft:spruce_carpet
+setblock 62 66 10 minecraft:brown_carpet
 fill 64 65 10 64 69 10 minecraft:smooth_quartz
 fill 40 65 11 40 67 11 minecraft:light_blue_stained_glass
 fill 40 68 11 40 69 11 minecraft:smooth_quartz
@@ -189,15 +190,15 @@ fill 44 65 11 44 66 11 minecraft:polished_blackstone_wall
 fill 49 65 11 49 66 11 minecraft:polished_blackstone_wall
 fill 51 65 11 51 69 11 minecraft:light_gray_concrete
 setblock 54 65 11 minecraft:spruce_planks
-setblock 54 66 11 minecraft:spruce_carpet
+setblock 54 66 11 minecraft:brown_carpet
 setblock 55 65 11 minecraft:spruce_planks
-setblock 55 66 11 minecraft:spruce_carpet
+setblock 55 66 11 minecraft:brown_carpet
 setblock 58 65 11 minecraft:spruce_planks
-setblock 58 66 11 minecraft:spruce_carpet
+setblock 58 66 11 minecraft:brown_carpet
 setblock 59 65 11 minecraft:spruce_planks
-setblock 59 66 11 minecraft:spruce_carpet
+setblock 59 66 11 minecraft:brown_carpet
 setblock 62 65 11 minecraft:spruce_planks
-setblock 62 66 11 minecraft:spruce_carpet
+setblock 62 66 11 minecraft:brown_carpet
 fill 64 65 11 64 69 11 minecraft:smooth_quartz
 fill 40 65 12 40 67 12 minecraft:light_blue_stained_glass
 fill 40 68 12 40 69 12 minecraft:smooth_quartz
@@ -211,29 +212,29 @@ fill 44 65 13 44 66 13 minecraft:polished_blackstone_wall
 fill 49 65 13 49 66 13 minecraft:polished_blackstone_wall
 fill 51 65 13 51 69 13 minecraft:light_gray_concrete
 setblock 54 65 13 minecraft:spruce_planks
-setblock 54 66 13 minecraft:spruce_carpet
+setblock 54 66 13 minecraft:brown_carpet
 setblock 55 65 13 minecraft:spruce_planks
-setblock 55 66 13 minecraft:spruce_carpet
+setblock 55 66 13 minecraft:brown_carpet
 setblock 58 65 13 minecraft:spruce_planks
-setblock 58 66 13 minecraft:spruce_carpet
+setblock 58 66 13 minecraft:brown_carpet
 setblock 59 65 13 minecraft:spruce_planks
-setblock 59 66 13 minecraft:spruce_carpet
+setblock 59 66 13 minecraft:brown_carpet
 setblock 62 65 13 minecraft:spruce_planks
-setblock 62 66 13 minecraft:spruce_carpet
+setblock 62 66 13 minecraft:brown_carpet
 fill 64 65 13 64 69 13 minecraft:smooth_quartz
 fill 40 65 14 40 69 14 minecraft:smooth_quartz
 fill 44 65 14 44 66 14 minecraft:polished_blackstone_wall
 fill 51 65 14 51 69 14 minecraft:light_gray_concrete
 setblock 54 65 14 minecraft:spruce_planks
-setblock 54 66 14 minecraft:spruce_carpet
+setblock 54 66 14 minecraft:brown_carpet
 setblock 55 65 14 minecraft:spruce_planks
-setblock 55 66 14 minecraft:spruce_carpet
+setblock 55 66 14 minecraft:brown_carpet
 setblock 58 65 14 minecraft:spruce_planks
-setblock 58 66 14 minecraft:spruce_carpet
+setblock 58 66 14 minecraft:brown_carpet
 setblock 59 65 14 minecraft:spruce_planks
-setblock 59 66 14 minecraft:spruce_carpet
+setblock 59 66 14 minecraft:brown_carpet
 setblock 62 65 14 minecraft:spruce_planks
-setblock 62 66 14 minecraft:spruce_carpet
+setblock 62 66 14 minecraft:brown_carpet
 fill 64 65 14 64 69 14 minecraft:smooth_quartz
 fill 40 65 15 40 69 15 minecraft:smooth_quartz
 fill 51 65 15 51 69 15 minecraft:light_gray_concrete
@@ -241,28 +242,28 @@ fill 64 65 15 64 69 15 minecraft:smooth_quartz
 fill 40 65 16 40 69 16 minecraft:smooth_quartz
 fill 51 65 16 51 69 16 minecraft:light_gray_concrete
 setblock 54 65 16 minecraft:spruce_planks
-setblock 54 66 16 minecraft:spruce_carpet
+setblock 54 66 16 minecraft:brown_carpet
 setblock 55 65 16 minecraft:spruce_planks
-setblock 55 66 16 minecraft:spruce_carpet
+setblock 55 66 16 minecraft:brown_carpet
 setblock 58 65 16 minecraft:spruce_planks
-setblock 58 66 16 minecraft:spruce_carpet
+setblock 58 66 16 minecraft:brown_carpet
 setblock 59 65 16 minecraft:spruce_planks
-setblock 59 66 16 minecraft:spruce_carpet
+setblock 59 66 16 minecraft:brown_carpet
 setblock 62 65 16 minecraft:spruce_planks
-setblock 62 66 16 minecraft:spruce_carpet
+setblock 62 66 16 minecraft:brown_carpet
 fill 64 65 16 64 69 16 minecraft:smooth_quartz
 fill 40 65 17 40 69 17 minecraft:smooth_quartz
 fill 51 65 17 51 69 17 minecraft:light_gray_concrete
 setblock 54 65 17 minecraft:spruce_planks
-setblock 54 66 17 minecraft:spruce_carpet
+setblock 54 66 17 minecraft:brown_carpet
 setblock 55 65 17 minecraft:spruce_planks
-setblock 55 66 17 minecraft:spruce_carpet
+setblock 55 66 17 minecraft:brown_carpet
 setblock 58 65 17 minecraft:spruce_planks
-setblock 58 66 17 minecraft:spruce_carpet
+setblock 58 66 17 minecraft:brown_carpet
 setblock 59 65 17 minecraft:spruce_planks
-setblock 59 66 17 minecraft:spruce_carpet
+setblock 59 66 17 minecraft:brown_carpet
 setblock 62 65 17 minecraft:spruce_planks
-setblock 62 66 17 minecraft:spruce_carpet
+setblock 62 66 17 minecraft:brown_carpet
 fill 64 65 17 64 69 17 minecraft:smooth_quartz
 fill 40 65 18 40 69 18 minecraft:smooth_quartz
 fill 51 65 18 51 69 18 minecraft:light_gray_concrete
