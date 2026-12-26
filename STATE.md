@@ -79,6 +79,7 @@
   - 2026-12-26：`setup_world` が `/function` の候補に出ない・無効な関数になる → 原因は 26.3 でゲームルール名がリネーム済みだったこと（1行でも解析エラーがあると関数ファイル全体が読み込まれない）。新名に修正し `/reload` で復旧。
   - 2026-12-26：`build_b1f` が `/function` の候補に出ない → ログで原因判明：`minecraft:spruce_carpet` は存在しないブロックID（カーペットは色名のみ、木材名は不可）。`minecraft:brown_carpet` へ全置換して修正。仕様書 `corporate_campus_mvp_spec.md` の記号 `J` の記載も `spruce_carpet` だが、正しくは色付きカーペット。
   - 全mcfunctionのブロックIDを実機 26.4.1 の jar（blockstates / loot_table/blocks）と照合済み：不明IDは上記のみ。
+  - 2026-12-26：ICカードのアイテム名が引用符付きのJSON文字列のまま表示された → `item_name='{"text":...}'` のJSON文字列形式は文字として扱われる。SNBTのコンポーネント `item_name={text:"...",color:"...",italic:false}` に修正（give_card_0..6 と pos_buy の弁当）。
   - 2026-12-26：POS決済が動かない → `pos_register` の `heavy_weighted_pressure_plate[powered=true]` が解析エラー（26.4 では `powered` プロパティが無い）。プロパティを外し、足元のブロック種類だけで判定するように修正。
   - 実機確認時に「発生場所 / 現象 / 再現手順」を追記する。
 
