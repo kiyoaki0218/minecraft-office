@@ -1,0 +1,15 @@
+# Obsidian（画面タブやレイアウトの個人設定）
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+
+# Excel を開いている時にできる一時ファイル
+~$*.xlsx
+
+# Windows / エディタ系
+Thumbs.db
+desktop.ini
+
+# 将来の Mod (Gradle / Fabric) ビルド生成物
+mod/build/
+mod/.gradle/
+mod/run/

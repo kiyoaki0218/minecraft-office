@@ -1,0 +1,71 @@
+# STATE.md — 現在の進捗・AI引き継ぎバトン
+
+> **運用ルール**：各AIは作業終了時に必ず「1. 現在地」と「2. 最新引き継ぎ」を上書き更新してください。  
+> 次に別のAIへバトンを渡すときは、**「まず `AGENTS.md` と `STATE.md` を読んで、記載された次のステップだけ進めてください」** と伝えればOKです。
+
+---
+
+## 1. 現在地
+
+| 項目 | 現在の状態 |
+| :--- | :--- |
+| **対象環境** | Minecraft Java **26.3** + **Fabric** |
+| **現在のフェーズ** | Phase 1 完了（Phase 0 完了） |
+| **直近で完了したStep** | **`Step 1-1`〜`1-4`：Phase 1（B棟1F・B棟2F・D棟B1F/B2F・L字裏廊下）** |
+| **次に着手するStep** | **`Step 2-1`：スコアボード初期化＆テスト用ICカード配布機能（`load.mcfunction` / `give_card`）** |
+| **最新Gitコミット** | `feat: Step 1-4 L-shaped service corridor and EV lower shaft` |
+| **ワールド起動・動作状況** | 建築mcfunction 4本を作成し、コマンドシミュレータで全動線を検証済み（ゲーム内実行は未実施） |
+
+---
+
+## 2. 最新引き継ぎ（AIが毎回更新）
+
+- **担当AI**：Freebuff
+- **更新日**：2026-12-26
+- **実施した内容**：
+  - Git リポジトリを初期化（`main`）し、`origin` = `https://github.com/kiyoaki0218/minecraft-office.git` を登録。Phase 0 を初期コミット、Phase 1 をステップごとにコミット。
+  - **Step 1-1** `build_b1f.mcfunction`：B棟1F（`X:40..64, Z:0..24, 床Y=64, 室内65..69, 天井70`）を Excel「B棟1F_Y64」の記号と1:1で生成（`/function corp_campus:build_b1f`）。
+  - **Step 1-2** `build_b2f.mcfunction`：B棟2F（`床Y=71, 室内72..76, 天井77`）を「B棟2F_Y71」どおり生成（`/function corp_campus:build_b2f`）。EVシャフトは1Fと同座標で貫通。
+  - **Step 1-3** `build_d_base.mcfunction`：D棟B1F監視室（`床Y=56`）とB2F牢屋（`床Y=48`）を生成。階段/保安EV（`X:10..12, Z:41..43`）は梯子シャフト `(11,49..60,42)` で往復可能（`/function corp_campus:build_d_base`）。
+  - **Step 1-4** `build_corridor.mcfunction`：B棟EV最下部（`Y=48..63`、`X:43..46, Z:21..24`）とL字裏サービス廊下（南下 `X:43..46, Z:25..48` / 西進 `X:25..46, Z:45..48`、幅4・天井高4、`Y=48..53`）を生成し、D棟東扉 `(24,49..50,45..47)` に直結（`/function corp_campus:build_corridor`）。
+- **変更・追加したファイル**：
+  - `datapack/corp_campus/data/corp_campus/function/build_b1f.mcfunction`
+  - `datapack/corp_campus/data/corp_campus/function/build_b2f.mcfunction`
+  - `datapack/corp_campus/data/corp_campus/function/build_d_base.mcfunction`
+  - `datapack/corp_campus/data/corp_campus/function/build_corridor.mcfunction`
+  - `STATE.md`
+- **完了判定の結果（静的検証 / コマンドシミュレータで確認）**：
+  - 1-1：表玄関 `(40,65,12)` からコンビニ・中央ゲート手前・食堂・厨房・警報扉（立入禁止区画内も可）・EV乗り場/EVカゴ内まで通行可能。
+  - 1-2：2F EV乗り場から客室扉 `(45,72,14)` 経由で客室内部・ベッド・デスクへ通行可能。西窓 `X=40, Z=3..11` は `tinted_glass`。将来区画（Z）には入れない。
+  - 1-3：B1F監視室 → 梯子シャフト → B2F北側廊下 → 牢屋前室/独房/取調室/監視ブースまで通行可能。独房ロック扉 `(15,49,49)`、鉄格子 `X=15`、ガラス窓 `(15..18,49..51,45)`、モニター壁、遠隔端末 `(16,57,48)` を配置。
+  - 1-4：EV最下部 `(44,49,22)` から廊下を通りD棟東扉・前室 `(23,49,46)` まで一直線に通行可能。
+  - **未実施**：Minecraft 実機での `/reload` と各 `function` 実行、目視確認（下記コマンドをユーザーが実行して確認）。
+- **設計図からの補正（4点。ゲーム内で位置を確認のこと）**：
+  1. B棟1F：厨房扉 `(52,5)` の前にあった `W` 壁 `(51,5)` を `Y=65..67` だけ開口。
+  2. B棟1F：警報扉 `(56,19)` の先 `(57,19)` が `S` 壁だったため `Y=65..67` を開口（扉 `A` は西向き）。
+  3. D棟B2F：シャフト前室 `(13,44)` が行き止まりのため、保安扉 `(14,49..50,44)` を追加。
+  4. D棟B2F：`Z=45` の壁が北側廊下と南側区画を分断していたため、保安扉 `(19,49..50,45)` を追加。
+- **未解決の課題・注意点**：
+  - 1F/2FのEVは各階床スラブがそのまま残る。EVの実際の上下移動は Phase 3 `Step 3-3`（Mod）で置換。
+  - ICゲート `C` は `polished_blackstone_wall` の仮置き（通行不可）。Phase 2 `Step 2-3` で権限判定に置換。
+  - 搬入・配膳の詰め物は最小限（1ブロック小物）。見た目の調整は Step 3-4 で実施。
+  - Git の `push` は認証が必要なため未実行。ユーザーが `git push -u origin main` を実行すること。
+- **次のAIへの1行指示**：
+  - `docs/corporate_campus_master_spec.md` 第4章に従い、`Step 2-1`（`load.mcfunction` で `cc_role`/`cc_credit`/`cc_alert`/`cc_jailed` 等を初期化し、ランク0〜6のICカードを配布する `give_card` 系コマンド）だけを実装してください。
+
+---
+
+## 3. 既知のバグ・要調整メモ
+
+- なし（実機確認時に「発生場所 / 現象 / 再現手順」を追記する）
+
+---
+
+## 4. ステップ履歴（最新を上に1行ずつ追記）
+
+| 日付 | Step | 担当AI | 結果 | ひとことメモ |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-26 | Step 1-1〜1-4 | Freebuff | 完了 | build_b1f / build_b2f / build_d_base / build_corridor 生成、静的動線検証すべてOK |
+| 2026-12-26 | Git初期設定 | Freebuff | 完了 | git init (main)・origin登録・Phase 0 / Phase 1 コミット（pushは未実行） |
+| 2026-12-26 | Step 0-1〜0-3 | Antigravity | 完了 | フォルダ構成・setup_world・mark_campus・RP骨格を作成 |
+| 2026-12-26 | 準備 | Gemini | 完了 | 全構想MD・Excel2冊・AGENTS.md・STATE.md 作成 |

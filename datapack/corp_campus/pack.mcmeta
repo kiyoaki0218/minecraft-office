@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "コネクテッド・キャンパス型 高層複合本社 DataPack (corp_campus) - Phase 0",
+    "pack_format": 61,
+    "supported_formats": [48, 120]
+  }
+}

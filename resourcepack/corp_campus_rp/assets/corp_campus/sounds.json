@@ -1,0 +1,30 @@
+{
+  "door.auto_open": {
+    "subtitle": "subtitles.corp_campus.door.auto_open",
+    "sounds": []
+  },
+  "door.auto_close": {
+    "subtitle": "subtitles.corp_campus.door.auto_close",
+    "sounds": []
+  },
+  "gate.auth_ok": {
+    "subtitle": "subtitles.corp_campus.gate.auth_ok",
+    "sounds": []
+  },
+  "gate.auth_deny": {
+    "subtitle": "subtitles.corp_campus.gate.auth_deny",
+    "sounds": []
+  },
+  "pos.checkout": {
+    "subtitle": "subtitles.corp_campus.pos.checkout",
+    "sounds": []
+  },
+  "ev.arrive": {
+    "subtitle": "subtitles.corp_campus.ev.arrive",
+    "sounds": []
+  },
+  "alarm.siren": {
+    "subtitle": "subtitles.corp_campus.alarm.siren",
+    "sounds": []
+  }
+}
