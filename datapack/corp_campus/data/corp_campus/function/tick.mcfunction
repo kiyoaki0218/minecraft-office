@@ -2,3 +2,6 @@
 # 建築・検証で暗いため常時暗視を付与（見た目用・パーティクル非表示）
 
 effect give @a minecraft:night_vision infinite 0 true
+
+# コンビニPOSレジ決済トリガー（Step 2-2）
+function corp_campus:pos_register

@@ -11,10 +11,10 @@
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
 | **現在のフェーズ** | Phase 2 進行中（Phase 0・1 完了） |
-| **直近で完了したStep** | **`Step 2-1`：スコアボード初期化＆テスト用ICカード配布機能（`load` / `give_card_0..6` / `status`）** |
-| **次に着手するStep** | **`Step 2-2`：コンビニPOSレジ決済処理（150 CR → 弁当）** |
-| **最新Gitコミット** | `feat: Step 2-1 scoreboard init and test IC cards` |
-| **ワールド起動・動作状況** | 実機 26.4.1 で `setup_world` / `build_b2f` / `build_d_base` / `build_corridor` の実行をログで確認。`build_b1f` は修正済みだが再実行は未確認。Step 2-1 と常時暗視は未確認 |
+| **直近で完了したStep** | **`Step 2-2`：コンビニPOSレジ決済（150 CR → 弁当）** |
+| **次に着手するStep** | **`Step 2-3`：自動ドア＆権限扉の簡易判定（cc_role）** |
+| **最新Gitコミット** | `feat: Step 2-2 convenience store POS checkout` |
+| **ワールド起動・動作状況** | Step 2-1（ICカード付与）はユーザーが受け取り確認済み。Step 2-2 は未確認（`/reload` 後、POSプレートに乗って確認） |
 
 ---
 
@@ -22,6 +22,10 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-26
+- **今回の追加（Step 2-2）**：
+  - `pos_register.mcfunction`（`tick.mcfunction` から毎tick呼び出し）：POSプレート `(45..47, 65, 2)` に乗った瞬間を `cc_pos_ready` タグで検知し、`pos_buy` を実行（一度降りるまで再購入しない）。
+  - `pos_buy.mcfunction`：`cc_credit` が150以上なら150減算、`#global cc_log_seq` を+1、`rabbit_stew`（`custom_data={cc_bento:true,price:150}`、表示名「コンビニ弁当」）を付与、`block.note_block.pling` 再生、アクションバーに残高を表示。不足時は `block.note_block.bass` と残高不足メッセージ。
+  - **ゲーム内確認は未実施**（`/reload` → POSプレート `(45..47,65,2)` に乗る）。
 - **今回の追加（Step 2-1・ユーザー依頼）**：
   - `tick.mcfunction` + `data/minecraft/tags/function/tick.json`：常時暗視（`effect give @a minecraft:night_vision infinite 0 true` を毎tick）。
   - `load.mcfunction`：9個のスコアボード（`cc_role` / `cc_credit` / `cc_alert` / `cc_jailed` / `cc_time_phase` / `cc_floor` / `cc_room_id` / `cc_job_status` / `cc_log_seq`）を作成。プレイヤーの未設定値を0で初期化、全体値は偽プレイヤー `#global`（`cc_alert` / `cc_time_phase` / `cc_log_seq`）。
@@ -58,7 +62,7 @@
   - 搬入・配膳の詰め物は最小限（1ブロック小物）。見た目の調整は Step 3-4 で実施。
   - ローカルに未pushのコミットがある（`8cca585`、`8884e7f`、Step 2-1 のコミット）。push はユーザーが `git push` で行う。
 - **次のAIへの1行指示**：
-  - `docs/corporate_campus_master_spec.md` の `Step 2-2`（コンビニPOSレジ `(45..47,65,2)` の感圧プレートで `cc_credit` を150消費し弁当を付与、残高不足は音とメッセージで弾く）だけを実装してください。
+  - `docs/corporate_campus_master_spec.md` の `Step 2-3`（表玄関・コンビニ入口の近接開閉と、中央ゲート/食堂/厨房/客室扉での `cc_role` 判定。`Guest`では厨房扉 `(52,65,5)` が開かず、`Service`で開く）だけを実装してください。
 
 ---
 
