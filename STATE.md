@@ -10,11 +10,11 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 1 完了（Phase 0 完了） |
-| **直近で完了したStep** | **`Step 1-1`〜`1-4`：Phase 1（B棟1F・B棟2F・D棟B1F/B2F・L字裏廊下）** |
-| **次に着手するStep** | **`Step 2-1`：スコアボード初期化＆テスト用ICカード配布機能（`load.mcfunction` / `give_card`）** |
-| **最新Gitコミット** | `feat: Step 1-4 L-shaped service corridor and EV lower shaft` |
-| **ワールド起動・動作状況** | 建築mcfunction 4本を作成し、コマンドシミュレータで全動線を検証済み（ゲーム内実行は未実施） |
+| **現在のフェーズ** | Phase 2 進行中（Phase 0・1 完了） |
+| **直近で完了したStep** | **`Step 2-1`：スコアボード初期化＆テスト用ICカード配布機能（`load` / `give_card_0..6` / `status`）** |
+| **次に着手するStep** | **`Step 2-2`：コンビニPOSレジ決済処理（150 CR → 弁当）** |
+| **最新Gitコミット** | `feat: Step 2-1 scoreboard init and test IC cards` |
+| **ワールド起動・動作状況** | 実機 26.4.1 で `setup_world` / `build_b2f` / `build_d_base` / `build_corridor` の実行をログで確認。`build_b1f` は修正済みだが再実行は未確認。Step 2-1 と常時暗視は未確認 |
 
 ---
 
@@ -22,7 +22,13 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-26
-- **実施した内容**：
+- **今回の追加（Step 2-1・ユーザー依頼）**：
+  - `tick.mcfunction` + `data/minecraft/tags/function/tick.json`：常時暗視（`effect give @a minecraft:night_vision infinite 0 true` を毎tick）。
+  - `load.mcfunction`：9個のスコアボード（`cc_role` / `cc_credit` / `cc_alert` / `cc_jailed` / `cc_time_phase` / `cc_floor` / `cc_room_id` / `cc_job_status` / `cc_log_seq`）を作成。プレイヤーの未設定値を0で初期化、全体値は偽プレイヤー `#global`（`cc_alert` / `cc_time_phase` / `cc_log_seq`）。
+  - `give_card_0`〜`give_card_6`：`/function corp_campus:give_card_<rank>` で `cc_role` 設定、`cc_credit=1000`、`cc_jailed=0`、`custom_data` 付き ICカード（paper）を付与し、アクションバーに表示。
+  - `status.mcfunction`：`/function corp_campus:status` で自分の rank / CR / jailed をアクションバー表示。
+  - **ゲーム内確認は未実施**（`/reload` 後、`/function corp_campus:give_card_2`、`/function corp_campus:status`、暗視が付くか）。
+- **実施した内容（Step 1-1〜1-4）**：
   - Git リポジトリを初期化（`main`）し、`origin` = `https://github.com/kiyoaki0218/minecraft-office.git` を登録。Phase 0 を初期コミット、Phase 1 をステップごとにコミット。
   - **Step 1-1** `build_b1f.mcfunction`：B棟1F（`X:40..64, Z:0..24, 床Y=64, 室内65..69, 天井70`）を Excel「B棟1F_Y64」の記号と1:1で生成（`/function corp_campus:build_b1f`）。
   - **Step 1-2** `build_b2f.mcfunction`：B棟2F（`床Y=71, 室内72..76, 天井77`）を「B棟2F_Y71」どおり生成（`/function corp_campus:build_b2f`）。EVシャフトは1Fと同座標で貫通。
@@ -50,9 +56,9 @@
   - 1F/2FのEVは各階床スラブがそのまま残る。EVの実際の上下移動は Phase 3 `Step 3-3`（Mod）で置換。
   - ICゲート `C` は `polished_blackstone_wall` の仮置き（通行不可）。Phase 2 `Step 2-3` で権限判定に置換。
   - 搬入・配膳の詰め物は最小限（1ブロック小物）。見た目の調整は Step 3-4 で実施。
-  - Git の `push` は認証が必要なため未実行。ユーザーが `git push -u origin main` を実行すること。
+  - ローカルに未pushのコミットがある（`8cca585`、`8884e7f`、Step 2-1 のコミット）。push はユーザーが `git push` で行う。
 - **次のAIへの1行指示**：
-  - `docs/corporate_campus_master_spec.md` 第4章に従い、`Step 2-1`（`load.mcfunction` で `cc_role`/`cc_credit`/`cc_alert`/`cc_jailed` 等を初期化し、ランク0〜6のICカードを配布する `give_card` 系コマンド）だけを実装してください。
+  - `docs/corporate_campus_master_spec.md` の `Step 2-2`（コンビニPOSレジ `(45..47,65,2)` の感圧プレートで `cc_credit` を150消費し弁当を付与、残高不足は音とメッセージで弾く）だけを実装してください。
 
 ---
 
