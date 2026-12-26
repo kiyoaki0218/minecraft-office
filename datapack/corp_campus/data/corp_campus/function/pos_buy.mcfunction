@@ -16,7 +16,7 @@ execute if entity @s[tag=cc_pos_card] if score @s cc_credit matches 150.. run ta
 # --- 購入成立: 150 CR 減算 + 弁当付与 + レジ音 ---
 execute if entity @s[tag=cc_pos_ok] run scoreboard players remove @s cc_credit 150
 execute if entity @s[tag=cc_pos_ok] run scoreboard players add #global cc_log_seq 1
-execute if entity @s[tag=cc_pos_ok] run give @s minecraft:rabbit_stew[minecraft:custom_data={cc_bento:true,price:150},minecraft:item_name='{"text":"コンビニ弁当","color":"gold","italic":false}'] 1
+execute if entity @s[tag=cc_pos_ok] run give @s minecraft:rabbit_stew[minecraft:custom_data={cc_bento:true,price:150},minecraft:item_name={text:"コンビニ弁当",color:"gold",italic:false}] 1
 execute if entity @s[tag=cc_pos_ok] run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.8
 execute if entity @s[tag=cc_pos_ok] run title @s actionbar [{"text":"[POS] ","color":"gold","bold":true},{"text":"弁当を購入しました（-150 CR / 残高 ","color":"green"},{"score":{"name":"@s","objective":"cc_credit"},"color":"yellow"},{"text":" CR）","color":"green"}]
 
