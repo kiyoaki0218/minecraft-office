@@ -162,7 +162,8 @@ def gen_jobs():
     for key, x, y, z, fn, label in PLATES:
         lines.append(f'execute as @a[tag=!cc_p_{key}] at @s unless block ~ ~ ~ {PLATE_BLOCK} run tag @s add cc_p_{key}')
     for key, x, y, z, fn, label in PLATES:
-        lines.append(f'execute as @a[tag=cc_p_{key}] at @s if block {x} {y} {z} {PLATE_BLOCK} run function corp_campus:job_{fn}')
+        # プレートのマスにいるプレイヤーだけを対象にする (固定座標の if block だけだと全世界のタグ持ちが反応する)
+        lines.append(f'execute as @a[x={x},y={y},z={z},dx=0,dy=0,dz=0,tag=cc_p_{key}] if block {x} {y} {z} {PLATE_BLOCK} run function corp_campus:job_{fn}')
     save('job_tick.mcfunction', lines)
 
     accept_help = [

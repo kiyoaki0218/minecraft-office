@@ -45,8 +45,8 @@ def main():
              '',
              '# 1. フロントのプレート (チェックイン / チェックアウト) の踏み直し防止',
              'execute as @a[tag=!cc_fd_ready] at @s unless block ~ ~ ~ ' + PLATE_LINE + ' run tag @s add cc_fd_ready',
-             f'execute as @a[tag=cc_fd_ready] at @s if block {CHECKIN[0]} {CHECKIN[1]} {CHECKIN[2]} {PLATE_LINE} run function corp_campus:hotel_checkin',
-             f'execute as @a[tag=cc_fd_ready] at @s if block {CHECKOUT[0]} {CHECKOUT[1]} {CHECKOUT[2]} {PLATE_LINE} run function corp_campus:hotel_checkout',
+             f'execute as @a[x={CHECKIN[0]},y={CHECKIN[1]},z={CHECKIN[2]},dx=0,dy=0,dz=0,tag=cc_fd_ready] if block {CHECKIN[0]} {CHECKIN[1]} {CHECKIN[2]} {PLATE_LINE} run function corp_campus:hotel_checkin',
+             f'execute as @a[x={CHECKOUT[0]},y={CHECKOUT[1]},z={CHECKOUT[2]},dx=0,dy=0,dz=0,tag=cc_fd_ready] if block {CHECKOUT[0]} {CHECKOUT[1]} {CHECKOUT[2]} {PLATE_LINE} run function corp_campus:hotel_checkout',
              '',
              '# 2. 客室扉の開閉判定',
              'function corp_campus:hotel_doors']
