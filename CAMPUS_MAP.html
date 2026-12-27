@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コネクテッド・キャンパス 現在地図＆機能ガイド</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#161d2e; --panel2:#1d263a; --line:#2c3852;
+    --text:#e7ecf5; --muted:#9aa8c2; --gold:#e8b94a; --cyan:#4fd1c5;
+    --green:#63d68a; --red:#f26d6d; --purple:#b18cff; --blue:#5aa9ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Yu Gothic UI","Meiryo",sans-serif;line-height:1.65}
+  header{padding:28px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#131a2b,#1a2238 55%,#141a2a)}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:.02em}
+  header h1 span{color:var(--gold)}
+  header p{margin:2px 0;color:var(--muted);font-size:14px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,20,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:6px 24px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:6px}
+  nav a:hover{color:var(--text);background:var(--panel2)}
+  main{padding:10px 0 60px}
+  section{margin:26px 0 34px}
+  h2{font-size:20px;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h2 small{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+  h3{font-size:15px;margin:16px 0 8px;color:var(--cyan)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);margin:1px 3px 1px 0;white-space:nowrap}
+  .tag.ok{color:var(--green);border-color:#2b5c3d;background:#15281d}
+  .tag.warn{color:var(--gold);border-color:#6a5320;background:#2a2312}
+  .tag.ng{color:var(--red);border-color:#6a2a2a;background:#2a1515}
+  .tag.plan{color:var(--blue);border-color:#26456e;background:#141f33}
+  .tag.sec{color:var(--purple);border-color:#4a3a75;background:#1e1830}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+  th{background:var(--panel2);color:var(--muted);font-weight:600;white-space:nowrap}
+  td code,p code,li code{font-family:Consolas,"Courier New",monospace;font-size:12px;background:#0c111c;border:1px solid #253049;border-radius:4px;padding:0 5px;color:#cfe0ff}
+  pre{background:#0c111c;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;font-size:12.5px;font-family:Consolas,"Courier New",monospace;color:#cfe0ff;margin:8px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:12px}
+  .mapsvg{width:100%;height:auto;background:#0c111c;border:1px solid var(--line);border-radius:10px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:8px 0 0}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--panel2);margin:2px 4px 2px 0}
+  .kv{display:grid;grid-template-columns:max-content 1fr;gap:2px 10px;font-size:13px}
+  .kv div:nth-child(odd){color:var(--muted)}
+  .feature{border-left:3px solid var(--cyan);padding:10px 12px;background:var(--panel);border-radius:0 8px 8px 0}
+  .feature h4{margin:0 0 4px;font-size:14px}
+  .feature .where{font-size:12px;color:var(--gold);margin-bottom:4px}
+  .feature p{margin:0;font-size:13px;color:var(--text)}
+  .floor{border-left:4px solid var(--line);padding:8px 12px;background:var(--panel);border-radius:0 8px 8px 0;margin:8px 0}
+  .floor.hotel{border-left-color:var(--gold)}
+  .floor.d{border-left-color:var(--red)}
+  .floor.mvp{border-left-color:var(--cyan)}
+  .floor .fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:4px}
+  .floor .fn{font-weight:700;font-size:14px}
+  .floor .fy{font-size:12px;color:var(--muted);font-family:Consolas,monospace}
+  .zone{font-size:12.5px;margin:2px 0;color:#dbe4f3}
+  .zone b{color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:16px 24px 30px;color:var(--muted);font-size:12px}
+  .note{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>コネクテッド・キャンパス <span>現在地図＆機能ガイド</span></h1>
+    <p>Minecraft Java 26.4.1 / Fabric ｜ 最終更新: 2026-12-27 ｜ Phase 4 実装済み・Phase 5 未着手</p>
+    <p>方角：北 = -Z / 南 = +Z / 西 = -X / 東 = +X ｜ 原点 (0, 64, 0) ｜ 敷地 X:-96..+95, Z:-96..+95</p>
+    <p class="small">※このファイルは追記用の概要シートです。各セクションを書き足して更新します。詳しい座標・調整事項は <code>docs/phase4_layout_plan.md</code>、進捗は <code>STATE.md</code> にあります。</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#status">実装状況</a>
+  <a href="#map">全体マップ</a>
+  <a href="#elevation">高さ（Y）</a>
+  <a href="#b-wing">B棟フロア</a>
+  <a href="#d-wing">D棟フロア</a>
+  <a href="#features">どこで何ができるか</a>
+  <a href="#systems">仕組み（権限・ホテル・時間）</a>
+  <a href="#jobs">業務クエスト</a>
+  <a href="#doors">ドア・カード一覧</a>
+  <a href="#commands">コマンド早見</a>
+  <a href="#next">未実装・次の予定</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============================================================ 実装状況 -->
+<section id="status">
+  <h2>実装状況 <small>完了フェーズと足元の状態</small></h2>
+  <div class="grid g4">
+    <div class="card"><div class="small muted">Phase 0〜1</div><b>環境・MVP建築</b><br><span class="tag ok">完了</span><div class="small muted">B棟1F/2F、D棟B1F/B2F、L字裏廊下</div></div>
+    <div class="card"><div class="small muted">Phase 2</div><b>基本ロジック</b><br><span class="tag ok">完了</span><div class="small muted">カード・POS・自動/権限ドア・警報と収監</div></div>
+    <div class="card"><div class="small muted">Phase 3</div><b>Mod最小機能</b><br><span class="tag ok">完了</span><div class="small muted">EVブロック、ICカードリーダー（Y48/56/64/71のみ）</div></div>
+    <div class="card"><div class="small muted">Phase 4</div><b>B/D棟フル拡張＋都市リズム</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機確認待ち</span><div class="small muted">B棟1F〜15F、D棟地上3階・地下拡張、時間帯、業務</div></div>
+  </div>
+  <div class="card small">
+    <b>いま建っている範囲</b>：B棟 <code>X40..88, Z-32..32</code> の <b>1F〜15F</b>（床Y=64〜152）／D棟 <code>X-24..24, Z40..72</code> の <b>B2F〜3F</b>（床Y=48/56/64/71/78、屋根84）／接続用の <b>L字裏サービス廊下</b>（Y=48〜53）。
+    <b>まだ無い範囲</b>：A棟、C棟、中央広場、B1Fプロムナード、B2Fサービスリング、B3F地下シャトル駅、スカイブリッジ（Phase 5）。
+  </div>
+</section>
+
+<!-- ============================================================ 全体マップ -->
+<section id="map">
+  <h2>全体マップ（平面・北が上） <small>1マス = 3px、範囲 X/Z -96..+95</small></h2>
+  <svg class="mapsvg" viewBox="0 0 600 600" role="img" aria-label="キャンパス全体平面図">
+    <defs>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M24 0H0V24" fill="none" stroke="#1a2438" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect x="12" y="12" width="576" height="576" fill="url(#grid)" stroke="#2c3852"/>
+    <!-- 予定地（Phase5） -->
+    <rect x="228" y="228" width="144" height="144" fill="#12203a" stroke="#3d5f9a" stroke-dasharray="6 4"/>
+    <text x="300" y="296" fill="#7fa5e0" font-size="13" text-anchor="middle">中央広場（予定）</text>
+    <text x="300" y="312" fill="#5b7bb0" font-size="10" text-anchor="middle">X/Z -24..24 ・ Y=64/地下56</text>
+    <rect x="204" y="36" width="192" height="144" fill="#12203a" stroke="#3d5f9a" stroke-dasharray="6 4"/>
+    <text x="300" y="104" fill="#7fa5e0" font-size="13" text-anchor="middle">A棟 本社タワー（予定）</text>
+    <text x="300" y="120" fill="#5b7bb0" font-size="10" text-anchor="middle">X-32..32 ・ Z-88..-40 ・ Y64..264</text>
+    <rect x="36" y="204" width="144" height="192" fill="#12203a" stroke="#3d5f9a" stroke-dasharray="6 4"/>
+    <text x="108" y="296" fill="#7fa5e0" font-size="13" text-anchor="middle">C棟 R&amp;D（予定）</text>
+    <text x="108" y="312" fill="#5b7bb0" font-size="10" text-anchor="middle">X-88..-40 ・ Z-32..32</text>
+    <!-- L字裏廊下 -->
+    <path d="M433 376 L433 440 L376 440" fill="none" stroke="#4fd1c5" stroke-width="7" stroke-linejoin="round" opacity=".85"/>
+    <text x="447" y="414" fill="#4fd1c5" font-size="10">L字裏廊下 (Y48)</text>
+    <!-- B棟 -->
+    <rect x="420" y="204" width="144" height="192" fill="#2a2414" stroke="#e8b94a" stroke-width="2"/>
+    <text x="492" y="292" fill="#ffe6a8" font-size="15" font-weight="700" text-anchor="middle">B棟</text>
+    <text x="492" y="310" fill="#d8b871" font-size="11" text-anchor="middle">商業・ホテル</text>
+    <text x="492" y="325" fill="#a58b52" font-size="10" text-anchor="middle">X40..88 / Z-32..32</text>
+    <text x="492" y="339" fill="#a58b52" font-size="10" text-anchor="middle">1F〜15F (Y64〜152)</text>
+    <!-- B棟入口・EV -->
+    <rect x="426" y="365" width="11" height="11" fill="#4fd1c5"/>
+    <text x="442" y="375" fill="#9ff0e6" font-size="10">EV (1F〜2Fのみ)</text>
+    <circle cx="417" cy="336" r="4" fill="#63d68a"/>
+    <text x="360" y="340" fill="#8fe8a9" font-size="9">1F表玄関</text>
+    <!-- D棟 -->
+    <rect x="228" y="420" width="144" height="96" fill="#2b1616" stroke="#f26d6d" stroke-width="2"/>
+    <text x="300" y="462" fill="#ffc9c9" font-size="15" font-weight="700" text-anchor="middle">D棟</text>
+    <text x="300" y="480" fill="#e8a1a1" font-size="11" text-anchor="middle">保安・防災・地下牢屋</text>
+    <text x="300" y="494" fill="#b87878" font-size="10" text-anchor="middle">X-24..24 / Z40..72 ・ B2F〜3F</text>
+    <circle cx="300" cy="417" r="4" fill="#63d68a"/>
+    <text x="310" y="414" fill="#8fe8a9" font-size="9">1F北玄関</text>
+    <!-- 予定の接続 -->
+    <line x1="396" y1="180" x2="420" y2="204" stroke="#3d5f9a" stroke-dasharray="4 4"/>
+    <line x1="180" y1="204" x2="204" y2="180" stroke="#3d5f9a" stroke-dasharray="4 4"/>
+    <line x1="396" y1="288" x2="420" y2="288" stroke="#3d5f9a" stroke-dasharray="4 4"/>
+    <text x="492" y="584" fill="#5b7bb0" font-size="10" text-anchor="middle">点線＝Phase 5 で建築予定（A棟・C棟・中央広場・スカイブリッジ）</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:#2a2414;border:1px solid #e8b94a"></i>B棟（建築済み）</span>
+    <span><i style="background:#2b1616;border:1px solid #f26d6d"></i>D棟（建築済み）</span>
+    <span><i style="background:#4fd1c5"></i>EV・裏廊下</span>
+    <span><i style="background:#12203a;border:1px dashed #3d5f9a"></i>Phase 5 予定地</span>
+  </div>
+  <div class="card small">
+    <b>つながり方</b>：B棟EV最下部 <code>(44,49,22)</code> → L字裏サービス廊下（Y48）→ D棟B2F東扉 <code>(24,49..50,45..47)</code>（Security以上＋カードで開く）。
+    D棟地下B1F・地上1F〜3Fへは階段室・梯子・脱出サイロで移動。D棟1F北玄関は屋外（中央広場側）に出るが、屋外はまだ建築していないため現状はB棟から地上で直接歩けない。
+  </div>
+</section>
+
+<!-- ============================================================ 高さ -->
+<section id="elevation">
+  <h2>高さ（Y）の全体図 <small>床面Y・1目盛 = 1ブロック相当</small></h2>
+  <svg class="mapsvg" viewBox="0 0 920 420" role="img" aria-label="建物の高さ方向の図">
+    <!-- 目盛り -->
+    <g stroke="#23304a" stroke-width="1" font-size="10" fill="#6f7f9c">
+      <line x1="70" y1="400" x2="860" y2="400"/><text x="60" y="404" text-anchor="end">Y40</text>
+      <line x1="70" y1="328" x2="860" y2="328"/><text x="60" y="332" text-anchor="end">Y64</text>
+      <line x1="70" y1="256" x2="860" y2="256"/><text x="60" y="260" text-anchor="end">Y88</text>
+      <line x1="70" y1="184" x2="860" y2="184"/><text x="60" y="188" text-anchor="end">Y112</text>
+      <line x1="70" y1="112" x2="860" y2="112"/><text x="60" y="116" text-anchor="end">Y136</text>
+      <line x1="70" y1="40"  x2="860" y2="40"/><text x="60" y="44" text-anchor="end">Y160</text>
+    </g>
+    <!-- B棟 (x=140..360) -->
+    <text x="250" y="28" fill="#e8b94a" font-size="13" font-weight="700" text-anchor="middle">B棟（床Y）</text>
+    <rect x="140" y="304" width="220" height="24" fill="#3a2e19" stroke="#e8b94a"/>
+    <text x="250" y="320" fill="#ffe6a8" font-size="10" text-anchor="middle">1F Y64 ・ 2F Y71（7ピッチ）</text>
+    <rect x="140" y="280" width="220" height="24" fill="#33291a" stroke="#e8b94a"/>
+    <text x="250" y="296" fill="#ffe6a8" font-size="10" text-anchor="middle">3F Y78 ・ 4F Y85（7ピッチ・天井91）</text>
+    <rect x="140" y="172" width="220" height="108" fill="#3f321c" stroke="#e8b94a"/>
+    <text x="250" y="200" fill="#ffe6a8" font-size="11" text-anchor="middle">5F Y92 〜 13F Y140（6ピッチ・ホテル）</text>
+    <text x="250" y="218" fill="#d8b871" font-size="10" text-anchor="middle">5F=92, 6F=98, 7F=104, 8F=110, 9F=116</text>
+    <text x="250" y="234" fill="#d8b871" font-size="10" text-anchor="middle">10F=122, 11F=128, 12F=134, 13F=140</text>
+    <rect x="140" y="138" width="220" height="34" fill="#33291a" stroke="#e8b94a"/>
+    <text x="250" y="159" fill="#ffe6a8" font-size="11" text-anchor="middle">14F Y146 温浴スパ（天井151）</text>
+    <rect x="140" y="84" width="220" height="54" fill="#3f321c" stroke="#e8b94a"/>
+    <text x="250" y="106" fill="#ffe6a8" font-size="11" text-anchor="middle">15F Y152 展望レストラン</text>
+    <text x="250" y="123" fill="#d8b871" font-size="10" text-anchor="middle">室内153..157 ・ 天井158 ・ 屋根159..160</text>
+    <text x="250" y="346" fill="#8f7b4e" font-size="10" text-anchor="middle">※B棟の地下フロアはまだ無し（B1F/B2FはD棟のみ）</text>
+    <!-- D棟 (x=520..740) -->
+    <text x="630" y="28" fill="#f26d6d" font-size="13" font-weight="700" text-anchor="middle">D棟（床Y）</text>
+    <rect x="520" y="376" width="220" height="24" fill="#2b1616" stroke="#f26d6d"/>
+    <text x="630" y="392" fill="#ffc9c9" font-size="11" text-anchor="middle">B2F Y48（拘留コア・独房/集団房）</text>
+    <rect x="520" y="352" width="220" height="24" fill="#351b1b" stroke="#f26d6d"/>
+    <text x="630" y="368" fill="#ffc9c9" font-size="11" text-anchor="middle">B1F Y56（保安ホール・監視室）</text>
+    <rect x="520" y="304" width="220" height="24" fill="#3a1d1d" stroke="#f26d6d"/>
+    <text x="630" y="320" fill="#ffc9c9" font-size="11" text-anchor="middle">1F Y64（防災センター受付）</text>
+    <rect x="520" y="280" width="220" height="24" fill="#3a1d1d" stroke="#f26d6d"/>
+    <text x="630" y="296" fill="#ffc9c9" font-size="11" text-anchor="middle">2F Y71（防災指令室）</text>
+    <rect x="520" y="256" width="220" height="24" fill="#3a1d1d" stroke="#f26d6d"/>
+    <text x="630" y="272" fill="#ffc9c9" font-size="11" text-anchor="middle">3F Y78（備蓄・研修・機械室）</text>
+    <line x1="520" y1="238" x2="740" y2="238" stroke="#f26d6d" stroke-width="2"/>
+    <text x="750" y="242" fill="#e8a1a1" font-size="10">屋根 Y84</text>
+    <!-- EV shaft -->
+    <rect x="392" y="304" width="60" height="72" fill="#132e2c" stroke="#4fd1c5"/>
+    <text x="422" y="290" fill="#9ff0e6" font-size="10" text-anchor="middle">EVシャフト</text>
+    <text x="422" y="340" fill="#9ff0e6" font-size="10" text-anchor="middle">Y48/56</text>
+    <text x="422" y="354" fill="#9ff0e6" font-size="10" text-anchor="middle">64/71</text>
+    <text x="422" y="370" fill="#5aa9ff" font-size="9" text-anchor="middle">※2Fまで</text>
+    <!-- スカイブリッジ予定 -->
+    <line x1="140" y1="292" x2="70" y2="292" stroke="#3d5f9a" stroke-dasharray="4 4" opacity="0"/>
+    <text x="790" y="120" fill="#5b7bb0" font-size="10">予定：スカイブリッジ Y100</text>
+    <line x1="740" y1="220" x2="780" y2="116" stroke="#3d5f9a" stroke-dasharray="3 3" opacity=".6"/>
+  </svg>
+  <div class="note">1F〜4Fは7ピッチ（室内高5・天井スラブあり）、5F〜15Fは6ピッチ（室内高4、15Fのみ室内高5）。B棟1F〜2Fは地上、B棟の地下フロアは未建築（B1F/B2FはD棟のみ）。</div>
+</section>
+
+<!-- ============================================================ B棟 -->
+<section id="b-wing">
+  <h2>B棟 フロア詳細 <small>X40..88 / Z-32..32 ・ 床Y=64〜152</small></h2>
+
+  <div class="floor mvp">
+    <div class="fh"><span class="fn">1F</span><span class="fy">床Y=64 ／ 室内65..69 ／ 天井70</span><span class="tag mvp">商業・コンビニ・食堂</span></div>
+    <div class="zone"><b>MVP区画 X40..64, Z0..24</b>：表玄関（自動ドア <code>(40,65..67,11..13)</code>）／24hコンビニ（POSレジプレート <code>45..47,65,2</code>・150CRで弁当）／社員食堂・3系統厨房①／中央ICゲート <code>(44,65..66,10..14)</code>・食堂ゲート <code>(49,65..66,11..13)</code>／厨房扉 <code>(52,65..66,5)</code> <code>(53,65..66,8)</code>／立入禁止区画 <code>(56,65,19)</code>（警報→60tick後収監）</div>
+    <div class="zone"><b>北側 X41..87, Z-31..-1</b>：厨房② <code>X41..51</code>（業務プレート 44,65,-22）／厨房③ <code>X53..63</code>／カフェ＆ベーカリー <code>X65..77</code>（受注 73,65,-27・配膳 70,65,-10）／倉庫 <code>X84..87, Z-20..-6</code>／北廊下 <code>Z-4..-1</code>／東通路 <code>X79..82</code></div>
+    <div class="zone"><b>東側 X65..88, Z0..24</b>：東廊下 <code>X65..68</code>／売店・ドラッグストア <code>X70..87, Z1..10</code>／書店・雑貨 <code>X70..87, Z12..23</code></div>
+    <div class="zone"><b>南側 X40..88, Z25..32</b>：南廊下 <code>Z25..26</code>（東廊下から壁Z=24の開口 X65..68 で接続）／配送・荷捌きセンター <code>X41..54, Z28..31</code>／売店バックヤード <code>X56..68</code>／書店倉庫・事務所 <code>X70..87</code></div>
+    <div class="zone"><b>階段室</b>：<code>X84..87, Z-31..-22</code>（西壁X=83の扉は奇数列の南踊り場 Z-23..-22）。</div>
+  </div>
+
+  <div class="floor">
+    <div class="fh"><span class="fn">2F</span><span class="fy">床Y=71 ／ 室内72..76 ／ 天井77</span><span class="tag">商業・クリニック</span></div>
+    <div class="zone"><b>MVP区画</b>：テスト客室 <code>X40..54, Z0..14</code>（扉 <code>(45,72..73,14)</code> Hotel Guest以上）／EVロビー。</div>
+    <div class="zone"><b>北側</b>：医務室 <code>X41..55</code>／書店・雑貨2F <code>X57..67</code>／カフェ2F席 <code>X69..77</code>／倉庫・清掃控室 <code>X84..87</code>（業務プレート 85,72,-12 納品）</div>
+    <div class="zone"><b>東側</b>：ATM＆両替所 <code>X70..87, Z1..11</code>／クリーニング受付 <code>X70..87, Z13..23</code></div>
+    <div class="zone"><b>南側</b>：従業員休憩室 <code>X41..54, Z28..31</code>／印刷・コピー室 <code>X56..68</code>／クリーニング倉庫 <code>X70..87</code></div>
+  </div>
+
+  <div class="floor">
+    <div class="fh"><span class="fn">3F</span><span class="fy">床Y=78 ／ 室内79..83 ／ 天井84</span><span class="tag">福利厚生</span></div>
+    <div class="zone"><b>中央</b>：フィットネスジム <code>X46..65, Z-19..19</code>／更衣室・ロッカー <code>X67..77</code></div>
+    <div class="zone"><b>北側</b>：ランドリー <code>X41..51, Z-31..-26</code>／リネン室 <code>X53..63</code>／備蓄・清掃庫 <code>X65..77</code></div>
+    <div class="zone"><b>南側</b>：ラウンジ <code>X41..53, Z26..31</code>／自販機コーナー <code>X55..65</code>／トイレ <code>67..77</code>／<b>東</b>：仮眠ポッド8室 <code>X84..87, Z-20..31</code></div>
+  </div>
+
+  <div class="floor">
+    <div class="fh"><span class="fn">4F</span><span class="fy">床Y=85 ／ 室内86..90 ／ 天井91</span><span class="tag">社員レジデンス</span></div>
+    <div class="zone"><b>中央</b>：社員レジデンス10室（廊下 <code>Z-2..1</code>、北5室・南5室）</div>
+    <div class="zone"><b>北側</b>：シャワー室 <code>X41..51</code>／ランドリー <code>X53..63</code>／リネン室 <code>X65..77</code></div>
+    <div class="zone"><b>南側</b>：ラウンジ <code>X41..53</code>／共用キッチン <code>X55..65</code>／倉庫 <code>X67..77</code>／<b>東</b>：社員個室8室 <code>X84..87</code></div>
+  </div>
+
+  <h3>ホテルフロア（5F〜13F）</h3>
+  <div class="floor hotel">
+    <div class="fh"><span class="fn">5F</span><span class="fy">床Y=92 ／ 室内93..96 ／ 天井97</span><span class="tag warn">フロントロビー＋スイート6室</span></div>
+    <div class="zone"><b>中央区画＝フロントロビー</b>：受付カウンター <code>Z=-8, X58..68</code>／<b>チェックインプレート</b> <code>(64,93,-5)</code>／<b>チェックアウトプレート</b> <code>(62,93,-5)</code>／待合ラウンジ（西側）／荷物置き場（北東）</div>
+    <div class="zone"><b>客室</b>：501〜503（北スイート）／504〜506（南スイート）</div>
+    <div class="zone"><b>共通</b>：外周廊下（北 Z-24..-21 / 南 Z21..24 / 西 X41..44 / 東 X79..82）／東サービス帯 <code>X84..87, Z-20..31</code>（リネン室・売店/製氷）／階段室</div>
+  </div>
+  <div class="floor hotel">
+    <div class="fh"><span class="fn">6F〜13F</span><span class="fy">床Y=98 / 104 / 110 / 116 / 122 / 128 / 134 / 140</span><span class="tag warn">客室12室／階（計96室）</span></div>
+    <div class="zone"><b>部屋番号</b>：&lt;階&gt;01〜03 北スイート／04〜06 南スイート／07〜09 中央北スタンダード／10〜12 中央南スタンダード</div>
+    <div class="zone"><b>客室扉</b>：<code>iron_door</code>。部屋ID一致＋Hotel Guest以上＋ICカードで開閉（自動で閉まる）。内装：ベッド2台・チェスト・書見台・テーブル</div>
+    <div class="zone"><b>合計</b>：B棟ホテルは <b>102室</b>（5F 6室＋6F〜13F 96室）</div>
+  </div>
+
+  <h3>特殊フロア（14F・15F）</h3>
+  <div class="floor hotel">
+    <div class="fh"><span class="fn">14F</span><span class="fy">床Y=146 ／ 室内147..150 ／ 天井151</span><span class="tag warn">温浴スパ</span></div>
+    <div class="zone"><b>中央</b>：大浴場 <code>X46..65</code>（湯船 X49..62, Z-10..10）／サウナ <code>X67..77, Z-19..-1</code>／リラクゼーション <code>X67..77, Z1..19</code></div>
+    <div class="zone"><b>北側</b>：受付／脱衣所A／脱衣所B　<b>南側</b>：休憩ラウンジ／水風呂・シャワー／展望ラウンジ　<b>東</b>：タオル・リネン／ドリンク自販機</div>
+  </div>
+  <div class="floor hotel">
+    <div class="fh"><span class="fn">15F</span><span class="fy">床Y=152 ／ 室内153..157（高5）／ 天井158 ／ 屋根159..160</span><span class="tag warn">展望レストラン＆バー</span></div>
+    <div class="zone"><b>中央</b>：展望レストラン（バーカウンター Z=12..13 X58..70／厨房カウンター Z=-12 X58..70／テーブル席）</div>
+    <div class="zone"><b>北側</b>：レストラン厨房 <code>X41..51</code>／VIP個室 <code>X53..63</code>／バーラウンジ <code>X65..77</code>　<b>南側</b>：待合ラウンジ／個室ダイニング／バックヤード</div>
+    <div class="zone"><b>東</b>：サービス帯（売店・自販機）</div>
+  </div>
+</section>
+
+<!-- ============================================================ D棟 -->
+<section id="d-wing">
+  <h2>D棟 フロア詳細 <small>X-24..24 / Z40..72 ・ 地上1F〜3F＋地下B1F/B2F</small></h2>
+
+  <div class="floor d">
+    <div class="fh"><span class="fn">地上 1F</span><span class="fy">床Y=64 ／ 室内65..69 ／ 天井70</span><span class="tag">総合防災センター</span></div>
+    <div class="zone"><b>北玄関</b>：<code>Z=40, X-2..1</code>（屋外・中央広場側へ）／<b>受付ロビー・総合防災センター展示</b> <code>X-18..18, Z46..55</code></div>
+    <div class="zone"><b>南側3室</b>（南廊下Z=68..71から）警備詰所 <code>X-18..-8</code>（扉 X=-13, Z=67。業務受注プレート <code>(-12,65,61)</code>）／更衣室 <code>X-6..2</code>／法務・内部監査分室 <code>X4..18</code></div>
+    <div class="zone"><b>階段室</b> <code>X15..18, Z57..66</code>（東壁X=19の扉、奇数階は南踊り場 Z65..66）</div>
+  </div>
+  <div class="floor d">
+    <div class="fh"><span class="fn">地上 2F</span><span class="fy">床Y=71 ／ 室内72..76 ／ 天井77</span><span class="tag">防災指令・会議</span></div>
+    <div class="zone"><b>北側</b>：防災指令室 <code>X-18..-4</code>（北扉 Z=45 X-11..-10）／会議室 <code>X-2..18</code>（北扉 X8..9）</div>
+    <div class="zone"><b>南側</b>：防災本部事務室 <code>X-18..-4</code>（扉 X=-11, Z=67）／内部監査室 <code>X-2..18</code>（扉 X=6, Z=67）</div>
+  </div>
+  <div class="floor d">
+    <div class="fh"><span class="fn">地上 3F</span><span class="fy">床Y=78 ／ 室内79..83 ／ 天井84 ／ 屋根84</span><span class="tag">備蓄・研修・機械</span></div>
+    <div class="zone"><b>北側</b>：防災備蓄倉庫 <code>X-18..-4</code>／研修・訓練室 <code>X-2..18</code></div>
+    <div class="zone"><b>南側</b>：資機材庫（扉 X=-11, Z=67）／機械室（扉 X=6, Z=67）</div>
+  </div>
+  <div class="floor d">
+    <div class="fh"><span class="fn">地下 B1F</span><span class="fy">床Y=56 ／ 室内57..61 ／ 天井62</span><span class="tag">保安司令室・留置</span></div>
+    <div class="zone"><b>既存MVP</b> <code>X8..24, Z40..56</code>：監視室・遠隔ロック端末 <code>(16,57,48)</code>（近づくと収監解除）・業務完了プレート <code>(20,57,50)</code>。既存B1Fと新規拡張は <code>X=8, Z47..48</code> の開口で接続。</div>
+    <div class="zone"><b>拡張</b> <code>X-24..24, Z40..72</code>：保安ホール（北側）／東側区画／南帯6室 <code>Z62..71</code>（留置管理室・証拠品検査室・職員休憩室・会議室・通信設備室・防災備蓄庫A）</div>
+    <div class="zone"><b>1Fへの梯子シャフト</b> <code>X10..12, Z41..43</code>（梯子 <code>(11,62..64,42)</code>、1Fの囲いは <code>Y65..69</code>）</div>
+  </div>
+  <div class="floor d">
+    <div class="fh"><span class="fn">地下 B2F</span><span class="fy">床Y=48 ／ 室内49..53 ／ 天井54</span><span class="tag">拘留コア・独房</span></div>
+    <div class="zone"><b>既存MVP</b> <code>X8..24, Z40..56</code>：牢屋・独房A・取調室など。警報で収監されたプレイヤーはここ <code>(12.5,49,50.5)</code> 付近へ転送。東扉 <code>(24,49..50,45..47)</code>（Security以上）で裏廊下へ。新規拡張とは <code>X=8, Z41..42</code> の開口で接続。</div>
+    <div class="zone"><b>北帯</b>（壁Z=45、鉄扉あり）：集団房 <code>X-23..-15</code>／独房B <code>-14..-9</code>／独房C <code>-8..-3</code>／独房D <code>-2..2</code></div>
+    <div class="zone"><b>南帯</b>（壁Z=61）：保安前室・証拠保管庫（鉄扉）・独房E（鉄扉）・機械室・予備房（鉄扉）・予備倉庫</div>
+    <div class="zone"><b>非常用脱出サイロ</b>：<code>X-23..-19, Z68..71</code>（Y49..69を貫通）。B2F→B1F→1Fの縦梯子。各階の出口は北壁 <code>Z=67, X-21..-20</code>（1Fは西廊下へ）</div>
+    <div class="zone"><b>鉄扉7か所</b>（集団房・独房B/C/D・証拠保管庫・独房E・予備房）は Security以上＋ICカードで開閉</div>
+  </div>
+</section>
+
+<!-- ============================================================ 機能 -->
+<section id="features">
+  <h2>どこで何ができるか <small>機能別ガイド</small></h2>
+  <div class="grid g2">
+    <div class="feature">
+      <h4>コンビニ・POSレジ購入</h4>
+      <div class="where">B棟1F コンビニ（MVP区画）／プレート (45..47, 65, 2)</div>
+      <p>ICカードをメインハンドに持ってプレートに乗ると <b>150 CR</b> で「コンビニ弁当」を購入。残高不足・カードなしは音とメッセージで通知。一度降りるまで再購入しない。</p>
+    </div>
+    <div class="feature">
+      <h4>ホテル チェックイン／アウト</h4>
+      <div class="where">B棟5F フロントロビー／IN (64,93,-5) ・ OUT (62,93,-5)</div>
+      <p>Hotel Guest（rank 3）以上＋ICカードで、空室のうち一番若い番号を1室割り当て。チェックアウトで部屋を解放。部屋の鍵はカード＋割当部屋IDで判定（客室扉は自動で開閉）。</p>
+    </div>
+    <div class="feature">
+      <h4>宿泊・プール・サウナ・レストラン</h4>
+      <div class="where">B棟6F〜13F 客室 ／ 14F 温浴スパ ／ 15F 展望レストラン＆バー</div>
+      <p>6F〜13Fは各階12室（スイート6・スタンダード6）。14Fは大浴場・サウナ・リラクゼーション・水風呂、15Fは展望レストラン・VIP個室・バーラウンジ。どちらも階段室から。</p>
+    </div>
+    <div class="feature">
+      <h4>業務クエスト（3種）</h4>
+      <div class="where">プレート9か所（B棟・D棟）／案内は /function corp_campus:jobs</div>
+      <p>Employee以上＋ICカードで受注プレートに乗る。調理・配膳 300 CR／物流運搬 350 CR／警備巡回 400 CR。順番どおりにプレートを踏むと完了。</p>
+    </div>
+    <div class="feature">
+      <h4>時間帯サイクルと照明</h4>
+      <div class="where">全棟廊下の照明420灯／5分ごとに自動で変化</div>
+      <p>朝→昼→夜→深夜→朝（1周20分）。昼と深夜は公共廊下の照明が消灯（消灯中は廊下が少し暗くなる）。<code>time_set_0〜3,9</code> で手動切替、9は非常事態。</p>
+    </div>
+    <div class="feature">
+      <h4>権限ゲート・自動ドア</h4>
+      <div class="where">B棟1F中央ゲート・食堂ゲート・厨房扉／B棟2Fテスト客室／D棟保安扉</div>
+      <p>ICカードをメインハンドに持つと、rankに応じてゲートや鉄扉が開く。表玄関とコンビニ入口は誰でも通れる自動ドア。権限不足は低い音とメッセージ（40tickに1回）。</p>
+    </div>
+    <div class="feature">
+      <h4>不法侵入 → 警報 → 収監 → 解除</h4>
+      <div class="where">B棟1F 立入禁止区画 (56,65,19) → D棟B2F独房 → D棟B1F監視室 (16,57,48)</div>
+      <p>Guest〜Hotel Guest（rank 3以下）が立入禁止区画に入ると警報（alert=2）。60tick後にD棟B2Fの独房へ転送され jailed=1。監視室端末に近づくか <code>/function corp_campus:security_reset</code> で解除。</p>
+    </div>
+    <div class="feature">
+      <h4>エレベーター（Mod）</h4>
+      <div class="where">B棟EVシャフト X43..46, Z21..24（Y48/56/64/71）</div>
+      <p><code>corp_campus:elevator_block</code> を右クリックで上階、スニーク右クリックで下階へ。今は B2F・B1F・1F・2F の4階のみ対応。3F以上（ホテル含む）は階段室を使う。</p>
+    </div>
+    <div class="feature">
+      <h4>ICカードリーダー（Mod）</h4>
+      <div class="where">corp_campus:ic_card_reader</div>
+      <p>設置したリーダーにICカードを使うと rank を判定して成功/失敗の音とレッドストーン出力（40tick）。スニーク＋空手右クリックで必要 rank を変更。</p>
+    </div>
+    <div class="feature">
+      <h4>状態確認・カード発行</h4>
+      <div class="where">チャットからコマンド</div>
+      <p><code>/function corp_campus:give_card_0〜6</code> で rank 付きICカードと残高1000 CRを付与。 <code>/function corp_campus:status</code> で rank／CR／部屋／業務／時間帯／jailed を表示。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 仕組み -->
+<section id="systems">
+  <h2>仕組み <small>権限・ICカード・ホテル・時間帯</small></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>権限ランク（cc_role）</h3>
+      <table>
+        <tr><th>値</th><th>名前</th><th>主にできること</th></tr>
+        <tr><td>0</td><td>Guest</td><td>表玄関・コンビニ・中央ゲート（カード必要）</td></tr>
+        <tr><td>1</td><td>Employee</td><td>食堂ゲート、業務クエスト受注</td></tr>
+        <tr><td>2</td><td>Service</td><td>厨房扉（52,65..66,5 / 53,65..66,8）</td></tr>
+        <tr><td>3</td><td>Hotel Guest</td><td>客室扉（自分の部屋のみ）、ホテル受付、B2Fテスト客室</td></tr>
+        <tr><td>4</td><td>Security</td><td>D棟接続扉・D棟新設保安扉7か所</td></tr>
+        <tr><td>5</td><td>Executive</td><td>（将来）役員フロアなど</td></tr>
+        <tr><td>6</td><td>Master</td><td>全権限（テスト用）</td></tr>
+      </table>
+      <div class="note">ICカードは <code>paper[custom_data~{cc_card:true}]</code>。メインハンドに持つと有効。</div>
+    </div>
+    <div class="card">
+      <h3>ホテル予約（cc_room_id）</h3>
+      <div class="kv">
+        <div>プレイヤーの値</div><div>割り当てられた部屋番号（0=なし）</div>
+        <div>偽プレイヤー</div><div><code>#room501</code>〜<code>#room1312</code>（0=空室 / 1=使用中）</div>
+        <div>初期化</div><div><code>#hotel_init</code> が未設定のとき <code>hotel_init</code> を1回だけ実行</div>
+        <div>割当順</div><div>501→506→601→…→1312 の若い番号から</div>
+        <div>鍵判定</div><div>部屋ID一致＋rank 3以上＋カード所持で鉄扉が開く。離れると閉じる</div>
+      </div>
+      <div class="note">チェックアウトしないと部屋は使用中のまま（自動解放なし）。</div>
+    </div>
+    <div class="card">
+      <h3>時間帯（#global cc_time_phase）</h3>
+      <table>
+        <tr><th>値</th><th>時間帯</th><th>時刻</th><th>廊下照明</th></tr>
+        <tr><td>0</td><td>朝</td><td>time 1000</td><td>点灯</td></tr>
+        <tr><td>1</td><td>昼</td><td>time 6000</td><td>消灯</td></tr>
+        <tr><td>2</td><td>夜</td><td>time 13000</td><td>点灯</td></tr>
+        <tr><td>3</td><td>深夜</td><td>time 18000</td><td>消灯</td></tr>
+        <tr><td>9</td><td>非常事態</td><td>time 18000</td><td>点灯・alert=2</td></tr>
+      </table>
+      <div class="note">1フェーズ=6000tick（5分）、1周20分。9は自動で進まない。時刻は <code>advance_time false</code> の時に有効。</div>
+    </div>
+    <div class="card">
+      <h3>スコアボード一覧</h3>
+      <table>
+        <tr><th>名前</th><th>用途</th></tr>
+        <tr><td><code>cc_role</code></td><td>権限ランク 0..6</td></tr>
+        <tr><td><code>cc_credit</code></td><td>社内クレジット（CR）</td></tr>
+        <tr><td><code>cc_alert</code></td><td>警備レベル（#global が現在値）</td></tr>
+        <tr><td><code>cc_jailed</code></td><td>収監フラグ</td></tr>
+        <tr><td><code>cc_time_phase</code></td><td>時間帯（現在値・タイマー #timer）</td></tr>
+        <tr><td><code>cc_floor</code></td><td>フロアID（予備）</td></tr>
+        <tr><td><code>cc_room_id</code></td><td>契約客室ID／#room&lt;ID&gt; 空室フラグ</td></tr>
+        <tr><td><code>cc_job_status</code></td><td>業務状態 0/1/2/3</td></tr>
+        <tr><td><code>cc_log_seq</code></td><td>ログ連番</td></tr>
+        <tr><td><code>cc_door_cd</code></td><td>警告の間隔（40tick）</td></tr>
+        <tr><td><code>cc_jail_timer</code></td><td>収監タイマー（60tick）</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 業務 -->
+<section id="jobs">
+  <h2>業務クエスト <small>cc_job_status ／ 要：Employee以上＋ICカード</small></h2>
+  <table>
+    <tr><th>#</th><th>業務</th><th>報酬</th><th>プレート順（座標）</th><th>進捗タグ</th></tr>
+    <tr>
+      <td>1</td><td>調理・配膳</td><td>300 CR</td>
+      <td>受注 <code>(73,65,-27)</code> B棟1Fカフェ → 調理 <code>(44,65,-22)</code> 厨房② → 配膳 <code>(70,65,-10)</code> カフェ</td>
+      <td><code>cc_j_step1</code></td>
+    </tr>
+    <tr>
+      <td>2</td><td>物流運搬</td><td>350 CR</td>
+      <td>受注 <code>(85,65,-12)</code> B棟1F倉庫 → 納品 <code>(85,72,-12)</code> B棟2F倉庫</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>3</td><td>警備巡回</td><td>400 CR</td>
+      <td>受注 <code>(-12,65,61)</code> D棟1F警備詰所 → CP1 <code>(44,65,18)</code> B棟1F EVロビー → CP2 <code>(45,72,-3)</code> B棟2F北廊下 → 完了 <code>(20,57,50)</code> D棟B1F監視室</td>
+      <td><code>cc_j_step1</code> <code>cc_j_step2</code></td>
+    </tr>
+  </table>
+  <div class="note">受注中に別の業務は受注不可（完了してから）。完了すると <code>cc_job_status=0</code> に戻り再受注できる。案内は <code>/function corp_campus:jobs</code>。</div>
+</section>
+
+<!-- ============================================================ ドア -->
+<section id="doors">
+  <h2>ドア・ゲート一覧 <small>座標と開く条件</small></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>自動ドア（誰でも）</h3>
+      <table>
+        <tr><th>場所</th><th>座標</th></tr>
+        <tr><td>B棟1F 表玄関</td><td><code>(40,65..67,11..13)</code></td></tr>
+        <tr><td>B棟1F コンビニ入口</td><td><code>(45..47,65..67,8)</code></td></tr>
+      </table>
+      <h3>ゲート（ICカード＋rank）</h3>
+      <table>
+        <tr><th>場所</th><th>座標</th><th>必要rank</th></tr>
+        <tr><td>B棟1F 中央ゲート</td><td><code>(44,65..66,10..14)</code></td><td>0以上</td></tr>
+        <tr><td>B棟1F 食堂ゲート</td><td><code>(49,65..66,11..13)</code></td><td>1以上</td></tr>
+        <tr><td>B棟1F 厨房扉1</td><td><code>(52,65..66,5)</code></td><td>2以上</td></tr>
+        <tr><td>B棟1F 厨房扉2</td><td><code>(53,65..66,8)</code></td><td>2以上</td></tr>
+        <tr><td>B棟2F テスト客室</td><td><code>(45,72..73,14)</code></td><td>3以上</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>ホテル客室扉（102室）</h3>
+      <p class="small">各室の <code>iron_door</code> は、<b>部屋ID一致＋Hotel Guest（3）以上＋ICカード</b>で開く。座標は <code>tools/phase4/hotel_rooms.json</code> に全室分あり。</p>
+      <h3>D棟 保安扉</h3>
+      <table>
+        <tr><th>場所</th><th>座標</th><th>必要rank</th></tr>
+        <tr><td>B2F 裏廊下接続扉 (MVP)</td><td><code>(24,49..50,45..47)</code></td><td>4以上</td></tr>
+        <tr><td>B2F 集団房</td><td>壁Z=45, X=-19</td><td>4以上</td></tr>
+        <tr><td>B2F 独房B / C / D</td><td>壁Z=45, X=-11 / -5 / 1</td><td>4以上</td></tr>
+        <tr><td>B2F 証拠保管庫</td><td>壁Z=61, X=-13</td><td>4以上</td></tr>
+        <tr><td>B2F 独房E</td><td>壁Z=61, X=-4</td><td>4以上</td></tr>
+        <tr><td>B2F 予備房</td><td>壁Z=61, X=11</td><td>4以上</td></tr>
+      </table>
+      <div class="note">D棟B2Fの各鉄扉は2高（Y49..50）。Security以上＋カードで開閉。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ コマンド -->
+<section id="commands">
+  <h2>コマンド・実行順 <small>チャットに入力（先頭に / ）</small></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>建築コマンド（実行順）</h3>
+      <pre>/reload
+/function corp_campus:build_b1f
+/function corp_campus:build_b1f_ext
+/function corp_campus:build_b2f
+/function corp_campus:build_b2f_ext
+/function corp_campus:build_b3f
+/function corp_campus:build_b4f
+/function corp_campus:build_b5f
+  … build_b6f 〜 build_b13f（1階ずつ）
+/function corp_campus:build_b14f
+/function corp_campus:build_b15f
+/function corp_campus:build_d_base
+/function corp_campus:build_d_above
+/function corp_campus:build_d_under_ext
+/function corp_campus:build_corridor
+/function corp_campus:build_job_plates</pre>
+      <div class="note">既存ワールドでは、変更したファイルの分だけ再実行（例：1F/2F南側拡張は build_b1f_ext と build_b2f_ext）。</div>
+    </div>
+    <div class="card">
+      <h3>テスト・操作コマンド</h3>
+      <pre>/function corp_campus:give_card_0   … _6（rank別）
+/function corp_campus:status
+/function corp_campus:jobs
+/function corp_campus:time_set_0…3,9
+/function corp_campus:security_reset
+/function corp_campus:setup_world
+/function corp_campus:mark_campus</pre>
+      <h3>状態を直接見る・戻す</h3>
+      <pre>/scoreboard players get @s cc_role
+/scoreboard players get @s cc_credit
+/scoreboard players get @s cc_room_id
+/scoreboard players get @s cc_job_status
+/scoreboard players get #global cc_time_phase
+/scoreboard players set @s cc_job_status 0
+/scoreboard players set @s cc_room_id 0</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 次の予定 -->
+<section id="next">
+  <h2>未実装・調整中のこと <small>詳細は docs/phase4_layout_plan.md の末尾</small></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Phase 5 で作る予定</h3>
+      <ul class="small">
+        <li>A棟（本社タワー）・C棟（R&amp;D・インフラ）・中央広場（サンクン）</li>
+        <li>B1Fプロムナード（地下街）・B2Fサービスリング・B3F地下シャトル駅（Y40）</li>
+        <li>スカイブリッジ3本（Y100 / Y124）・屋上など</li>
+        <li>サイネージ・社内端末・防犯カメラなどの高度UI</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>調整候補・制限</h3>
+      <ul class="small">
+        <li>EVは2F（Y71）まで。ホテル階へは階段室のみ。</li>
+        <li>B棟1F〜4Fは7ピッチ、5F〜15Fは6ピッチ。</li>
+        <li>D棟1F北玄関は屋外（未建築）に面するため、現状はB棟から地上で直接行けない。</li>
+        <li>非常事態（9）は警報・全点灯・メッセージのみ（防火シャッター等は未実装）。</li>
+        <li>時間帯で消灯するのは廊下の照明420灯（B棟3F〜15F、D棟廊下）。MVP区画・1F/2F・A/C棟は対象外。</li>
+        <li>BGM・環境音・テクスチャは未整備（バニラ音のみ）。</li>
+        <li>ホテルのチェックアウト忘れは自動解放されない。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    コネクテッド・キャンパス型 高層複合本社（Minecraft Java / Fabric）｜ このファイルは <code>CAMPUS_MAP.html</code>。追記して更新してください。<br>
+    関連：<code>STATE.md</code>（進捗・引き継ぎ）／<code>docs/phase4_layout_plan.md</code>（座標・調整事項）／<code>docs/corporate_campus_master_spec.md</code>（全構想）。
+  </div>
+</footer>
+
+</body>
+</html>
