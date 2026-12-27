@@ -134,6 +134,34 @@ def east_shell(c, fy, cy, floor_mat, partition_z):
     c.fill(70, fy + 1, partition_z, 87, fy + 5, partition_z, LGC)
 
 
+def south_shell(c, fy, cy, floor_mat):
+    # 南側拡張 (X40..88, Z25..32)。1F/2F を 3F以降と同じ外寸 Z=32 に揃える。
+    c.fill(40, fy, 25, 88, fy, 32, floor_mat)
+    c.fill(40, fy + 1, 25, 88, fy + 5, 32, AIR)
+    c.fill(40, cy, 25, 88, cy, 32, Q)
+    c.fill(40, fy + 1, 25, 40, fy + 5, 32, Q)
+    c.fill(88, fy + 1, 25, 88, fy + 5, 32, Q)
+    c.fill(40, fy + 1, 32, 88, fy + 5, 32, Q)
+    # 窓 (南壁 Z=32 / 西壁 X=40 / 東壁 X=88)
+    for a, b in [(43, 46), (51, 54), (59, 62), (67, 70), (75, 78), (82, 85)]:
+        c.fill(a, fy + 2, 32, b, fy + 4, 32, GLASS)
+    c.fill(40, fy + 2, 27, 40, fy + 4, 29, GLASS)
+    c.fill(88, fy + 2, 27, 88, fy + 4, 29, GLASS)
+    # 南廊下 (Z25..26, X41..87) と部屋の壁 Z=27
+    c.fill(41, fy + 1, 27, 87, fy + 5, 27, LGC)
+    # 既存の東廊下 (X65..68) から南廊下へ抜ける開口 (既存壁 Z=24)
+    c.fill(65, fy + 1, 24, 68, fy + 3, 24, AIR)
+    # 部屋の扉 (3高・2幅): X=47 / X=62 / X=78
+    for x in (47, 62, 78):
+        c.fill(x, fy + 1, 27, x + 1, fy + 3, 27, AIR)
+    # 部屋の仕切り X=55 / X=69 (Z28..31)
+    c.fill(55, fy + 1, 28, 55, fy + 5, 31, LGC)
+    c.fill(69, fy + 1, 28, 69, fy + 5, 31, LGC)
+    # 南廊下の照明
+    for x in (44, 52, 60, 68, 76, 85):
+        c.lamp(x, cy, 26)
+
+
 def full_shell(c, fy, floor_mat):
     c.fill(40, fy, -32, 88, fy, 32, floor_mat)
     c.fill(40, fy + 1, -32, 88, fy + 5, 32, AIR)
@@ -200,7 +228,22 @@ def build_b1f_ext():
     c.fill(57, 65, 0, 58, 67, 0, AIR)
     # 東側拡張
     east_shell(c, fy, cy, 'minecraft:oak_planks', partition_z=11)
+    south_shell(c, fy, cy, 'minecraft:oak_planks')
     stairwell(c, fy, 7, True, 'minecraft:oak_planks')
+    # 1F 南側 (Z28..31): 配送・荷捌きセンター (X41..54) / 売店バックヤード (X56..68) / 書店倉庫・事務所 (X70..87)
+    c.fill(42, 65, 31, 53, 66, 31, 'minecraft:bookshelf')
+    c.fill(42, 65, 30, 46, 65, 30, 'minecraft:barrel')
+    c.fill(49, 65, 29, 52, 65, 29, Q)
+    c.sb(50, 66, 29, 'minecraft:lectern[facing=north]')
+    c.fill(56, 65, 31, 67, 66, 31, 'minecraft:bookshelf')
+    c.fill(57, 65, 29, 60, 65, 29, 'minecraft:barrel')
+    c.fill(63, 65, 29, 67, 65, 29, 'minecraft:barrel')
+    c.fill(71, 65, 31, 85, 66, 31, 'minecraft:bookshelf')
+    c.fill(72, 65, 29, 74, 65, 29, Q)
+    c.sb(73, 66, 29, 'minecraft:lectern[facing=north]')
+    c.fill(80, 65, 29, 84, 65, 29, 'minecraft:barrel')
+    for x, z in [(47, 30), (63, 30), (78, 30)]:
+        c.lamp(x, cy, z)
 
     # 照明 (天井 Y=70 に sea_lantern)
     for x in (44, 50, 56, 62, 68, 74, 80, 86):
@@ -270,7 +313,7 @@ def build_b1f_ext():
 
     c.add('tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-1 B棟1F 拡張 (北:厨房②③・カフェ・倉庫 / 東:売店・書店 / 階段室) を生成しました。","color":"green"}]')
     c.save('build_b1f_ext.mcfunction',
-           ['# Step 4-1: B棟1F フル拡張 (北側 X40..88,Z-32..-1 / 東側 X65..88,Z0..24)',
+           ['# Step 4-1: B棟1F フル拡張 (北側 X40..88,Z-32..-1 / 東側 X65..88,Z0..24 / 南側 X40..88,Z25..32)',
             '# 既存MVP (X:40..64, Z:0..24) の壁に開口のみ追加。床・内装は残す。',
             '# 実行方法: /function corp_campus:build_b1f_ext （build_b1f の後に実行）',
             '# 方角: 北=-Z / 南=+Z / 西=-X / 東=+X', ''],
@@ -288,7 +331,20 @@ def build_b2f_ext():
     c.fill(57, 72, 0, 59, 74, 0, AIR)     # Z=0 (2F東側空地 ⇄ 北側拡張)
     c.fill(64, 72, 10, 64, 74, 12, AIR)   # X=64 (2F東側空地 ⇄ 東側拡張)
     east_shell(c, fy, cy, 'minecraft:polished_diorite', partition_z=12)
+    south_shell(c, fy, cy, 'minecraft:polished_diorite')
     stairwell(c, fy, 7, False, 'minecraft:polished_diorite')
+    # 2F 南側 (Z28..31): 従業員休憩室 (X41..54) / 印刷・コピー室 (X56..68) / クリーニング倉庫 (X70..87)
+    c.fill(42, 72, 29, 47, 72, 29, 'minecraft:white_wool')
+    c.fill(42, 72, 31, 45, 73, 31, 'minecraft:barrel')
+    c.table(50, 31, fy - 1)
+    c.fill(57, 72, 31, 66, 73, 31, 'minecraft:bookshelf')
+    for x in (58, 61, 64):
+        c.fill(x, 72, 29, x, 72, 29, 'minecraft:iron_block')
+    c.sb(60, 73, 29, 'minecraft:lectern[facing=north]')
+    c.fill(71, 72, 31, 85, 73, 31, 'minecraft:bookshelf')
+    c.fill(74, 72, 29, 84, 73, 29, 'minecraft:iron_block')
+    for x, z in [(47, 30), (63, 30), (78, 30)]:
+        c.lamp(x, cy, z)
 
     # 照明
     for x in (44, 50, 56, 62, 68, 74, 80, 86):
@@ -347,7 +403,7 @@ def build_b2f_ext():
 
     c.add('tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-1 B棟2F 拡張 (北:医務室・書店・カフェ2F / 東:ATM・クリーニング / 階段室) を生成しました。","color":"green"}]')
     c.save('build_b2f_ext.mcfunction',
-           ['# Step 4-1: B棟2F フル拡張 (北側 X40..88,Z-32..-1 / 東側 X65..88,Z0..24)',
+           ['# Step 4-1: B棟2F フル拡張 (北側 X40..88,Z-32..-1 / 東側 X65..88,Z0..24 / 南側 X40..88,Z25..32)',
             '# 既存MVP 2F (テスト客室 X40..54, Z0..14 / EVロビー) は壊さず、壁に開口を追加。',
             '# 実行方法: /function corp_campus:build_b2f_ext （build_b2f の後に実行）',
             '# 方角: 北=-Z / 南=+Z / 西=-X / 東=+X', ''],

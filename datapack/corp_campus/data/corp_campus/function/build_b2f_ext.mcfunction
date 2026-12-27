@@ -1,4 +1,4 @@
-# Step 4-1: B棟2F フル拡張 (北側 X40..88,Z-32..-1 / 東側 X65..88,Z0..24)
+# Step 4-1: B棟2F フル拡張 (北側 X40..88,Z-32..-1 / 東側 X65..88,Z0..24 / 南側 X40..88,Z25..32)
 # 既存MVP 2F (テスト客室 X40..54, Z0..14 / EVロビー) は壊さず、壁に開口を追加。
 # 実行方法: /function corp_campus:build_b2f_ext （build_b2f の後に実行）
 # 方角: 北=-Z / 南=+Z / 西=-X / 東=+X
@@ -47,6 +47,33 @@ fill 69 72 1 69 76 23 minecraft:light_gray_concrete
 fill 69 72 5 69 74 6 minecraft:air
 fill 69 72 17 69 74 18 minecraft:air
 fill 70 72 12 87 76 12 minecraft:light_gray_concrete
+fill 40 71 25 88 71 32 minecraft:polished_diorite
+fill 40 72 25 88 76 32 minecraft:air
+fill 40 77 25 88 77 32 minecraft:smooth_quartz
+fill 40 72 25 40 76 32 minecraft:smooth_quartz
+fill 88 72 25 88 76 32 minecraft:smooth_quartz
+fill 40 72 32 88 76 32 minecraft:smooth_quartz
+fill 43 73 32 46 75 32 minecraft:tinted_glass
+fill 51 73 32 54 75 32 minecraft:tinted_glass
+fill 59 73 32 62 75 32 minecraft:tinted_glass
+fill 67 73 32 70 75 32 minecraft:tinted_glass
+fill 75 73 32 78 75 32 minecraft:tinted_glass
+fill 82 73 32 85 75 32 minecraft:tinted_glass
+fill 40 73 27 40 75 29 minecraft:tinted_glass
+fill 88 73 27 88 75 29 minecraft:tinted_glass
+fill 41 72 27 87 76 27 minecraft:light_gray_concrete
+fill 65 72 24 68 74 24 minecraft:air
+fill 47 72 27 48 74 27 minecraft:air
+fill 62 72 27 63 74 27 minecraft:air
+fill 78 72 27 79 74 27 minecraft:air
+fill 55 72 28 55 76 31 minecraft:light_gray_concrete
+fill 69 72 28 69 76 31 minecraft:light_gray_concrete
+setblock 44 77 26 minecraft:sea_lantern
+setblock 52 77 26 minecraft:sea_lantern
+setblock 60 77 26 minecraft:sea_lantern
+setblock 68 77 26 minecraft:sea_lantern
+setblock 76 77 26 minecraft:sea_lantern
+setblock 85 77 26 minecraft:sea_lantern
 fill 84 71 -31 87 71 -22 minecraft:air
 fill 84 77 -31 87 77 -22 minecraft:air
 fill 84 71 -31 87 71 -30 minecraft:polished_diorite
@@ -57,6 +84,20 @@ fill 86 75 -26 87 75 -26 minecraft:oak_stairs[facing=south,half=bottom,shape=str
 fill 86 76 -25 87 76 -25 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 86 77 -24 87 77 -24 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 83 72 -31 83 74 -30 minecraft:air
+fill 42 72 29 47 72 29 minecraft:white_wool
+fill 42 72 31 45 73 31 minecraft:barrel
+setblock 50 71 31 minecraft:spruce_planks
+setblock 50 72 31 minecraft:brown_carpet
+fill 57 72 31 66 73 31 minecraft:bookshelf
+fill 58 72 29 58 72 29 minecraft:iron_block
+fill 61 72 29 61 72 29 minecraft:iron_block
+fill 64 72 29 64 72 29 minecraft:iron_block
+setblock 60 73 29 minecraft:lectern[facing=north]
+fill 71 72 31 85 73 31 minecraft:bookshelf
+fill 74 72 29 84 73 29 minecraft:iron_block
+setblock 47 77 30 minecraft:sea_lantern
+setblock 63 77 30 minecraft:sea_lantern
+setblock 78 77 30 minecraft:sea_lantern
 setblock 44 77 -3 minecraft:sea_lantern
 setblock 50 77 -3 minecraft:sea_lantern
 setblock 56 77 -3 minecraft:sea_lantern
