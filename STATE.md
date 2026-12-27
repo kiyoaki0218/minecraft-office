@@ -10,18 +10,48 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 2 進行中（Phase 0・1 完了） |
-| **直近で完了したStep** | **`Step 2-3`：自動ドア＆権限扉の簡易判定（cc_role + ICカード所持）** |
-| **次に着手するStep** | **`Step 2-4`：不法侵入警報 → 独房収監 → 監視室での解除ループ** |
-| **最新Gitコミット** | `feat: Step 2-3 automatic doors and role-based door check` |
-| **ワールド起動・動作状況** | Step 2-2（POS決済）はユーザーが動作確認済み（修正後）。Step 2-3 と POSのカード所持必須化は未確認 |
+| **現在のフェーズ** | Phase 4 進行中（Step 4-1 実装済み・ゲーム内確認待ち） |
+| **直近で完了したStep** | **`Step 4-1`（B棟 1F〜4F フル拡張。静的検証OK・実機確認待ち）** |
+| **次に着手するStep** | **`Step 4-2`（着手前に 5F〜15F の階高を6ピッチでよいか確認）** |
+| **最新Gitコミット** | `feat: Step 4-1 B-wing 1F-4F full expansion`（Step 2-4 / 3-1〜3-4 のAntigravity分は未コミットのまま） |
+| **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
 
 ## 2. 最新引き継ぎ（AIが毎回更新）
 
 - **担当AI**：Freebuff
-- **更新日**：2026-12-26
+- **更新日**：2026-12-27
+- **今回の追加（Step 4-1）**：
+  - B棟フルサイズ `X:40..88, Z:-32..32` の 1F〜4F を生成する mcfunction を4本追加。レイアウトと座標は `docs/phase4_layout_plan.md` に記載。生成器は `tools/phase4/gen_b_low.py`。
+  - `build_b1f_ext.mcfunction`：1F北側（厨房② X41..51 / 厨房③ X53..63 / カフェ X65..77 / 倉庫 X84..87、廊下 Z-4..-1）と東側（売店 X70..87,Z1..10 / 書店 X70..87,Z12..23、廊下 X65..68）。MVP 1F 北壁 Z=0 に開口2か所（X43..44, X57..58）。
+  - `build_b2f_ext.mcfunction`：2F北側（医務室 X41..55 / 書店 X57..67 / カフェ2F X69..77 / 倉庫）と東側（ATM＆両替 X70..87,Z1..11 / クリーニング X70..87,Z13..23）。MVP 2F の壁に開口3か所（X=54 Z20..22, Z=0 X57..59, X=64 Z10..12）。既存テスト客室は不変更。
+  - `build_b3f.mcfunction`：3F全面（床78）。外周廊下＋東通路、中央にジム（X46..65）・更衣室ロッカー（X67..77）、北にランドリー・リネン室・備蓄庫、南にラウンジ・自販機・トイレ、東に仮眠ポッド8室。
+  - `build_b4f.mcfunction`：4F全面（床85）。中央に社員レジデンス10室（廊下 Z-2..1）、北にシャワー室・ランドリー・リネン室、南にラウンジ・共用キッチン・倉庫、東に社員個室8室。
+  - 共通階段室 `X84..87, Z-31..-22`（内部）。奇数階は南踊り場から北向き（X84..85）、偶数階は北踊り場から南向き（X86..87）。1F〜4Fは7ピッチ（階段6段＋踊り場）。4Fには5Fへ続く階段（Y86..91）も設置済み。
+  - 照明は天井に `sea_lantern`。**ゲーム内確認は未実施**。
+  - 静的検証：生成4ファイルのブロックID照合・tellraw JSON・行構文は `bad: 0`。MVP＋拡張＋D棟＋廊下を合成した簡易BFSで、1Fコンビニから 1F全室・階段・2F拡張全室・3F全室・4F全室（EVロビー起点）へ到達可能を確認。
+  - 実行順：`build_b1f` → `build_b1f_ext` → `build_b2f` → `build_b2f_ext` → `build_b3f` → `build_b4f`（各 `/function corp_campus:...`）。
+- **今回の追加（Step 3-3 / 3-4）**：
+  - `mod/corp_campus/src/main/java/com/corpcampus/block/ElevatorBlock.java` を追加し、`CorpCampusMod.java` で `corp_campus:elevator_block` を登録。
+  - 同一 X/Z 軸上の `elevator_block` を自動検出（`Y=32..270`、MVP `Y=48/56/64/71` 対応）。通常右クリックで上の階、スニーク右クリックで下の階へ移動＋到着チャイム＋フロア通知。
+  - `resourcepack/corp_campus_rp/POLISH_CHECKLIST.md` を作成（Step 3-4 テクスチャ・サウンド割り当てチェックリスト）。
+  - `.\gradlew.bat build` → **`BUILD SUCCESSFUL`**、`%APPDATA%\.minecraft\mods\corp_campus-0.1.0.jar` を最新版に更新済み。
+- **今回の追加（Step 3-2・ユーザー確認済み）**：
+  - `mod/corp_campus/src/main/java/com/corpcampus/block/ICCardReaderBlock.java` を追加し、`CorpCampusMod.java` で `corp_campus:ic_card_reader` を登録。
+  - 仕様：`authorized`（赤/緑切替）、`required_role`（0..6、スニーク＋空手右クリックで変更）、ICカード右クリックで認証判定・音再生・レッドストーン出力（40tick自動復帰）。
+  - `blockstates/`、`models/block/`（`ic_card_reader_off/on`）、`items/`、`lang/` を追加。
+  - `.\gradlew.bat build` → **`BUILD SUCCESSFUL`**（26.3 では `player.sendSystemMessage` を使用）。
+- **今回の追加（Step 3-1）**：
+  - `mod/corp_campus/` に Fabric Mod（`modid: corp_campus`）の最小テンプレートを作成。
+  - `build.gradle` / `settings.gradle` / `gradle.properties` / `fabric.mod.json` / `lang/(ja_jp|en_us).json` / `CorpCampusMod.java`（`corp_campus:test_block` と `corp_campus:test_item` を登録）。
+  - JDK 25（`C:\Program Files\Microsoft\jdk-25.0.5.103-hotspot`）+ Gradle Wrapper（`gradle-9.9.4`）+ Fabric Loom `1.20.2` + Fabric Loader `0.20.1` + Fabric API `0.170.0+26.3` で **`BUILD SUCCESSFUL`** を確認。
+- **今回の追加（Step 2-4・ユーザー確認済み）**：
+  - `load.mcfunction`：新規スコアボード `cc_jail_timer`（収監タイマー）を追加・初期化。
+  - `tick.mcfunction`：`corp_campus:security_tick` の毎tick呼び出しを追加。
+  - `security_tick.mcfunction`：立入禁止扉 `(56,65,19)` 付近（`X:55..57, Y:65..67, Z:18..20`）に `cc_role <= 3` かつ未収監のプレイヤーが入ると `#global cc_alert = 2`・警告通知・`cc_jail_timer = 60`（3秒）をセット。60tick後に独房扉 `(15,49..50,49)` を施錠し `(12.5,49.0,50.5)` へ転送して `cc_jailed = 1`。監視室端末 `(16,57,48)` に近づくと `security_reset` を実行。
+  - `security_reset.mcfunction`：警報（`#global cc_alert = 0`）・収監フラグ・タイマーを解除し、独房扉 `(15,49..50,49)` を開錠（手動コマンド `/function corp_campus:security_reset` でも実行可）。
+  - **ゲーム内確認は未実施**（`/reload` → `give_card_0` → `(56,65,19)` 進入 → 3秒後転送 → `(16,57,48)` で解除）。
 - **今回の追加（Step 2-3・POSカード必須化）**：
   - `pos_buy.mcfunction`：メインハンドにICカード（`paper[custom_data~{cc_card:true}]`）が無いと買えない。カードなしは「ICカードをメインハンドに持ってください」、カードありで残高不足は従来の残高不足メッセージ。
   - `door_tick.mcfunction`（`tick.mcfunction` から毎tick）：自動ドア（表玄関 `(40,65..67,11..13)`、コンビニ入口 `(45..47,65..67,8)`）はプレイヤーが近くにいる間だけ `light_blue_stained_glass` を空気に差し替え。
@@ -69,7 +99,7 @@
   - 搬入・配膳の詰め物は最小限（1ブロック小物）。見た目の調整は Step 3-4 で実施。
   - ローカルに未pushのコミットがある（`8cca585`、`8884e7f`、Step 2-1 のコミット）。push はユーザーが `git push` で行う。
 - **次のAIへの1行指示**：
-  - `docs/corporate_campus_master_spec.md` の `Step 2-4`（立入禁止扉 `(56,65,19)` での `cc_role < 4` 侵入検知→`cc_alert=2`→60tick後に `(12,49,50)` へ転送して `cc_jailed=1`→監視室端末 `(16,57,48)` でリセットと独房扉 `(15,49,49)` 開錠）だけを実装してください。
+  - `docs/corporate_campus_master_spec.md` の `Step 4-1`（B棟の `X:+40..+88, Z:-32..+32` に既存MVPを壊さず1F〜4Fを拡張するゾーン配置計画と仮建築用mcfunction分割作成）に着手してください。
 
 ---
 
@@ -80,6 +110,8 @@
   - 2026-12-26：`build_b1f` が `/function` の候補に出ない → ログで原因判明：`minecraft:spruce_carpet` は存在しないブロックID（カーペットは色名のみ、木材名は不可）。`minecraft:brown_carpet` へ全置換して修正。仕様書 `corporate_campus_mvp_spec.md` の記号 `J` の記載も `spruce_carpet` だが、正しくは色付きカーペット。
   - 全mcfunctionのブロックIDを実機 26.4.1 の jar（blockstates / loot_table/blocks）と照合済み：不明IDは上記のみ。
   - 2026-12-26：ICカードのアイテム名が引用符付きのJSON文字列のまま表示された → `item_name='{"text":...}'` のJSON文字列形式は文字として扱われる。SNBTのコンポーネント `item_name={text:"...",color:"...",italic:false}` に修正（give_card_0..6 と pos_buy の弁当）。
+  - 2026-12-27：Step 4-1 は静的検証のみ。実機での階段の向き・見た目・MVP壁開口の通り具合は未確認。
+  - 2026-12-27：Step 4-1 の生成物は 3F/4F が MVP の上に載る（Y78以上）。既存MVPの天井Y77・屋根は壊していない。
   - 2026-12-26：POS決済が動かない → `pos_register` の `heavy_weighted_pressure_plate[powered=true]` が解析エラー（26.4 では `powered` プロパティが無い）。プロパティを外し、足元のブロック種類だけで判定するように修正。
   - 実機確認時に「発生場所 / 現象 / 再現手順」を追記する。
 
@@ -89,6 +121,11 @@
 
 | 日付 | Step | 担当AI | 結果 | ひとことメモ |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-27 | Step 4-1 | Freebuff | 実装済み（静的検証OK） | B棟1F〜4Fフル拡張のmcfunction4本＋生成器＋レイアウト計画。実機確認待ち |
+| 2026-12-27 | Step 3-3 / 3-4 | Antigravity | 完了 | ElevatorBlock実装・ポリッシュチェックリスト作成・ビルド＆mods反映完了 |
+| 2026-12-27 | Step 3-2 | Antigravity | 完了 | ICCardReaderBlock実装・`BUILD SUCCESSFUL`（ユーザー確認済み） |
+| 2026-12-27 | Step 3-1 | Antigravity | 完了 | mod/corp_campus/ 最小Fabric Modテンプレート作成（JDK 21/Gradle未導入） |
+| 2026-12-27 | Step 2-4 | Antigravity | 完了 | 不法侵入警報→60tick後収監→監視室端末/コマンド解除を実装（ユーザー確認済み） |
 | 2026-12-26 | Step 1-1〜1-4 | Freebuff | 完了 | build_b1f / build_b2f / build_d_base / build_corridor 生成、静的動線検証すべてOK |
 | 2026-12-26 | Git初期設定 | Freebuff | 完了 | git init (main)・origin登録・Phase 0 / Phase 1 コミット（pushは未実行） |
 | 2026-12-26 | Step 0-1〜0-3 | Antigravity | 完了 | フォルダ構成・setup_world・mark_campus・RP骨格を作成 |
