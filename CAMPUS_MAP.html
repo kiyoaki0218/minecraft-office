@@ -263,16 +263,16 @@
 
   <h3>ホテルフロア（5F〜13F）</h3>
   <div class="floor hotel">
-    <div class="fh"><span class="fn">5F</span><span class="fy">床Y=92 ／ 室内93..96 ／ 天井97</span><span class="tag warn">フロントロビー＋スイート6室</span></div>
+    <div class="fh"><span class="fn">5F</span><span class="fy">床Y=92 ／ 室内93..96 ／ 天井97</span><span class="tag warn">フロントロビー＋スタンダード6室</span></div>
     <div class="zone"><b>中央区画＝フロントロビー</b>：受付カウンター <code>Z=-8, X58..68</code>／<b>チェックインプレート</b> <code>(64,93,-5)</code>／<b>チェックアウトプレート</b> <code>(62,93,-5)</code>／待合ラウンジ（西側）／荷物置き場（北東）</div>
-    <div class="zone"><b>客室</b>：501〜503（北スイート）／504〜506（南スイート）</div>
+    <div class="zone"><b>客室</b>：501〜506（全室スタンダード。北 501..503 / 南 504..506）</div>
     <div class="zone"><b>共通</b>：外周廊下（北 Z-24..-21 / 南 Z21..24 / 西 X41..44 / 東 X79..82）／東サービス帯 <code>X84..87, Z-20..31</code>（リネン室・売店/製氷）／階段室</div>
   </div>
   <div class="floor hotel">
-    <div class="fh"><span class="fn">6F〜13F</span><span class="fy">床Y=98 / 104 / 110 / 116 / 122 / 128 / 134 / 140</span><span class="tag warn">客室12室／階（計96室）</span></div>
-    <div class="zone"><b>部屋番号</b>：&lt;階&gt;01〜03 北スイート／04〜06 南スイート／07〜09 中央北スタンダード／10〜12 中央南スタンダード</div>
-    <div class="zone"><b>客室扉</b>：<code>iron_door</code>。部屋ID一致＋Hotel Guest以上＋ICカードで開閉（自動で閉まる）。内装：ベッド2台・チェスト・書見台・テーブル</div>
-    <div class="zone"><b>合計</b>：B棟ホテルは <b>102室</b>（5F 6室＋6F〜13F 96室）</div>
+    <div class="fh"><span class="fn">6F〜13F</span><span class="fy">床Y=98 / 104 / 110 / 116 / 122 / 128 / 134 / 140</span><span class="tag warn">スタンダード9室＋西側スイート3室／階（計96室）</span></div>
+    <div class="zone"><b>部屋番号</b>：&lt;階&gt;01〜09 スタンダード（北2・南2・中央北2・中央南3）／&lt;階&gt;10〜12 西側スイート（10=北西 X41..51、11=南西 X41..53、12=中央西 X46..55）</div>
+    <div class="zone"><b>客室扉</b>：<code>iron_door</code>。部屋ID一致のHotel Guest以上、またはSecurity以上＋ICカードで開閉（自動で閉まる）。内装：ベッド2台・チェスト・書見台・テーブル（スイートはソファ追加）</div>
+    <div class="zone"><b>合計</b>：B棟ホテルは <b>102室</b>（スタンダード78室・西側スイート24室。5F 6室＋6F〜13F 96室）</div>
   </div>
 
   <h3>特殊フロア（14F・15F）</h3>
@@ -337,12 +337,12 @@
     <div class="feature">
       <h4>ホテル チェックイン／アウト</h4>
       <div class="where">B棟5F フロントロビー／IN (64,93,-5) ・ OUT (62,93,-5)</div>
-      <p>Hotel Guest（rank 3）以上＋ICカードで、空室のうち一番若い番号を1室割り当て。チェックアウトで部屋を解放。部屋の鍵はカード＋割当部屋IDで判定（客室扉は自動で開閉）。</p>
+      <p>Hotel Guest（rank 3）以上＋ICカードで、空室のうち一番若い番号を1室割り当て。チェックアウトで部屋を解放。客室扉は「部屋ID一致のHotel Guest以上」または「Security以上」がカードを持っていると開く。</p>
     </div>
     <div class="feature">
       <h4>宿泊・プール・サウナ・レストラン</h4>
       <div class="where">B棟6F〜13F 客室 ／ 14F 温浴スパ ／ 15F 展望レストラン＆バー</div>
-      <p>6F〜13Fは各階12室（スイート6・スタンダード6）。14Fは大浴場・サウナ・リラクゼーション・水風呂、15Fは展望レストラン・VIP個室・バーラウンジ。どちらも階段室から。</p>
+      <p>6F〜13Fは各階12室（スタンダード9・西側スイート3）。14Fは大浴場・サウナ・リラクゼーション・水風呂、15Fは展望レストラン・VIP個室・バーラウンジ。どちらも階段室から。</p>
     </div>
     <div class="feature">
       <h4>業務クエスト（3種）</h4>
@@ -407,7 +407,7 @@
         <div>偽プレイヤー</div><div><code>#room501</code>〜<code>#room1312</code>（0=空室 / 1=使用中）</div>
         <div>初期化</div><div><code>#hotel_init</code> が未設定のとき <code>hotel_init</code> を1回だけ実行</div>
         <div>割当順</div><div>501→506→601→…→1312 の若い番号から</div>
-        <div>鍵判定</div><div>部屋ID一致＋rank 3以上＋カード所持で鉄扉が開く。離れると閉じる</div>
+        <div>鍵判定</div><div>部屋ID一致＋rank 3以上、またはSecurity（4）以上＋カード所持で鉄扉が開く。離れると閉じる</div>
       </div>
       <div class="note">チェックアウトしないと部屋は使用中のまま（自動解放なし）。</div>
     </div>
@@ -490,7 +490,7 @@
     </div>
     <div class="card">
       <h3>ホテル客室扉（102室）</h3>
-      <p class="small">各室の <code>iron_door</code> は、<b>部屋ID一致＋Hotel Guest（3）以上＋ICカード</b>で開く。座標は <code>tools/phase4/hotel_rooms.json</code> に全室分あり。</p>
+      <p class="small">各室の <code>iron_door</code> は、<b>部屋ID一致＋Hotel Guest（3）以上</b>、または <b>Security（4）以上</b>＋ICカードで開く。5Fは全室スタンダード、6F〜13FはX01〜X09がスタンダード・X10〜X12が西側スイート。座標は <code>tools/phase4/hotel_rooms.json</code> に全室分あり。</p>
       <h3>D棟 保安扉</h3>
       <table>
         <tr><th>場所</th><th>座標</th><th>必要rank</th></tr>

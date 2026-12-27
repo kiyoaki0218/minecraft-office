@@ -1,5 +1,5 @@
 # Step 4-2: B棟5F ホテルフロントロビー (X40..88, Z-32..32, 床Y=92, 室内93..96, 天井97)
-# 客室扉は iron_door。cc_room_id が一致する Hotel Guest 以上のカードで開く（hotel_doors.mcfunction）。
+# 客室扉は iron_door。cc_room_id 一致の Hotel Guest 以上、または Security 以上のカードで開く（hotel_doors.mcfunction）。
 # 実行方法: /function corp_campus:build_b5f
 # 方角: 北=-Z / 南=+Z / 西=-X / 東=+X
 
@@ -209,4 +209,4 @@ setblock 74 97 10 minecraft:sea_lantern
 setblock 60 97 16 minecraft:sea_lantern
 setblock 72 97 16 minecraft:sea_lantern
 
-tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟5F ホテルフロント・スイート6室 を生成しました。","color":"green"}]
+tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟5F ホテルフロント・スタンダード6室 を生成しました。","color":"green"}]

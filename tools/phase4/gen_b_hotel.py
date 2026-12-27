@@ -234,7 +234,10 @@ def hotel_floor(floor_no, fy):
     east_service(c, fy)
     lobby = (floor_no == 5)
 
-    # --- 北側スイート3室 (Z-31..-26, 壁 Z=-25) ---
+    # --- 北側3室 (Z-31..-26, 壁 Z=-25) ---
+    # 5F: 501..506 は全室スタンダード。
+    # 6F〜13F: X01〜X09=スタンダード、X10〜X12=西側スイート。
+    #   X10=北西スイート(X41..51) / X11=南西スイート(X41..53) / X12=中央西スイート(X46..55, Z-19..-4)
     north_suites = [(41, 51, 46), (53, 63, 58), (65, 77, 71)]
     south_suites = [(41, 53, 47), (55, 65, 60), (67, 77, 72)]
     for i, (x1, x2, dx) in enumerate(north_suites):
@@ -243,20 +246,28 @@ def hotel_floor(floor_no, fy):
         c.sb(dx, fy + 1, -25, DOOR_L.format(f='south'))
         c.sb(dx, fy + 2, -25, DOOR_U.format(f='south'))
         north_suite(c, fy, x1, x2, -25, 0)
-        if not lobby:
-            rid = floor_no * 100 + 1 + i
-            register_room(rid, floor_no, fy, 'suite_n', dx, -25, 'south')
+        if lobby:
+            register_room(501 + i, 5, fy, 'standard', dx, -25, 'south')
+        elif i == 0:
+            # X10 北西スイート
+            register_room(floor_no * 100 + 10, floor_no, fy, 'suite', dx, -25, 'south')
+            c.fill(45, fy + 1, -30, 48, fy + 1, -30, 'minecraft:white_wool')
         else:
-            register_room(501 + i, 5, fy, 'suite_n', dx, -25, 'south')
+            rid = floor_no * 100 + (i if i == 1 else 2)
+            register_room(rid, floor_no, fy, 'standard', dx, -25, 'south')
     for i, (x1, x2, dx) in enumerate(south_suites):
         c.sb(dx, fy + 1, 25, DOOR_L.format(f='north'))
         c.sb(dx, fy + 2, 25, DOOR_U.format(f='north'))
         south_suite(c, fy, x1, x2)
-        if not lobby:
-            rid = floor_no * 100 + 4 + i
-            register_room(rid, floor_no, fy, 'suite_s', dx, 25, 'north')
+        if lobby:
+            register_room(504 + i, 5, fy, 'standard', dx, 25, 'north')
+        elif i == 0:
+            # X11 南西スイート
+            register_room(floor_no * 100 + 11, floor_no, fy, 'suite', dx, 25, 'north')
+            c.fill(45, fy + 1, 31, 49, fy + 1, 31, 'minecraft:white_wool')
         else:
-            register_room(504 + i, 5, fy, 'suite_s', dx, 25, 'north')
+            rid = floor_no * 100 + (i if i == 1 else 2) + 2
+            register_room(rid, floor_no, fy, 'standard', dx, 25, 'north')
 
     if lobby:
         build_lobby(c, fy)
@@ -275,13 +286,19 @@ def hotel_floor(floor_no, fy):
             c.sb(dx, fy + 2, 2, DOOR_U.format(f='north'))
             central_room(c, fy, x1, x2, -19, -4, True)
             central_room(c, fy, x1, x2, 3, 19, False)
-            register_room(floor_no * 100 + 7 + i, floor_no, fy, 'standard_n', dx, -3, 'south')
-            register_room(floor_no * 100 + 10 + i, floor_no, fy, 'standard_s', dx, 2, 'north')
+            # 中央北: #1=X12(西側スイート) / #2=X05 / #3=X06
+            if i == 0:
+                register_room(floor_no * 100 + 12, floor_no, fy, 'suite', dx, -3, 'south')
+                c.fill(48, fy + 1, -17, 52, fy + 1, -17, 'minecraft:white_wool')
+            else:
+                register_room(floor_no * 100 + 4 + i, floor_no, fy, 'standard', dx, -3, 'south')
+            # 中央南: #1=X07 / #2=X08 / #3=X09
+            register_room(floor_no * 100 + 7 + i, floor_no, fy, 'standard', dx, 2, 'north')
 
-    footer = 'tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟' + str(floor_no) + 'F ' + ('ホテルフロント・スイート6室' if lobby else 'ホテル客室12室（スイート6・スタンダード6）') + ' を生成しました。","color":"green"}]'
+    footer = 'tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟' + str(floor_no) + 'F ' + ('ホテルフロント・スタンダード6室' if lobby else 'ホテル客室12室（スタンダード9・スイート3）') + ' を生成しました。","color":"green"}]'
     c.save(f'build_b{floor_no}f.mcfunction',
            [f'# Step 4-2: B棟{floor_no}F ホテル' + ('フロントロビー' if lobby else '客室フロア') + f' (X40..88, Z-32..32, 床Y={fy}, 室内{fy+1}..{fy+4}, 天井{fy+5})',
-            '# 客室扉は iron_door。cc_room_id が一致する Hotel Guest 以上のカードで開く（hotel_doors.mcfunction）。',
+            '# 客室扉は iron_door。cc_room_id 一致の Hotel Guest 以上、または Security 以上のカードで開く（hotel_doors.mcfunction）。',
             f'# 実行方法: /function corp_campus:build_b{floor_no}f',
             '# 方角: 北=-Z / 南=+Z / 西=-X / 東=+X', ''],
            footer)

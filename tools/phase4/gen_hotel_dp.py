@@ -106,20 +106,24 @@ def main():
         'title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"この客室のキーではありません（フロントでチェックインしてください）","color":"red"}]'])
 
     # ---- hotel_doors ----
-    lines = ['# Step 4-2: ホテル客室扉の開閉判定（cc_room_id 一致 + Hotel Guest以上 + カード）',
+    lines = ['# Step 4-2: ホテル客室扉の開閉判定（cc_room_id 一致の Hotel Guest以上 または Security以上 + カード）',
              '# 呼び出し: hotel_tick.mcfunction']
     for r in rooms:
         rid = r['id']
         x, y, z = r['door']
         f = r['facing']
+        # 開錠条件: (cc_role>=3 かつ cc_room_id==部屋ID) または cc_role>=4 (Security以上)。どちらも ICカード所持が必要。
         sel = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=3..,cc_room_id={rid}}}]'
+        sec = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=4..}}]'
         wrong = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=3..}}]'
         lines.append(f'# room {rid}')
         lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
         lines.append(f'execute if entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
-        lines.append(f'execute unless entity {sel} if block {x} {y} {z} minecraft:iron_door[open=true] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=false]')
-        lines.append(f'execute unless entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=true] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=false]')
-        lines.append(f'execute as {wrong} unless entity @s[scores={{cc_room_id={rid}}}] unless score @s cc_door_cd matches 1.. run function corp_campus:hotel_deny')
+        lines.append(f'execute if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
+        lines.append(f'execute if entity {sec} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
+        lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y} {z} minecraft:iron_door[open=true] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=false]')
+        lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y+1} {z} minecraft:iron_door[open=true] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=false]')
+        lines.append(f'execute as {wrong} unless entity @s[scores={{cc_room_id={rid},cc_role=3..}}] unless entity @s[scores={{cc_role=4..}}] unless score @s cc_door_cd matches 1.. run function corp_campus:hotel_deny')
     save('hotel_doors.mcfunction', lines)
 
 

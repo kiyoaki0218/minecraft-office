@@ -1,5 +1,5 @@
 # Step 4-2: B棟9F ホテル客室フロア (X40..88, Z-32..32, 床Y=116, 室内117..120, 天井121)
-# 客室扉は iron_door。cc_room_id が一致する Hotel Guest 以上のカードで開く（hotel_doors.mcfunction）。
+# 客室扉は iron_door。cc_room_id 一致の Hotel Guest 以上、または Security 以上のカードで開く（hotel_doors.mcfunction）。
 # 実行方法: /function corp_campus:build_b9f
 # 方角: 北=-Z / 南=+Z / 西=-X / 東=+X
 
@@ -118,6 +118,7 @@ setblock 50 117 -30 minecraft:lectern[facing=south]
 setblock 42 117 -30 minecraft:barrel
 setblock 46 121 -28 minecraft:sea_lantern
 fill 42 117 -26 43 117 -26 minecraft:brown_carpet
+fill 45 117 -30 48 117 -30 minecraft:white_wool
 fill 58 117 -25 58 118 -25 minecraft:air
 fill 58 117 -25 58 118 -25 minecraft:air
 setblock 58 117 -25 minecraft:iron_door[facing=south,half=lower,hinge=left,open=false]
@@ -158,6 +159,7 @@ setblock 52 117 27 minecraft:lectern[facing=north]
 setblock 42 117 31 minecraft:barrel
 setblock 47 121 28 minecraft:sea_lantern
 fill 42 117 31 43 117 31 minecraft:brown_carpet
+fill 45 117 31 49 117 31 minecraft:white_wool
 setblock 60 117 25 minecraft:iron_door[facing=north,half=lower,hinge=left,open=false]
 setblock 60 118 25 minecraft:iron_door[facing=north,half=upper,hinge=left,open=false]
 setblock 57 117 27 minecraft:white_bed[facing=east,part=foot]
@@ -210,6 +212,7 @@ setblock 55 117 18 minecraft:dark_oak_slab[type=bottom]
 fill 55 117 14 55 118 15 minecraft:bookshelf
 setblock 50 121 11 minecraft:sea_lantern
 fill 47 117 11 48 117 11 minecraft:brown_carpet
+fill 48 117 -17 52 117 -17 minecraft:white_wool
 setblock 61 117 -3 minecraft:iron_door[facing=south,half=lower,hinge=left,open=false]
 setblock 61 118 -3 minecraft:iron_door[facing=south,half=upper,hinge=left,open=false]
 setblock 61 117 2 minecraft:iron_door[facing=north,half=lower,hinge=left,open=false]
@@ -255,4 +258,4 @@ fill 77 117 14 77 118 15 minecraft:bookshelf
 setblock 72 121 11 minecraft:sea_lantern
 fill 69 117 11 70 117 11 minecraft:brown_carpet
 
-tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟9F ホテル客室12室（スイート6・スタンダード6） を生成しました。","color":"green"}]
+tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟9F ホテル客室12室（スタンダード9・スイート3） を生成しました。","color":"green"}]

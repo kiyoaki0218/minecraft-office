@@ -1,5 +1,5 @@
 # Step 4-2: B棟6F ホテル客室フロア (X40..88, Z-32..32, 床Y=98, 室内99..102, 天井103)
-# 客室扉は iron_door。cc_room_id が一致する Hotel Guest 以上のカードで開く（hotel_doors.mcfunction）。
+# 客室扉は iron_door。cc_room_id 一致の Hotel Guest 以上、または Security 以上のカードで開く（hotel_doors.mcfunction）。
 # 実行方法: /function corp_campus:build_b6f
 # 方角: 北=-Z / 南=+Z / 西=-X / 東=+X
 
@@ -118,6 +118,7 @@ setblock 50 99 -30 minecraft:lectern[facing=south]
 setblock 42 99 -30 minecraft:barrel
 setblock 46 103 -28 minecraft:sea_lantern
 fill 42 99 -26 43 99 -26 minecraft:brown_carpet
+fill 45 99 -30 48 99 -30 minecraft:white_wool
 fill 58 99 -25 58 100 -25 minecraft:air
 fill 58 99 -25 58 100 -25 minecraft:air
 setblock 58 99 -25 minecraft:iron_door[facing=south,half=lower,hinge=left,open=false]
@@ -158,6 +159,7 @@ setblock 52 99 27 minecraft:lectern[facing=north]
 setblock 42 99 31 minecraft:barrel
 setblock 47 103 28 minecraft:sea_lantern
 fill 42 99 31 43 99 31 minecraft:brown_carpet
+fill 45 99 31 49 99 31 minecraft:white_wool
 setblock 60 99 25 minecraft:iron_door[facing=north,half=lower,hinge=left,open=false]
 setblock 60 100 25 minecraft:iron_door[facing=north,half=upper,hinge=left,open=false]
 setblock 57 99 27 minecraft:white_bed[facing=east,part=foot]
@@ -210,6 +212,7 @@ setblock 55 99 18 minecraft:dark_oak_slab[type=bottom]
 fill 55 99 14 55 100 15 minecraft:bookshelf
 setblock 50 103 11 minecraft:sea_lantern
 fill 47 99 11 48 99 11 minecraft:brown_carpet
+fill 48 99 -17 52 99 -17 minecraft:white_wool
 setblock 61 99 -3 minecraft:iron_door[facing=south,half=lower,hinge=left,open=false]
 setblock 61 100 -3 minecraft:iron_door[facing=south,half=upper,hinge=left,open=false]
 setblock 61 99 2 minecraft:iron_door[facing=north,half=lower,hinge=left,open=false]
@@ -255,4 +258,4 @@ fill 77 99 14 77 100 15 minecraft:bookshelf
 setblock 72 103 11 minecraft:sea_lantern
 fill 69 99 11 70 99 11 minecraft:brown_carpet
 
-tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟6F ホテル客室12室（スイート6・スタンダード6） を生成しました。","color":"green"}]
+tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-2 B棟6F ホテル客室12室（スタンダード9・スイート3） を生成しました。","color":"green"}]
