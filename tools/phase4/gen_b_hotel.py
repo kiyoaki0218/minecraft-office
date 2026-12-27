@@ -264,7 +264,7 @@ def hotel_floor(floor_no, fy):
         elif i == 0:
             # X11 南西スイート
             register_room(floor_no * 100 + 11, floor_no, fy, 'suite', dx, 25, 'north')
-            c.fill(45, fy + 1, 31, 49, fy + 1, 31, 'minecraft:white_wool')
+            c.fill(45, fy + 1, 30, 49, fy + 1, 30, 'minecraft:white_wool')
         else:
             rid = floor_no * 100 + (i if i == 1 else 2) + 2
             register_room(rid, floor_no, fy, 'standard', dx, 25, 'north')

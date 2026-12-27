@@ -159,7 +159,7 @@ setblock 52 105 27 minecraft:lectern[facing=north]
 setblock 42 105 31 minecraft:barrel
 setblock 47 109 28 minecraft:sea_lantern
 fill 42 105 31 43 105 31 minecraft:brown_carpet
-fill 45 105 31 49 105 31 minecraft:white_wool
+fill 45 105 30 49 105 30 minecraft:white_wool
 setblock 60 105 25 minecraft:iron_door[facing=north,half=lower,hinge=left,open=false]
 setblock 60 106 25 minecraft:iron_door[facing=north,half=upper,hinge=left,open=false]
 setblock 57 105 27 minecraft:white_bed[facing=east,part=foot]

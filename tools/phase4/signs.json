@@ -1,0 +1,991 @@
+{
+ "signs": [
+  {
+   "x": 45,
+   "y": 68,
+   "z": -4,
+   "facing": "south",
+   "lines": [
+    "[1F] 厨房②",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 57,
+   "y": 68,
+   "z": -4,
+   "facing": "south",
+   "lines": [
+    "[1F] 厨房③",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 70,
+   "y": 68,
+   "z": -4,
+   "facing": "south",
+   "lines": [
+    "[1F] カフェ＆ベーカリー",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 68,
+   "z": -11,
+   "facing": "west",
+   "lines": [
+    "[1F] 倉庫",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 68,
+   "y": 68,
+   "z": 5,
+   "facing": "west",
+   "lines": [
+    "[1F] 売店・ドラッグストア",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 68,
+   "y": 68,
+   "z": 17,
+   "facing": "west",
+   "lines": [
+    "[1F] 書店・雑貨",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 47,
+   "y": 68,
+   "z": 26,
+   "facing": "north",
+   "lines": [
+    "[1F] 配送・荷捌きセンター",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 62,
+   "y": 68,
+   "z": 26,
+   "facing": "north",
+   "lines": [
+    "[1F] 売店バックヤード",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 78,
+   "y": 68,
+   "z": 26,
+   "facing": "north",
+   "lines": [
+    "[1F] 書店倉庫・事務所",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 68,
+   "z": -23,
+   "facing": "west",
+   "lines": [
+    "[1F] 階段室 STAIRWELL",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 47,
+   "y": 75,
+   "z": -4,
+   "facing": "south",
+   "lines": [
+    "[2F] 医務室",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 61,
+   "y": 75,
+   "z": -4,
+   "facing": "south",
+   "lines": [
+    "[2F] 書店・雑貨 2F",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 72,
+   "y": 75,
+   "z": -4,
+   "facing": "south",
+   "lines": [
+    "[2F] カフェ 2F",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 75,
+   "z": -11,
+   "facing": "west",
+   "lines": [
+    "[2F] 倉庫・清掃控室",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 68,
+   "y": 75,
+   "z": 5,
+   "facing": "west",
+   "lines": [
+    "[2F] ATM＆両替所",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 68,
+   "y": 75,
+   "z": 17,
+   "facing": "west",
+   "lines": [
+    "[2F] クリーニング受付",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 47,
+   "y": 75,
+   "z": 26,
+   "facing": "north",
+   "lines": [
+    "[2F] 従業員休憩室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 62,
+   "y": 75,
+   "z": 26,
+   "facing": "north",
+   "lines": [
+    "[2F] 印刷・コピー室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 78,
+   "y": 75,
+   "z": 26,
+   "facing": "north",
+   "lines": [
+    "[2F] クリーニング倉庫",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 83,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[3F] ランドリー",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 59,
+   "y": 83,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[3F] リネン室",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 71,
+   "y": 83,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[3F] 備蓄・清掃庫",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 83,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[3F] ラウンジ",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 59,
+   "y": 83,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[3F] 自販機コーナー",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 71,
+   "y": 83,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[3F] トイレ",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 44,
+   "y": 83,
+   "z": 0,
+   "facing": "west",
+   "lines": [
+    "[3F] フィットネスジム",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 79,
+   "y": 83,
+   "z": 0,
+   "facing": "east",
+   "lines": [
+    "[3F] ジム・更衣室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 90,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[4F] シャワー室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 59,
+   "y": 90,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[4F] ランドリー",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 71,
+   "y": 90,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[4F] リネン室",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 90,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[4F] ラウンジ",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 59,
+   "y": 90,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[4F] 共用キッチン",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 71,
+   "y": 90,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[4F] 倉庫",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 44,
+   "y": 90,
+   "z": 0,
+   "facing": "west",
+   "lines": [
+    "[4F] 社員レジデンス",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 79,
+   "y": 90,
+   "z": 0,
+   "facing": "east",
+   "lines": [
+    "[4F] 社員個室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 63,
+   "y": 95,
+   "z": -11,
+   "facing": "south",
+   "lines": [
+    "[5F] HOTEL FRONT",
+    "権限: GUEST KEY CHECK-IN"
+   ]
+  },
+  {
+   "x": 44,
+   "y": 96,
+   "z": 0,
+   "facing": "west",
+   "lines": [
+    "[5F] HOTEL FRONT",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 79,
+   "y": 96,
+   "z": 0,
+   "facing": "east",
+   "lines": [
+    "[5F] 客室 501-506",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 96,
+   "z": -23,
+   "facing": "west",
+   "lines": [
+    "[5F] 階段室 STAIRWELL",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 101,
+   "z": -29,
+   "facing": "west",
+   "lines": [
+    "[6F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 107,
+   "z": -24,
+   "facing": "west",
+   "lines": [
+    "[7F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 113,
+   "z": -29,
+   "facing": "west",
+   "lines": [
+    "[8F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 119,
+   "z": -24,
+   "facing": "west",
+   "lines": [
+    "[9F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 125,
+   "z": -29,
+   "facing": "west",
+   "lines": [
+    "[10F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 131,
+   "z": -24,
+   "facing": "west",
+   "lines": [
+    "[11F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 137,
+   "z": -29,
+   "facing": "west",
+   "lines": [
+    "[12F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 82,
+   "y": 143,
+   "z": -24,
+   "facing": "west",
+   "lines": [
+    "[13F] HOTEL GUEST ROOMS",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 150,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[14F] スパ受付",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 58,
+   "y": 150,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[14F] 脱衣所A",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 71,
+   "y": 150,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[14F] 脱衣所B",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 47,
+   "y": 150,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[14F] 休憩ラウンジ",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 60,
+   "y": 150,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[14F] 水風呂・シャワー",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 72,
+   "y": 150,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[14F] 展望ラウンジ",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 44,
+   "y": 150,
+   "z": 0,
+   "facing": "west",
+   "lines": [
+    "[14F] 大浴場・サウナ",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 79,
+   "y": 150,
+   "z": 0,
+   "facing": "east",
+   "lines": [
+    "[14F] リラクゼーション",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 156,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[15F] レストラン厨房",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 58,
+   "y": 156,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[15F] VIP個室",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 71,
+   "y": 156,
+   "z": -24,
+   "facing": "south",
+   "lines": [
+    "[15F] バーラウンジ",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 47,
+   "y": 156,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[15F] 待合ラウンジ",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 60,
+   "y": 156,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[15F] 個室ダイニング",
+    "権限: HOTEL GUEST以上"
+   ]
+  },
+  {
+   "x": 72,
+   "y": 156,
+   "z": 24,
+   "facing": "north",
+   "lines": [
+    "[15F] バックヤード",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 58,
+   "y": 156,
+   "z": -21,
+   "facing": "north",
+   "lines": [
+    "[15F] 展望レストラン",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 58,
+   "y": 156,
+   "z": 21,
+   "facing": "south",
+   "lines": [
+    "[15F] 展望レストラン",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 44,
+   "y": 156,
+   "z": 0,
+   "facing": "west",
+   "lines": [
+    "[15F] 展望レストラン",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": 79,
+   "y": 156,
+   "z": 0,
+   "facing": "east",
+   "lines": [
+    "[15F] 展望レストラン",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": -2,
+   "y": 68,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[1F] 総合防災センター受付",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": -13,
+   "y": 68,
+   "z": 68,
+   "facing": "south",
+   "lines": [
+    "[1F] 警備詰所",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": -2,
+   "y": 68,
+   "z": 68,
+   "facing": "south",
+   "lines": [
+    "[1F] 更衣室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 68,
+   "z": 68,
+   "facing": "south",
+   "lines": [
+    "[1F] 法務・内部監査分室",
+    "権限: EXECUTIVE以上"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 68,
+   "z": 65,
+   "facing": "east",
+   "lines": [
+    "[1F] 階段室 STAIRWELL",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": -21,
+   "y": 68,
+   "z": 66,
+   "facing": "north",
+   "lines": [
+    "[1F] 脱出サイロ",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": -11,
+   "y": 75,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[2F] 防災指令室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 75,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[2F] 会議室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": -11,
+   "y": 75,
+   "z": 68,
+   "facing": "south",
+   "lines": [
+    "[2F] 防災本部事務室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 75,
+   "z": 68,
+   "facing": "south",
+   "lines": [
+    "[2F] 内部監査室",
+    "権限: EXECUTIVE以上"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 75,
+   "z": 57,
+   "facing": "east",
+   "lines": [
+    "[2F] 階段室 STAIRWELL",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": -11,
+   "y": 82,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[3F] 防災備蓄倉庫",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 82,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[3F] 研修・訓練室",
+    "権限: EMPLOYEE以上"
+   ]
+  },
+  {
+   "x": -11,
+   "y": 82,
+   "z": 68,
+   "facing": "south",
+   "lines": [
+    "[3F] 資機材庫",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 82,
+   "z": 68,
+   "facing": "south",
+   "lines": [
+    "[3F] 機械室",
+    "権限: SERVICE以上"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 82,
+   "z": 65,
+   "facing": "east",
+   "lines": [
+    "[3F] 階段室 STAIRWELL",
+    "権限: なし"
+   ]
+  },
+  {
+   "x": -19,
+   "y": 59,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B1F] 留置管理室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": -10,
+   "y": 59,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B1F] 証拠品検査室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": -2,
+   "y": 59,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B1F] 職員休憩室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 59,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B1F] 会議室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 59,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B1F] 通信設備室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 59,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B1F] 防災備蓄庫A",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 59,
+   "z": 47,
+   "facing": "west",
+   "lines": [
+    "[B1F] セキュリティ司令室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": -19,
+   "y": 51,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[B2F] 集団房G1",
+    "権限: SECURITY ONLY"
+   ]
+  },
+  {
+   "x": -11,
+   "y": 51,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[B2F] 独房B CELL BLOCK",
+    "権限: SECURITY ONLY"
+   ]
+  },
+  {
+   "x": -5,
+   "y": 51,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[B2F] 独房C CELL BLOCK",
+    "権限: SECURITY ONLY"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 51,
+   "z": 44,
+   "facing": "north",
+   "lines": [
+    "[B2F] 独房D CELL BLOCK",
+    "権限: SECURITY ONLY"
+   ]
+  },
+  {
+   "x": -21,
+   "y": 51,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B2F] 保安前室",
+    "権限: SECURITY ONLY"
+   ]
+  },
+  {
+   "x": -13,
+   "y": 51,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B2F] 証拠保管庫 EV-01",
+    "権限: SECURITY ONLY"
+   ]
+  },
+  {
+   "x": -4,
+   "y": 51,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B2F] 独房E CELL BLOCK",
+    "権限: SECURITY ONLY"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 51,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B2F] 機械室",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 51,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B2F] 予備房",
+    "権限: SECURITY以上"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 51,
+   "z": 60,
+   "facing": "north",
+   "lines": [
+    "[B2F] 予備倉庫",
+    "権限: SECURITY以上"
+   ]
+  }
+ ],
+ "representative_rooms": [
+  501,
+  601,
+  610,
+  611,
+  612
+ ]
+}

@@ -23,6 +23,11 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-27
+- **今回の追加（Step 4-8: 確定仕様 課題16）**：
+  - 生成器 `tools/phase4/gen_signs_furniture.py`（看板一覧は `tools/phase4/signs.json`）→ `build_signs.mcfunction`（主要ゾーンの壁看板 **98枚**、`oak_wall_sign`＋`data merge block` で `front_text` 4行: `[フロア] ゾーン名` / `権限: ○○以上`）と `build_room_furniture.mcfunction`（ホテル代表客室 501・601・610・611・612 に TV=`black_concrete`＋`smooth_quartz`枠 3幅×3高、社内端末=`lectern`、メニュー看板=`[フロア] ROOM SERVICE`）。
+  - 南西スイート（X11）のソファを Z=30 へ移動（6F〜13Fの `build_b6f..b13f` を再生成）。
+  - 実行順: 既存建築のあとに `/function corp_campus:build_signs` → `/function corp_campus:build_room_furniture`。
+  - 検証: 看板98枚すべて「空気マス＋背面が固体ブロック」を確認、家具セルは既存建築と衝突なし、ブロックID有効。**ゲーム内確認は未実施**（看板テキストとTVの見た目を確認のこと）。
 - **今回の追加（Step 4-2 / 4-3 / 4-4）**：
   - **Step 4-2**（B棟5F〜15F）: 生成器 `tools/phase4/gen_b_hotel.py` → `build_b5f`〜`build_b15f`（11本）。階高は **6ピッチ**（5F=92, 6F=98, 7F=104, 8F=110, 9F=116, 10F=122, 11F=128, 12F=134, 13F=140, 14F=146, 15F=152）。14F=温浴スパ、15F=展望レストラン＆バー（室内153..157、天井158、屋根159..160）。
   - 客室102室（5F: 501..506 の6室、6F〜13F: `<階>01..12` の12室/階）、客室扉 `iron_door` の座標は `tools/phase4/hotel_rooms.json`。5F中央区画はフロントロビー（チェックイン `(64,93,-5)` / チェックアウト `(62,93,-5)`）。
@@ -33,7 +38,7 @@
   - **Step 4-4**（時間帯・業務）: 生成器 `tools/phase4/gen_time_jobs.py` → `time_tick` / `time_advance` / `time_apply` / `time_phase_0..3,9` / `time_set_0..3,9` / `time_lights_dim` / `time_lights_full`（廊下照明 **420灯** を `sea_lantern`⇄`smooth_quartz`（D地下 y=54/62 は `polished_deepslate`）で切替）。`#global cc_time_phase`（0朝/1昼/2夜/3深夜/9非常）、1フェーズ=6000tick=5分。
   - 業務クエスト: プレート9か所（`build_job_plates`）と `job_tick` / `job_j1a..j3d` / `jobs`。J1 調理・配膳 300 CR（受付 73,65,-27 → 調理 44,65,-22 → 配膳 70,65,-10）、J2 物流運搬 350 CR（85,65,-12 → 85,72,-12）、J3 警備巡回 400 CR（-12,65,61 → 44,65,18 → 45,72,-3 → 20,57,50）。
   - `phase4_tick.mcfunction` 新規、`door_tick.mcfunction` 末尾から毎tick呼び出し。`status.mcfunction` を room/job/time/CR 表示に拡張。`load.mcfunction` / `tick.mcfunction` は未変更（既存 objective の再利用のみ）。
-  - 実行順: `/reload` → 既存: `build_b1f`→`build_b1f_ext`→`build_b2f`→`build_b2f_ext`→`build_b3f`→`build_b4f` → `build_b5f`→…→`build_b15f` → `build_d_base`→`build_d_above`→`build_d_under_ext` → `build_corridor` → `build_job_plates`。
+  - 実行順: `/reload` → 既存: `build_b1f`→`build_b1f_ext`→`build_b2f`→`build_b2f_ext`→`build_b3f`→`build_b4f` → `build_b5f`→…→`build_b15f` → `build_d_base`→`build_d_above`→`build_d_under_ext` → `build_corridor` → `build_job_plates` → （Step 4-8）`build_signs`→`build_room_furniture`。
   - 詳細座標と「設計書との矛盾・情報不足（要調整）」一覧は `docs/phase4_layout_plan.md` に記載（階高6ピッチ、EVは5F以上未対応、D棟・ホテル・時間帯・報酬のAI設計など16項目）。
   - 静的検証: ブロックID/JSON/関数参照 `bad: 0`、客室扉102すべて一致、ランプ297+71すべて `sea_lantern`、BFS（扉開放扱い）で48ターゲットすべて到達・客室扉セル102すべて到達。**ゲーム内確認は未実施**。
 - **今回の追加（Step 4-1）**：

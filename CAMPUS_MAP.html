@@ -375,6 +375,11 @@
       <p>設置したリーダーにICカードを使うと rank を判定して成功/失敗の音とレッドストーン出力（40tick）。スニーク＋空手右クリックで必要 rank を変更。</p>
     </div>
     <div class="feature">
+      <h4>看板・客室家具（Step 4-8）</h4>
+      <div class="where">全主要ゾーンの壁看板98枚／ホテル代表客室5室（501・601・610・611・612）</div>
+      <p>看板は「[フロア] ゾーン名」「権限: ○○以上」の2行。代表客室にはTV（black_concrete＋枠）、社内端末（lectern）、メニュー看板（ROOM SERVICE）を設置。<code>build_signs</code> と <code>build_room_furniture</code> で設置。</p>
+    </div>
+    <div class="feature">
       <h4>状態確認・カード発行</h4>
       <div class="where">チャットからコマンド</div>
       <p><code>/function corp_campus:give_card_0〜6</code> で rank 付きICカードと残高1000 CRを付与。 <code>/function corp_campus:status</code> で rank／CR／部屋／業務／時間帯／jailed を表示。</p>
@@ -527,7 +532,9 @@
 /function corp_campus:build_d_above
 /function corp_campus:build_d_under_ext
 /function corp_campus:build_corridor
-/function corp_campus:build_job_plates</pre>
+/function corp_campus:build_job_plates
+/function corp_campus:build_signs
+/function corp_campus:build_room_furniture</pre>
       <div class="note">既存ワールドでは、変更したファイルの分だけ再実行（例：1F/2F南側拡張は build_b1f_ext と build_b2f_ext）。</div>
     </div>
     <div class="card">
@@ -572,7 +579,7 @@
         <li>D棟1F北玄関は屋外（未建築）に面するため、現状はB棟から地上で直接行けない。</li>
         <li>非常事態（9）は警報・全点灯・メッセージのみ（防火シャッター等は未実装）。</li>
         <li>時間帯で消灯するのは廊下の照明420灯（B棟3F〜15F、D棟廊下）。MVP区画・1F/2F・A/C棟は対象外。</li>
-        <li>BGM・環境音・テクスチャは未整備（バニラ音のみ）。</li>
+        <li>BGM・環境音・テクスチャは未整備（バニラ音のみ。Step 4-7でRP作成予定）。</li>
         <li>ホテルのチェックアウト忘れは自動解放されない。</li>
       </ul>
     </div>

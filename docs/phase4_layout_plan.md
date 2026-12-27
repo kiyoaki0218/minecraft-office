@@ -231,4 +231,19 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 13. **業務クエストの報酬・条件が未定義**: 報酬 300/350/400 CR、必要ランク `cc_role>=1`（Employee 以上）、プレート式、進捗は `cc_job_status`/`cc_j_step1..2`。多人数の同時受注可。再受注可。
 14. **BGM・環境音・テクスチャ**: リソースパック未作成のためバニラ音（`note_block.pling/chime/bass`）のみ。`resourcepack/corp_campus_rp/POLISH_CHECKLIST.md` は未対応。
 15. **Phase 5 以降の未建築要素**: A棟・C棟・中央広場・B1Fプロムナード（駅）・スカイブリッジ（Y100）など。15F天井158のためスカイブリッジ接続は15Fより下の階で要検討。
-16. **看板・客室内装の詳細**: テレビ/端末・レストランのメニュー・看板表示（`sign` のテキスト）は簡易ブロックのみで、個別の文言は未設定。
+16. **看板・客室内装の詳細**: 確定仕様（`docs/corporate_campus_resolution_spec.md` 5-5）に合わせて Step 4-8 で実装済み（下記「Step 4-8」参照）。看板は `oak_wall_sign`＋`data merge block`、客室家具は TV・lectern端末・メニュー看板。RP導入後に3Dモデルへ差し替える前提。
+
+## Step 4-8: 看板・ホテル代表客室家具（確定仕様 課題16）
+
+生成器: `tools/phase4/gen_signs_furniture.py`（一覧は `tools/phase4/signs.json`）。実行順: 既存建築のあとに `build_signs` → `build_room_furniture`。
+
+### 看板（`build_signs.mcfunction`、98枚）
+- 形式: `[フロア] ゾーン名` / `権限: ○○以上`（1行目 gold・太字、2行目 yellow）。`oak_wall_sign[facing=...]` を置き、`data merge block` で `front_text.messages`（4行）を設定。壁の内側・扉の上など、背面が固体ブロックの空気マスに設置。
+- 設置対象: B棟1F〜15Fの主要ゾーン（各室・受付・階段室・EV/フロント入口など）、D棟1F〜3F・B1F・B2Fの主要室（受付・指令室・監査室・独房B〜E・集団房G1・証拠保管庫EV-01・保安前室・サイロ出口など）。全座標は生成時にワールドシミュレータで「空気マス＋背面固体」を検証済み。
+
+### ホテル代表客室家具（`build_room_furniture.mcfunction`）
+- 対象: 501（5Fスタンダード）／601（6Fスタンダード）／610（北西スイート）／611（南西スイート）／612（中央西スイート）。
+- TV: `black_concrete` 画面＋`smooth_quartz` 枠（3幅×3高、上段=枠・中段=画面・下段=枠）。
+- 社内端末: `lectern`（TV横の壁際）。
+- メニュー看板: `[フロア] ROOM SERVICE` / 朝食時間・内線 / `権限: HOTEL GUEST` の壁看板。
+- あわせて南西スイート（X11）のソファを `Z=30` に移動（TVを南壁 `Z=31` に置くため）。
