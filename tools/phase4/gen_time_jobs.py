@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+# Step 4-4: 時間帯サイクル (cc_time_phase) と業務クエスト (cc_job_status) の mcfunction を生成する。
+# 出力:
+#   time_tick / time_advance / time_apply / time_phase_0..3,9 / time_set_0..3,9
+#   time_lights_dim / time_lights_full
+#   build_job_plates / job_tick / job_* (9プレート用ハンドラ) / jobs
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', '..', 'datapack', 'corp_campus', 'data', 'corp_campus', 'function')
+
+
+def save(name, lines):
+    with open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(lines) + '\n')
+    print(name, len([l for l in lines if l and not l.startswith('#')]), 'commands')
+
+
+def collect_lamps():
+    lamps = set()
+    for fn in ('lamps_hotel.json', 'lamps_d.json'):
+        p = os.path.join(HERE, fn)
+        if os.path.exists(p):
+            for x, y, z in json.load(open(p, encoding='utf-8')):
+                lamps.add((x, y, z))
+    # B棟3F/4F (Step 4-1) の外周廊下・東通路の sea_lantern を取り込む
+    for fn in ('build_b3f.mcfunction', 'build_b4f.mcfunction'):
+        p = os.path.join(OUT, fn)
+        if not os.path.exists(p):
+            continue
+        for line in open(p, encoding='utf-8'):
+            m = re.match(r'setblock (-?\d+) (-?\d+) (-?\d+) minecraft:sea_lantern$', line.strip())
+            if not m:
+                continue
+            x, y, z = int(m[1]), int(m[2]), int(m[3])
+            if (41 <= x <= 44) or (79 <= x <= 82) or (-24 <= z <= -21) or (21 <= z <= 24):
+                lamps.add((x, y, z))
+    return sorted(lamps)
+
+
+def gen_time():
+    lamps = collect_lamps()
+    dim = ['# Step 4-4: 昼・深夜に公共廊下の照明を消灯 (sea_lantern → smooth_quartz)',
+           '# 対象: B棟3F〜15F 廊下 / D棟1F〜3F 廊下 / D棟B1F・B2F 廊下 (計 %d)' % len(lamps)]
+    full = ['# Step 4-4: 朝・夜・非常時に公共廊下の照明を点灯 (sea_lantern に戻す)',
+            '# 対象: B棟3F〜15F 廊下 / D棟1F〜3F 廊下 / D棟B1F・B2F 廊下 (計 %d)' % len(lamps)]
+    for x, y, z in lamps:
+        dim_mat = 'minecraft:polished_deepslate' if y in (54, 62) else 'minecraft:smooth_quartz'
+        dim.append(f'setblock {x} {y} {z} {dim_mat}')
+        full.append(f'setblock {x} {y} {z} minecraft:sea_lantern')
+    save('time_lights_dim.mcfunction', dim)
+    save('time_lights_full.mcfunction', full)
+
+    save('time_tick.mcfunction', [
+        '# Step 4-4: 時間帯サイクル タイマー (1フェーズ = 6000tick = 5分、1周20分)',
+        '# タイマー値は #timer の cc_time_phase スコア、現在フェーズは #global cc_time_phase (0:朝/1:昼/2:夜/3:深夜/9:非常)',
+        '# 呼び出し: phase4_tick.mcfunction',
+        'execute if score #global cc_time_phase matches 0..3 run scoreboard players add #timer cc_time_phase 1',
+        'execute if score #timer cc_time_phase matches 6000.. run function corp_campus:time_advance',
+    ])
+    save('time_advance.mcfunction', [
+        '# Step 4-4: 次の時間帯へ進める (0→1→2→3→0)。非常事態(9)は自動で進まない。',
+        'scoreboard players set #timer cc_time_phase 0',
+        'execute if score #global cc_time_phase matches 0 run scoreboard players set #global cc_time_phase 1',
+        'execute if score #global cc_time_phase matches 1 run scoreboard players set #global cc_time_phase 2',
+        'execute if score #global cc_time_phase matches 2 run scoreboard players set #global cc_time_phase 3',
+        'execute if score #global cc_time_phase matches 3 run scoreboard players set #global cc_time_phase 0',
+        'function corp_campus:time_apply',
+    ])
+    save('time_apply.mcfunction', [
+        '# Step 4-4: cc_time_phase に応じて時刻・照明・演出を切り替える',
+        'execute if score #global cc_time_phase matches 0 run function corp_campus:time_phase_0',
+        'execute if score #global cc_time_phase matches 1 run function corp_campus:time_phase_1',
+        'execute if score #global cc_time_phase matches 2 run function corp_campus:time_phase_2',
+        'execute if score #global cc_time_phase matches 3 run function corp_campus:time_phase_3',
+        'execute if score #global cc_time_phase matches 9 run function corp_campus:time_phase_9',
+    ])
+    save('time_phase_0.mcfunction', [
+        '# Step 4-4: 朝 (0) — 出勤・開店準備',
+        'time set 1000',
+        'function corp_campus:time_lights_full',
+        'playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 1.2',
+        'title @a title [{"text":"朝 (6:00)","color":"gold","bold":true}]',
+        'title @a subtitle [{"text":"出勤・開店準備の時間帯 — 街の照明が点灯します","color":"yellow"}]',
+    ])
+    save('time_phase_1.mcfunction', [
+        '# Step 4-4: 昼 (1) — 商業ピーク・公共廊下は消灯で省エネ',
+        'time set 6000',
+        'function corp_campus:time_lights_dim',
+        'playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 1.5',
+        'title @a title [{"text":"昼 (12:00)","color":"gold","bold":true}]',
+        'title @a subtitle [{"text":"商業フロアがにぎわう時間帯 — 公共廊下の照明を消灯","color":"yellow"}]',
+    ])
+    save('time_phase_2.mcfunction', [
+        '# Step 4-4: 夜 (2) — ホテル・スパ・展望バー・コンビニ',
+        'time set 13000',
+        'function corp_campus:time_lights_full',
+        'playsound minecraft:block.note_block.chime master @a ~ ~ ~ 1 1.0',
+        'title @a title [{"text":"夜 (18:00)","color":"gold","bold":true}]',
+        'title @a subtitle [{"text":"ホテル・スパ・展望バーの時間帯 — 全照明を点灯","color":"yellow"}]',
+    ])
+    save('time_phase_3.mcfunction', [
+        '# Step 4-4: 深夜 (3) — 巡回警備・搬入・裏通路',
+        'time set 18000',
+        'function corp_campus:time_lights_dim',
+        'playsound minecraft:block.note_block.bass master @a ~ ~ ~ 1 0.8',
+        'title @a title [{"text":"深夜 (0:00)","color":"gold","bold":true}]',
+        'title @a subtitle [{"text":"巡回警備・搬入の時間帯 — 公共廊下の照明を消灯","color":"yellow"}]',
+    ])
+    save('time_phase_9.mcfunction', [
+        '# Step 4-4: 非常事態 (9) — 全棟警戒モード (自動では進まない)',
+        'scoreboard players set #global cc_alert 2',
+        'time set 18000',
+        'function corp_campus:time_lights_full',
+        'playsound minecraft:block.note_block.bass master @a ~ ~ ~ 1 0.5',
+        'title @a title [{"text":"非常事態 (cc_time_phase=9)","color":"red","bold":true}]',
+        'title @a subtitle [{"text":"全棟警戒モード — 解除は /function corp_campus:time_set_0 など","color":"red"}]',
+    ])
+    for n in (0, 1, 2, 3, 9):
+        save(f'time_set_{n}.mcfunction', [
+            f'# Step 4-4: 時間帯を手動で {n} に設定して反映する',
+            f'scoreboard players set #global cc_time_phase {n}',
+            'scoreboard players set #timer cc_time_phase 0',
+            'function corp_campus:time_apply',
+        ])
+
+
+# ---------------------------------------------------------------- 業務クエスト
+PLATES = [
+    # (key, x, y, z, job, role, label)
+    ('j1a', 73, 65, -27, 'j1a', '調理・配膳 受付 (B棟1F カフェ)'),
+    ('j1b', 44, 65, -22, 'j1b', '調理・配膳 調理 (B棟1F 厨房②)'),
+    ('j1c', 70, 65, -10, 'j1c', '調理・配膳 配膳 (B棟1F カフェ)'),
+    ('j2a', 85, 65, -12, 'j2a', '物流運搬 受付 (B棟1F 倉庫)'),
+    ('j2b', 85, 72, -12, 'j2b', '物流運搬 納品 (B棟2F 倉庫)'),
+    ('j3a', -12, 65, 61, 'j3a', '警備巡回 受付 (D棟1F 警備詰所)'),
+    ('j3b', 44, 65, 18, 'j3b', '警備巡回 チェックポイント1 (B棟1F EVロビー)'),
+    ('j3c', 45, 72, -3, 'j3c', '警備巡回 チェックポイント2 (B棟2F 北側廊下)'),
+    ('j3d', 20, 57, 50, 'j3d', '警備巡回 チェックポイント3 (D棟B1F 監視室)'),
+]
+PLATE_BLOCK = 'minecraft:heavy_weighted_pressure_plate'
+
+
+def title(text, color='green'):
+    return '[{"text":"[業務] ","color":"aqua","bold":true},{"text":"' + text + '","color":"' + color + '"}]'
+
+
+def gen_jobs():
+    # プレート設置
+    lines = ['# Step 4-4: 業務クエスト用プレート設置 (heavy_weighted_pressure_plate)',
+             '# 実行方法: /function corp_campus:build_job_plates']
+    for key, x, y, z, fn, label in PLATES:
+        lines.append(f'setblock {x} {y} {z} {PLATE_BLOCK}')
+    lines.append('tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-4 業務クエスト用プレート9個を設置しました（/function corp_campus:jobs で案内）。","color":"green"}]')
+    save('build_job_plates.mcfunction', lines)
+
+    # job_tick
+    lines = ['# Step 4-4: 業務クエスト用プレートの踏み直し防止とトリガー',
+             '# 呼び出し: phase4_tick.mcfunction']
+    for key, x, y, z, fn, label in PLATES:
+        lines.append(f'execute as @a[tag=!cc_p_{key}] at @s unless block ~ ~ ~ {PLATE_BLOCK} run tag @s add cc_p_{key}')
+    for key, x, y, z, fn, label in PLATES:
+        lines.append(f'execute as @a[tag=cc_p_{key}] at @s if block {x} {y} {z} {PLATE_BLOCK} run function corp_campus:job_{fn}')
+    save('job_tick.mcfunction', lines)
+
+    accept_help = [
+        'tag @s remove cc_j_tmp',
+        'tag @s remove cc_j_new',
+        'execute if items entity @s weapon.mainhand minecraft:paper[minecraft:custom_data~{cc_card:true}] if entity @s[scores={cc_role=1..}] run tag @s add cc_j_tmp',
+        'execute unless entity @s[tag=cc_j_tmp] run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5',
+        'execute unless entity @s[tag=cc_j_tmp] run title @s actionbar ' + title('ICカード（Employee以上）をメインハンドに持ってください', 'red'),
+        'execute if entity @s[tag=cc_j_tmp,scores={cc_job_status=1..}] run title @s actionbar ' + title('すでに業務を受注中です（完了してから受注してください）', 'yellow'),
+    ]
+
+    def accept_fn(key, job_no, text):
+        lines = [f'# Step 4-4: 業務クエスト{job_no} 受注プレート',
+                 f'tag @s remove cc_p_{key}']
+        lines += accept_help
+        lines += [
+            'execute if entity @s[tag=cc_j_tmp,scores={cc_job_status=0}] run tag @s add cc_j_new',
+            f'execute if entity @s[tag=cc_j_new] run scoreboard players set @s cc_job_status {job_no}',
+            'execute if entity @s[tag=cc_j_new] run tag @s remove cc_j_step1',
+            'execute if entity @s[tag=cc_j_new] run tag @s remove cc_j_step2',
+            'execute if entity @s[tag=cc_j_new] run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.6',
+            'execute if entity @s[tag=cc_j_new] run scoreboard players add #global cc_log_seq 1',
+            'execute if entity @s[tag=cc_j_new] run title @s actionbar ' + title(text),
+            'tag @s remove cc_j_new',
+            'tag @s remove cc_j_tmp',
+        ]
+        save(f'job_{key}.mcfunction', lines)
+
+    def step_fn(key, job_no, step_no, text):
+        lines = [f'# Step 4-4: 業務クエスト{job_no} チェックポイント{step_no}',
+                 f'tag @s remove cc_p_{key}',
+                 'tag @s remove cc_j_new',
+                 f'execute if entity @s[scores={{cc_job_status={job_no}}}] unless entity @s[tag=cc_j_step{step_no}] run tag @s add cc_j_new',
+                 f'execute if entity @s[tag=cc_j_new] run tag @s add cc_j_step{step_no}',
+                 'execute if entity @s[tag=cc_j_new] run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.4',
+                 'execute if entity @s[tag=cc_j_new] run title @s actionbar ' + title(text),
+                 f'execute if entity @s[tag=cc_j_new,scores={{cc_job_status={job_no}}}] run scoreboard players add @s cc_job_status 0',
+                 f'execute unless entity @s[tag=cc_j_new] if entity @s[tag=cc_j_step{step_no}] run title @s actionbar ' + title('このチェックポイントは確認済みです', 'yellow'),
+                f'execute unless entity @s[scores={{cc_job_status={job_no}}}] unless entity @s[tag=cc_j_step{step_no}] run title @s actionbar ' + title('この業務は受注していません', 'yellow'),
+                 'tag @s remove cc_j_new']
+        # 不要な行 (スコアを0にする行) を除去
+        lines = [l for l in lines if 'scoreboard players add @s cc_job_status 0' not in l]
+        save(f'job_{key}.mcfunction', lines)
+
+    def complete_fn(key, job_no, reward, req, ok_text, hint_text):
+        lines = [f'# Step 4-4: 業務クエスト{job_no} 完了 (報酬 {reward} CR)',
+                 f'tag @s remove cc_p_{key}',
+                 'tag @s remove cc_j_new',
+                 f'execute if entity @s[scores={{cc_job_status={job_no}}}' + req + '] run tag @s add cc_j_new',
+                 'execute if entity @s[tag=cc_j_new] run scoreboard players add @s cc_credit ' + str(reward),
+                 'execute if entity @s[tag=cc_j_new] run scoreboard players set @s cc_job_status 0',
+                 'execute if entity @s[tag=cc_j_new] run tag @s remove cc_j_step1',
+                 'execute if entity @s[tag=cc_j_new] run tag @s remove cc_j_step2',
+                 'execute if entity @s[tag=cc_j_new] run scoreboard players add #global cc_log_seq 1',
+                 'execute if entity @s[tag=cc_j_new] run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 1 1.4',
+                 'execute if entity @s[tag=cc_j_new] run title @s actionbar [{"text":"[業務] ","color":"aqua","bold":true},{"text":"' + ok_text + ' (+' + str(reward) + ' CR / 残高 ","color":"green"},{"score":{"name":"@s","objective":"cc_credit"},"color":"yellow"},{"text":" CR)","color":"green"}]',
+                 f'execute if entity @s[scores={{cc_job_status={job_no}}}] unless entity @s[' + 'tag=cc_j_new] run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.6',
+                 f'execute if entity @s[scores={{cc_job_status={job_no}}}] unless entity @s[' + 'tag=cc_j_new] run title @s actionbar ' + title(hint_text, 'yellow'),
+                 f'execute unless entity @s[scores={{cc_job_status={job_no}}}] unless entity @s[' + 'tag=cc_j_new] run title @s actionbar ' + title('この業務は受注していません', 'yellow'),
+                 'tag @s remove cc_j_new']
+        save(f'job_{key}.mcfunction', lines)
+
+    # 受注
+    accept_fn('j1a', 1, '調理・配膳 を受注: 厨房② (B棟1F 北) で調理 → カフェで配膳 → 300 CR')
+    accept_fn('j2a', 2, '物流運搬 を受注: B棟1F 倉庫 → B棟2F 倉庫へ納品 → 350 CR')
+    accept_fn('j3a', 3, '警備巡回 を受注: B棟1F EVロビー → B棟2F 北廊下 → D棟B1F 監視室 → 400 CR')
+    # 途中チェックポイント
+    step_fn('j1b', 1, 1, '調理完了: カフェ (B棟1F) のカウンター前で配膳してください')
+    step_fn('j3b', 3, 1, '巡回チェックポイント1 確認: 次は B棟2F 北側廊下 (45,72,-3)')
+    step_fn('j3c', 3, 2, '巡回チェックポイント2 確認: 最後に D棟B1F 監視室 (20,57,50)')
+    # 完了
+    complete_fn('j1c', 1, 300, ',tag=cc_j_step1', '調理・配膳 完了', '先に厨房② (44,65,-22) のプレートで調理してください')
+    complete_fn('j2b', 2, 350, '', '物流運搬 完了', '物流運搬を受注していません')
+    complete_fn('j3d', 3, 400, ',tag=cc_j_step2', '警備巡回 完了', 'チェックポイント1と2を先に回ってください')
+
+    # 案内
+    save('jobs.mcfunction', [
+        '# Step 4-4: 業務クエストの案内をチャットに表示',
+        'tellraw @s [{"text":"=== 業務クエスト (cc_job_status) ===","color":"aqua","bold":true}]',
+        'tellraw @s [{"text":"受注には ICカード (Employee以上) をメインハンドに持ってプレートに乗る必要があります。","color":"white"}]',
+        'tellraw @s [{"text":"[1] 調理・配膳 (300 CR): 受注 (73,65,-27 カフェ) → 調理 (44,65,-22 厨房②) → 配膳 (70,65,-10 カフェ)","color":"green"}]',
+        'tellraw @s [{"text":"[2] 物流運搬 (350 CR): 受注 (85,65,-12 B棟1F倉庫) → 納品 (85,72,-12 B棟2F倉庫)","color":"green"}]',
+        'tellraw @s [{"text":"[3] 警備巡回 (400 CR): 受注 (-12,65,61 D棟1F警備詰所) → (44,65,18 B棟1F EVロビー) → (45,72,-3 B棟2F北廊下) → (20,57,50 D棟B1F監視室)","color":"green"}]',
+        'tellraw @s [{"text":"時間帯: 0:朝 / 1:昼 / 2:夜 / 3:深夜 / 9:非常事態。5分ごとに自動で進みます (/function corp_campus:time_set_0〜3,9 で手動切替)。","color":"yellow"}]',
+    ])
+
+
+if __name__ == '__main__':
+    gen_time()
+    gen_jobs()

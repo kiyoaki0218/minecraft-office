@@ -10,10 +10,10 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 4 進行中（Step 4-1 実装済み・ゲーム内確認待ち） |
-| **直近で完了したStep** | **`Step 4-1`（B棟 1F〜4F フル拡張。静的検証OK・実機確認待ち）** |
-| **次に着手するStep** | **`Step 4-2`（着手前に 5F〜15F の階高を6ピッチでよいか確認）** |
-| **最新Gitコミット** | `feat: Step 4-1 B-wing 1F-4F full expansion`（Step 2-4 / 3-1〜3-4 のAntigravity分は未コミットのまま） |
+| **現在のフェーズ** | Phase 4 実装完了・ゲーム内確認待ち（Step 4-1 はユーザー目視確認済み） |
+| **直近で完了したStep** | **`Step 4-2` / `Step 4-3` / `Step 4-4`（ホテル5F〜15F・D棟地上/地下拡張・時間帯/照明/業務クエスト。静的検証OK・実機確認待ち）** |
+| **次に着手するStep** | **`Step 4-2〜4-4` の実機確認と、`docs/phase4_layout_plan.md` の「設計書との矛盾・情報不足」の調整** |
+| **最新Gitコミット** | `feat: Step 4-4 time-of-day cycle, lighting and job quests`（Step 2-4 / 3-1〜3-4 のAntigravity分は未コミットのまま） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
@@ -22,6 +22,19 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-27
+- **今回の追加（Step 4-2 / 4-3 / 4-4）**：
+  - **Step 4-2**（B棟5F〜15F）: 生成器 `tools/phase4/gen_b_hotel.py` → `build_b5f`〜`build_b15f`（11本）。階高は **6ピッチ**（5F=92, 6F=98, 7F=104, 8F=110, 9F=116, 10F=122, 11F=128, 12F=134, 13F=140, 14F=146, 15F=152）。14F=温浴スパ、15F=展望レストラン＆バー（室内153..157、天井158、屋根159..160）。
+  - 客室102室（5F: 501..506 の6室、6F〜13F: `<階>01..12` の12室/階）、客室扉 `iron_door` の座標は `tools/phase4/hotel_rooms.json`。5F中央区画はフロントロビー（チェックイン `(64,93,-5)` / チェックアウト `(62,93,-5)`）。
+  - 予約・鍵（`gen_hotel_dp.py`）: `hotel_init`（`#room<ID>` を0で初期化）/ `hotel_tick` / `hotel_checkin` / `hotel_checkout` / `hotel_deny` / `hotel_doors`。`cc_room_id` スコアボード（プレイヤー=部屋ID、偽プレイヤー `#room<ID>`=0空室/1使用中）を再利用。チェックインは `cc_role>=3`＋メインハンドICカード。扉は部屋ID一致＋`cc_role>=3`＋カードで開閉。
+  - 廊下照明（時間帯消灯用）は `tools/phase4/lamps_hotel.json`（297灯）。
+  - 注意（修正済み）: 5Fシェルの天井位置が誤って階段を塞いでいたため `shell()` を「室内4高（fy+1..fy+4）＋天井 fy+5」に修正。階段室の扉開口が壁埋め戻しで塞がれないよう `floor_layout` → `stairwell6` の順に変更。
+  - **Step 4-3**（D棟）: 生成器 `tools/phase4/gen_d.py` → `build_d_above.mcfunction`（地上1F=64/2F=71/3F=78、屋根84、階段室 X15..18/Z57..66、1F北玄関 Z=40 X-2..1）/ `build_d_under_ext.mcfunction`（B1F=56/B2F=48 の X-24..24,Z40..72 拡張、既存MVPとの開口 B1F X=8 Z47..48 / B2F X=8 Z41..42、新設鉄扉7か所、脱出サイロ X-23..-19/Z68..71、1F梯子シャフト延長）/ `d_door_tick.mcfunction`（新設7扉を Security(role>=4)＋カードで開閉）。廊下照明は `tools/phase4/lamps_d.json`（71灯）。
+  - **Step 4-4**（時間帯・業務）: 生成器 `tools/phase4/gen_time_jobs.py` → `time_tick` / `time_advance` / `time_apply` / `time_phase_0..3,9` / `time_set_0..3,9` / `time_lights_dim` / `time_lights_full`（廊下照明 **420灯** を `sea_lantern`⇄`smooth_quartz`（D地下 y=54/62 は `polished_deepslate`）で切替）。`#global cc_time_phase`（0朝/1昼/2夜/3深夜/9非常）、1フェーズ=6000tick=5分。
+  - 業務クエスト: プレート9か所（`build_job_plates`）と `job_tick` / `job_j1a..j3d` / `jobs`。J1 調理・配膳 300 CR（受付 73,65,-27 → 調理 44,65,-22 → 配膳 70,65,-10）、J2 物流運搬 350 CR（85,65,-12 → 85,72,-12）、J3 警備巡回 400 CR（-12,65,61 → 44,65,18 → 45,72,-3 → 20,57,50）。
+  - `phase4_tick.mcfunction` 新規、`door_tick.mcfunction` 末尾から毎tick呼び出し。`status.mcfunction` を room/job/time/CR 表示に拡張。`load.mcfunction` / `tick.mcfunction` は未変更（既存 objective の再利用のみ）。
+  - 実行順: `/reload` → 既存: `build_b1f`→`build_b1f_ext`→`build_b2f`→`build_b2f_ext`→`build_b3f`→`build_b4f` → `build_b5f`→…→`build_b15f` → `build_d_base`→`build_d_above`→`build_d_under_ext` → `build_corridor` → `build_job_plates`。
+  - 詳細座標と「設計書との矛盾・情報不足（要調整）」一覧は `docs/phase4_layout_plan.md` に記載（階高6ピッチ、EVは5F以上未対応、D棟・ホテル・時間帯・報酬のAI設計など16項目）。
+  - 静的検証: ブロックID/JSON/関数参照 `bad: 0`、客室扉102すべて一致、ランプ297+71すべて `sea_lantern`、BFS（扉開放扱い）で48ターゲットすべて到達・客室扉セル102すべて到達。**ゲーム内確認は未実施**。
 - **今回の追加（Step 4-1）**：
   - B棟フルサイズ `X:40..88, Z:-32..32` の 1F〜4F を生成する mcfunction を4本追加。レイアウトと座標は `docs/phase4_layout_plan.md` に記載。生成器は `tools/phase4/gen_b_low.py`。
   - `build_b1f_ext.mcfunction`：1F北側（厨房② X41..51 / 厨房③ X53..63 / カフェ X65..77 / 倉庫 X84..87、廊下 Z-4..-1）と東側（売店 X70..87,Z1..10 / 書店 X70..87,Z12..23、廊下 X65..68）。MVP 1F 北壁 Z=0 に開口2か所（X43..44, X57..58）。
@@ -99,7 +112,7 @@
   - 搬入・配膳の詰め物は最小限（1ブロック小物）。見た目の調整は Step 3-4 で実施。
   - ローカルに未pushのコミットがある（`8cca585`、`8884e7f`、Step 2-1 のコミット）。push はユーザーが `git push` で行う。
 - **次のAIへの1行指示**：
-  - `docs/corporate_campus_master_spec.md` の `Step 4-1`（B棟の `X:+40..+88, Z:-32..+32` に既存MVPを壊さず1F〜4Fを拡張するゾーン配置計画と仮建築用mcfunction分割作成）に着手してください。
+  - ユーザーが実機確認した結果と、`docs/phase4_layout_plan.md` の「設計書との矛盾・情報不足（要調整）」への調整指示を受けて、Step 4-2〜4-4 の修正または Phase 5 に進んでください。
 
 ---
 
@@ -113,6 +126,9 @@
   - 2026-12-27：Step 4-1 は静的検証のみ。実機での階段の向き・見た目・MVP壁開口の通り具合は未確認。
   - 2026-12-27：Step 4-1 の生成物は 3F/4F が MVP の上に載る（Y78以上）。既存MVPの天井Y77・屋根は壊していない。
   - 2026-12-26：POS決済が動かない → `pos_register` の `heavy_weighted_pressure_plate[powered=true]` が解析エラー（26.4 では `powered` プロパティが無い）。プロパティを外し、足元のブロック種類だけで判定するように修正。
+  - 2026-12-27：Step 4-2 のシェル天井位置の誤り（Y96に天井→階段が塞がる）と `floor_layout`/`stairwell6` の順序（階段室扉が壁で埋まる）を修正し、BFSで5F〜15F到達を確認。
+  - 2026-12-27：業務J3のCP1プレートを受付動線上の表玄関 (42,65,12) からB棟1F EVロビー (44,65,18) へ移動（入口通過のたびに「未受注」表示が出るのを回避）。
+  - 2026-12-27：Step 4-2〜4-4 は静的検証のみ。実機での階段接続・ホテル受付/扉・D棟・時間帯/照明・業務クエストは未確認。
   - 実機確認時に「発生場所 / 現象 / 再現手順」を追記する。
 
 ---
@@ -121,7 +137,10 @@
 
 | 日付 | Step | 担当AI | 結果 | ひとことメモ |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-27 | Step 4-1 | Freebuff | 実装済み（静的検証OK） | B棟1F〜4Fフル拡張のmcfunction4本＋生成器＋レイアウト計画。実機確認待ち |
+| 2026-12-27 | Step 4-4 | Freebuff | 実装済み（静的検証OK） | 時間帯サイクル（5分/フェーズ）・廊下照明420灯切替・業務クエスト3種（300/350/400 CR）。実機確認待ち |
+| 2026-12-27 | Step 4-3 | Freebuff | 実装済み（静的検証OK） | D棟地上1F〜3F＋地下B1F/B2F拡張＋脱出サイロ＋保安扉7か所。実機確認待ち |
+| 2026-12-27 | Step 4-2 | Freebuff | 実装済み（静的検証OK） | B棟5F〜15F（6ピッチ）ホテル102室・スパ・レストラン＋予約/鍵関数。実機確認待ち |
+| 2026-12-27 | Step 4-1 | Freebuff | 完了（ユーザー目視確認済み） | B棟1F〜4Fフル拡張のmcfunction4本＋生成器＋レイアウト計画 |
 | 2026-12-27 | Step 3-3 / 3-4 | Antigravity | 完了 | ElevatorBlock実装・ポリッシュチェックリスト作成・ビルド＆mods反映完了 |
 | 2026-12-27 | Step 3-2 | Antigravity | 完了 | ICCardReaderBlock実装・`BUILD SUCCESSFUL`（ユーザー確認済み） |
 | 2026-12-27 | Step 3-1 | Antigravity | 完了 | mod/corp_campus/ 最小Fabric Modテンプレート作成（JDK 21/Gradle未導入） |
