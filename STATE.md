@@ -27,6 +27,7 @@
   - 生成器 `tools/phase4/gen_signs_furniture.py`（看板一覧は `tools/phase4/signs.json`）→ `build_signs.mcfunction`（主要ゾーンの壁看板 **98枚**、`oak_wall_sign`＋`data merge block` で `front_text` 4行: `[フロア] ゾーン名` / `権限: ○○以上`）と `build_room_furniture.mcfunction`（ホテル代表客室 501・601・610・611・612 に TV=`black_concrete`＋`smooth_quartz`枠 3幅×3高、社内端末=`lectern`、メニュー看板=`[フロア] ROOM SERVICE`）。
   - 南西スイート（X11）のソファを Z=30 へ移動（6F〜13Fの `build_b6f..b13f` を再生成）。
   - 実行順: 既存建築のあとに `/function corp_campus:build_signs` → `/function corp_campus:build_room_furniture`。
+  - **注意**: 実機ワールド `saves/検証/datapacks/corp_campus` はプロジェクトのコピー。`build_signs` / `build_room_furniture` と更新した `build_b6f..b13f` は 2026-12-27 に同期済み。以後の変更も都度コピーが必要。
   - 検証: 看板98枚すべて「空気マス＋背面が固体ブロック」を確認、家具セルは既存建築と衝突なし、ブロックID有効。**ゲーム内確認は未実施**（看板テキストとTVの見た目を確認のこと）。
 - **今回の追加（Step 4-2 / 4-3 / 4-4）**：
   - **Step 4-2**（B棟5F〜15F）: 生成器 `tools/phase4/gen_b_hotel.py` → `build_b5f`〜`build_b15f`（11本）。階高は **6ピッチ**（5F=92, 6F=98, 7F=104, 8F=110, 9F=116, 10F=122, 11F=128, 12F=134, 13F=140, 14F=146, 15F=152）。14F=温浴スパ、15F=展望レストラン＆バー（室内153..157、天井158、屋根159..160）。
