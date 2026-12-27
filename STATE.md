@@ -24,7 +24,7 @@
 - **担当AI**：Freebuff
 - **更新日**：2026-12-27
 - **今回の追加（Step 4-8: 確定仕様 課題16）**：
-  - 生成器 `tools/phase4/gen_signs_furniture.py`（看板一覧は `tools/phase4/signs.json`）→ `build_signs.mcfunction`（主要ゾーンの壁看板 **98枚**、`oak_wall_sign`＋`data merge block` で `front_text` 4行: `[フロア] ゾーン名` / `権限: ○○以上`）と `build_room_furniture.mcfunction`（ホテル代表客室 501・601・610・611・612 に TV=`black_concrete`＋`smooth_quartz`枠 3幅×3高、社内端末=`lectern`、メニュー看板=`[フロア] ROOM SERVICE`）。
+  - 生成器 `tools/phase4/gen_signs_furniture.py`（看板一覧は `tools/phase4/signs.json`）→ `build_signs.mcfunction`（主要ゾーンの壁看板 **98枚**、`oak_wall_sign`＋`data merge block` で `front_text` 4行: `[フロア] ゾーン名` / `権限: ○○以上`）と `build_room_furniture.mcfunction`（ホテル代表客室 501・601・610・611・612 に TV=`black_concrete`＋`smooth_quartz`枠 3幅×3高、社内端末=`lectern`、メニュー看板=`[フロア] ルームサービス`）。
   - 南西スイート（X11）のソファを Z=30 へ移動（6F〜13Fの `build_b6f..b13f` を再生成）。
   - 実行順: 既存建築のあとに `/function corp_campus:build_signs` → `/function corp_campus:build_room_furniture`。
   - **注意**: 実機ワールド `saves/検証/datapacks/corp_campus` はプロジェクトのコピー。`build_signs` / `build_room_furniture` と更新した `build_b6f..b13f` は 2026-12-27 に同期済み。以後の変更も都度コピーが必要。

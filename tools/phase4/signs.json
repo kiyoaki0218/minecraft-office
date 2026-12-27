@@ -7,7 +7,7 @@
    "facing": "south",
    "lines": [
     "[1F] 厨房②",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -17,7 +17,7 @@
    "facing": "south",
    "lines": [
     "[1F] 厨房③",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -37,7 +37,7 @@
    "facing": "west",
    "lines": [
     "[1F] 倉庫",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -67,7 +67,7 @@
    "facing": "north",
    "lines": [
     "[1F] 配送・荷捌きセンター",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -77,7 +77,7 @@
    "facing": "north",
    "lines": [
     "[1F] 売店バックヤード",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -87,7 +87,7 @@
    "facing": "north",
    "lines": [
     "[1F] 書店倉庫・事務所",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -96,7 +96,7 @@
    "z": -23,
    "facing": "west",
    "lines": [
-    "[1F] 階段室 STAIRWELL",
+    "[1F] 階段室",
     "権限: なし"
    ]
   },
@@ -116,7 +116,7 @@
    "z": -4,
    "facing": "south",
    "lines": [
-    "[2F] 書店・雑貨 2F",
+    "[2F] 書店・雑貨 2階",
     "権限: なし"
    ]
   },
@@ -126,7 +126,7 @@
    "z": -4,
    "facing": "south",
    "lines": [
-    "[2F] カフェ 2F",
+    "[2F] カフェ 2階",
     "権限: なし"
    ]
   },
@@ -137,7 +137,7 @@
    "facing": "west",
    "lines": [
     "[2F] 倉庫・清掃控室",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -146,7 +146,7 @@
    "z": 5,
    "facing": "west",
    "lines": [
-    "[2F] ATM＆両替所",
+    "[2F] 現金自動預払機・両替所",
     "権限: なし"
    ]
   },
@@ -167,7 +167,7 @@
    "facing": "north",
    "lines": [
     "[2F] 従業員休憩室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -177,7 +177,7 @@
    "facing": "north",
    "lines": [
     "[2F] 印刷・コピー室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -187,7 +187,7 @@
    "facing": "north",
    "lines": [
     "[2F] クリーニング倉庫",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -197,7 +197,7 @@
    "facing": "south",
    "lines": [
     "[3F] ランドリー",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -207,7 +207,7 @@
    "facing": "south",
    "lines": [
     "[3F] リネン室",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -217,7 +217,7 @@
    "facing": "south",
    "lines": [
     "[3F] 備蓄・清掃庫",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -227,7 +227,7 @@
    "facing": "north",
    "lines": [
     "[3F] ラウンジ",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -257,7 +257,7 @@
    "facing": "west",
    "lines": [
     "[3F] フィットネスジム",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -267,7 +267,7 @@
    "facing": "east",
    "lines": [
     "[3F] ジム・更衣室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -277,7 +277,7 @@
    "facing": "south",
    "lines": [
     "[4F] シャワー室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -287,7 +287,7 @@
    "facing": "south",
    "lines": [
     "[4F] ランドリー",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -297,7 +297,7 @@
    "facing": "south",
    "lines": [
     "[4F] リネン室",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -307,7 +307,7 @@
    "facing": "north",
    "lines": [
     "[4F] ラウンジ",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -317,7 +317,7 @@
    "facing": "north",
    "lines": [
     "[4F] 共用キッチン",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -327,7 +327,7 @@
    "facing": "north",
    "lines": [
     "[4F] 倉庫",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -337,7 +337,7 @@
    "facing": "west",
    "lines": [
     "[4F] 社員レジデンス",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -347,7 +347,7 @@
    "facing": "east",
    "lines": [
     "[4F] 社員個室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -356,8 +356,8 @@
    "z": -11,
    "facing": "south",
    "lines": [
-    "[5F] HOTEL FRONT",
-    "権限: GUEST KEY CHECK-IN"
+    "[5F] ホテルフロント受付",
+    "権限: 宿泊者鍵チェックイン"
    ]
   },
   {
@@ -366,8 +366,8 @@
    "z": 0,
    "facing": "west",
    "lines": [
-    "[5F] HOTEL FRONT",
-    "権限: HOTEL GUEST以上"
+    "[5F] ホテルフロント",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -377,7 +377,7 @@
    "facing": "east",
    "lines": [
     "[5F] 客室 501-506",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -386,7 +386,7 @@
    "z": -23,
    "facing": "west",
    "lines": [
-    "[5F] 階段室 STAIRWELL",
+    "[5F] 階段室",
     "権限: なし"
    ]
   },
@@ -396,8 +396,8 @@
    "z": -29,
    "facing": "west",
    "lines": [
-    "[6F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[6F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -406,8 +406,8 @@
    "z": -24,
    "facing": "west",
    "lines": [
-    "[7F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[7F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -416,8 +416,8 @@
    "z": -29,
    "facing": "west",
    "lines": [
-    "[8F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[8F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -426,8 +426,8 @@
    "z": -24,
    "facing": "west",
    "lines": [
-    "[9F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[9F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -436,8 +436,8 @@
    "z": -29,
    "facing": "west",
    "lines": [
-    "[10F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[10F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -446,8 +446,8 @@
    "z": -24,
    "facing": "west",
    "lines": [
-    "[11F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[11F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -456,8 +456,8 @@
    "z": -29,
    "facing": "west",
    "lines": [
-    "[12F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[12F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -466,8 +466,8 @@
    "z": -24,
    "facing": "west",
    "lines": [
-    "[13F] HOTEL GUEST ROOMS",
-    "権限: HOTEL GUEST以上"
+    "[13F] 客室フロア",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -477,7 +477,7 @@
    "facing": "south",
    "lines": [
     "[14F] スパ受付",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -487,7 +487,7 @@
    "facing": "south",
    "lines": [
     "[14F] 脱衣所A",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -497,7 +497,7 @@
    "facing": "south",
    "lines": [
     "[14F] 脱衣所B",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -507,7 +507,7 @@
    "facing": "north",
    "lines": [
     "[14F] 休憩ラウンジ",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -517,7 +517,7 @@
    "facing": "north",
    "lines": [
     "[14F] 水風呂・シャワー",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -527,7 +527,7 @@
    "facing": "north",
    "lines": [
     "[14F] 展望ラウンジ",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -537,7 +537,7 @@
    "facing": "west",
    "lines": [
     "[14F] 大浴場・サウナ",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -547,7 +547,7 @@
    "facing": "east",
    "lines": [
     "[14F] リラクゼーション",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -557,7 +557,7 @@
    "facing": "south",
    "lines": [
     "[15F] レストラン厨房",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -566,8 +566,8 @@
    "z": -24,
    "facing": "south",
    "lines": [
-    "[15F] VIP個室",
-    "権限: HOTEL GUEST以上"
+    "[15F] 貴賓個室",
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -597,7 +597,7 @@
    "facing": "north",
    "lines": [
     "[15F] 個室ダイニング",
-    "権限: HOTEL GUEST以上"
+    "権限: ホテル宿泊者以上"
    ]
   },
   {
@@ -607,7 +607,7 @@
    "facing": "north",
    "lines": [
     "[15F] バックヤード",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -667,7 +667,7 @@
    "facing": "south",
    "lines": [
     "[1F] 警備詰所",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -677,7 +677,7 @@
    "facing": "south",
    "lines": [
     "[1F] 更衣室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -687,7 +687,7 @@
    "facing": "south",
    "lines": [
     "[1F] 法務・内部監査分室",
-    "権限: EXECUTIVE以上"
+    "権限: 役員以上"
    ]
   },
   {
@@ -696,7 +696,7 @@
    "z": 65,
    "facing": "east",
    "lines": [
-    "[1F] 階段室 STAIRWELL",
+    "[1F] 階段室",
     "権限: なし"
    ]
   },
@@ -707,7 +707,7 @@
    "facing": "north",
    "lines": [
     "[1F] 脱出サイロ",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -717,7 +717,7 @@
    "facing": "north",
    "lines": [
     "[2F] 防災指令室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -727,7 +727,7 @@
    "facing": "north",
    "lines": [
     "[2F] 会議室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -737,7 +737,7 @@
    "facing": "south",
    "lines": [
     "[2F] 防災本部事務室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -747,7 +747,7 @@
    "facing": "south",
    "lines": [
     "[2F] 内部監査室",
-    "権限: EXECUTIVE以上"
+    "権限: 役員以上"
    ]
   },
   {
@@ -756,7 +756,7 @@
    "z": 57,
    "facing": "east",
    "lines": [
-    "[2F] 階段室 STAIRWELL",
+    "[2F] 階段室",
     "権限: なし"
    ]
   },
@@ -767,7 +767,7 @@
    "facing": "north",
    "lines": [
     "[3F] 防災備蓄倉庫",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -777,7 +777,7 @@
    "facing": "north",
    "lines": [
     "[3F] 研修・訓練室",
-    "権限: EMPLOYEE以上"
+    "権限: 従業員以上"
    ]
   },
   {
@@ -787,7 +787,7 @@
    "facing": "south",
    "lines": [
     "[3F] 資機材庫",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -797,7 +797,7 @@
    "facing": "south",
    "lines": [
     "[3F] 機械室",
-    "権限: SERVICE以上"
+    "権限: サービス以上"
    ]
   },
   {
@@ -806,7 +806,7 @@
    "z": 65,
    "facing": "east",
    "lines": [
-    "[3F] 階段室 STAIRWELL",
+    "[3F] 階段室",
     "権限: なし"
    ]
   },
@@ -817,7 +817,7 @@
    "facing": "north",
    "lines": [
     "[B1F] 留置管理室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -827,7 +827,7 @@
    "facing": "north",
    "lines": [
     "[B1F] 証拠品検査室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -837,7 +837,7 @@
    "facing": "north",
    "lines": [
     "[B1F] 職員休憩室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -847,7 +847,7 @@
    "facing": "north",
    "lines": [
     "[B1F] 会議室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -857,7 +857,7 @@
    "facing": "north",
    "lines": [
     "[B1F] 通信設備室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -867,7 +867,7 @@
    "facing": "north",
    "lines": [
     "[B1F] 防災備蓄庫A",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -877,7 +877,7 @@
    "facing": "west",
    "lines": [
     "[B1F] セキュリティ司令室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -887,7 +887,7 @@
    "facing": "north",
    "lines": [
     "[B2F] 集団房G1",
-    "権限: SECURITY ONLY"
+    "権限: 警備のみ"
    ]
   },
   {
@@ -896,8 +896,8 @@
    "z": 44,
    "facing": "north",
    "lines": [
-    "[B2F] 独房B CELL BLOCK",
-    "権限: SECURITY ONLY"
+    "[B2F] 独房B",
+    "権限: 警備のみ"
    ]
   },
   {
@@ -906,8 +906,8 @@
    "z": 44,
    "facing": "north",
    "lines": [
-    "[B2F] 独房C CELL BLOCK",
-    "権限: SECURITY ONLY"
+    "[B2F] 独房C",
+    "権限: 警備のみ"
    ]
   },
   {
@@ -916,8 +916,8 @@
    "z": 44,
    "facing": "north",
    "lines": [
-    "[B2F] 独房D CELL BLOCK",
-    "権限: SECURITY ONLY"
+    "[B2F] 独房D",
+    "権限: 警備のみ"
    ]
   },
   {
@@ -927,7 +927,7 @@
    "facing": "north",
    "lines": [
     "[B2F] 保安前室",
-    "権限: SECURITY ONLY"
+    "権限: 警備のみ"
    ]
   },
   {
@@ -936,8 +936,8 @@
    "z": 60,
    "facing": "north",
    "lines": [
-    "[B2F] 証拠保管庫 EV-01",
-    "権限: SECURITY ONLY"
+    "[B2F] 証拠保管庫1号",
+    "権限: 警備のみ"
    ]
   },
   {
@@ -946,8 +946,8 @@
    "z": 60,
    "facing": "north",
    "lines": [
-    "[B2F] 独房E CELL BLOCK",
-    "権限: SECURITY ONLY"
+    "[B2F] 独房E",
+    "権限: 警備のみ"
    ]
   },
   {
@@ -957,7 +957,7 @@
    "facing": "north",
    "lines": [
     "[B2F] 機械室",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -967,7 +967,7 @@
    "facing": "north",
    "lines": [
     "[B2F] 予備房",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   },
   {
@@ -977,7 +977,7 @@
    "facing": "north",
    "lines": [
     "[B2F] 予備倉庫",
-    "権限: SECURITY以上"
+    "権限: 警備以上"
    ]
   }
  ],
