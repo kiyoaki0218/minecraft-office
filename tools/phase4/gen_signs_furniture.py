@@ -17,11 +17,13 @@ def save(name, lines):
 
 
 def jtext(text, color=None, bold=False):
-    s = '{"text":"' + text + '"'
+    """SNBT のテキストコンポーネント (1.21.5+ は JSON 文字列ではなく素の SNBT)。"""
+    t = text.replace(chr(92), chr(92) * 2).replace(chr(34), chr(92) + chr(34))
+    s = '{text:"' + t + '"'
     if color:
-        s += ',"color":"' + color + '"'
+        s += ',color:"' + color + '"'
     if bold:
-        s += ',"bold":true'
+        s += ',bold:true'
     return s + '}'
 
 
@@ -35,8 +37,8 @@ def sign_commands(x, y, z, facing, lines, colors=None, bold_first=True):
         if i < len(lines) and lines[i]:
             msgs.append(jtext(lines[i], colors[i] if i < len(colors) else None, bold_first and i == 0))
         else:
-            msgs.append('{"text":""}')
-    nbt = "{front_text:{messages:['" + "','".join(msgs) + "'],color:\"black\",has_glowing_text:0b}}"
+            msgs.append('{text:""}')
+    nbt = "{front_text:{messages:[" + ",".join(msgs) + "],color:\"black\",has_glowing_text:0b}}"
     out.append(f'data merge block {x} {y} {z} {nbt}')
     return out
 
@@ -174,7 +176,7 @@ def main():
     # ---- build_signs.mcfunction
     lines = ['# Step 4-8: 主要ゾーンの看板 (確定フォーマット: [フロア] ゾーン名 / 権限: ○○以上)',
              '# 実行方法: /function corp_campus:build_signs',
-             '# 看板は oak_wall_sign。front_text に4行のテキストを data merge で設定する。',
+             '# 看板は oak_wall_sign。front_text に4行のテキストを data merge で設定する（1.21.5+ は素の SNBT コンポーネント）。',
              '# 方角: 北=-Z / 南=+Z / 西=-X / 東=+X', '']
     for x, y, z, facing, text_lines in SIGNS:
         lines += sign_commands(x, y, z, facing, text_lines)
