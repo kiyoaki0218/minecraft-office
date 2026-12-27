@@ -23,6 +23,7 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-27
+  - **2026-12-27 時間帯サイクルの修正**: `time_advance` が `#global cc_time_phase` を連続代入していたため1回で複数フェーズ進み、常に同じ時間帯（昼表示）になっていた。`#next` に次の値を入れてから `#global` へ反映する方式に変更。ワールドコピーへ同期済み。
 - **今回の追加（Step 4-8: 確定仕様 課題16）**：
   - 生成器 `tools/phase4/gen_signs_furniture.py`（看板一覧は `tools/phase4/signs.json`）→ `build_signs.mcfunction`（主要ゾーンの壁看板 **98枚**、`oak_wall_sign`＋`data merge block` で `front_text` 4行（1.21.5+ の素の SNBT コンポーネント `{text:"..."}`）: `[フロア] ゾーン名` / `権限: ○○以上`）と `build_room_furniture.mcfunction`（ホテル代表客室 501・601・610・611・612 に TV=`black_concrete`＋`smooth_quartz`枠 3幅×3高、社内端末=`lectern`、メニュー看板=`[フロア] ルームサービス`）。
   - 南西スイート（X11）のソファを Z=30 へ移動（6F〜13Fの `build_b6f..b13f` を再生成）。
