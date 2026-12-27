@@ -1,0 +1,1226 @@
+[
+ {
+  "id": 501,
+  "floor": 5,
+  "fy": 92,
+  "type": "suite_n",
+  "door": [
+   46,
+   93,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 502,
+  "floor": 5,
+  "fy": 92,
+  "type": "suite_n",
+  "door": [
+   58,
+   93,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 503,
+  "floor": 5,
+  "fy": 92,
+  "type": "suite_n",
+  "door": [
+   71,
+   93,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 504,
+  "floor": 5,
+  "fy": 92,
+  "type": "suite_s",
+  "door": [
+   47,
+   93,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 505,
+  "floor": 5,
+  "fy": 92,
+  "type": "suite_s",
+  "door": [
+   60,
+   93,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 506,
+  "floor": 5,
+  "fy": 92,
+  "type": "suite_s",
+  "door": [
+   72,
+   93,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 601,
+  "floor": 6,
+  "fy": 98,
+  "type": "suite_n",
+  "door": [
+   46,
+   99,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 602,
+  "floor": 6,
+  "fy": 98,
+  "type": "suite_n",
+  "door": [
+   58,
+   99,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 603,
+  "floor": 6,
+  "fy": 98,
+  "type": "suite_n",
+  "door": [
+   71,
+   99,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 604,
+  "floor": 6,
+  "fy": 98,
+  "type": "suite_s",
+  "door": [
+   47,
+   99,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 605,
+  "floor": 6,
+  "fy": 98,
+  "type": "suite_s",
+  "door": [
+   60,
+   99,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 606,
+  "floor": 6,
+  "fy": 98,
+  "type": "suite_s",
+  "door": [
+   72,
+   99,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 607,
+  "floor": 6,
+  "fy": 98,
+  "type": "standard_n",
+  "door": [
+   50,
+   99,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 608,
+  "floor": 6,
+  "fy": 98,
+  "type": "standard_n",
+  "door": [
+   61,
+   99,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 609,
+  "floor": 6,
+  "fy": 98,
+  "type": "standard_n",
+  "door": [
+   72,
+   99,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 610,
+  "floor": 6,
+  "fy": 98,
+  "type": "standard_s",
+  "door": [
+   50,
+   99,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 611,
+  "floor": 6,
+  "fy": 98,
+  "type": "standard_s",
+  "door": [
+   61,
+   99,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 612,
+  "floor": 6,
+  "fy": 98,
+  "type": "standard_s",
+  "door": [
+   72,
+   99,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 701,
+  "floor": 7,
+  "fy": 104,
+  "type": "suite_n",
+  "door": [
+   46,
+   105,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 702,
+  "floor": 7,
+  "fy": 104,
+  "type": "suite_n",
+  "door": [
+   58,
+   105,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 703,
+  "floor": 7,
+  "fy": 104,
+  "type": "suite_n",
+  "door": [
+   71,
+   105,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 704,
+  "floor": 7,
+  "fy": 104,
+  "type": "suite_s",
+  "door": [
+   47,
+   105,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 705,
+  "floor": 7,
+  "fy": 104,
+  "type": "suite_s",
+  "door": [
+   60,
+   105,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 706,
+  "floor": 7,
+  "fy": 104,
+  "type": "suite_s",
+  "door": [
+   72,
+   105,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 707,
+  "floor": 7,
+  "fy": 104,
+  "type": "standard_n",
+  "door": [
+   50,
+   105,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 708,
+  "floor": 7,
+  "fy": 104,
+  "type": "standard_n",
+  "door": [
+   61,
+   105,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 709,
+  "floor": 7,
+  "fy": 104,
+  "type": "standard_n",
+  "door": [
+   72,
+   105,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 710,
+  "floor": 7,
+  "fy": 104,
+  "type": "standard_s",
+  "door": [
+   50,
+   105,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 711,
+  "floor": 7,
+  "fy": 104,
+  "type": "standard_s",
+  "door": [
+   61,
+   105,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 712,
+  "floor": 7,
+  "fy": 104,
+  "type": "standard_s",
+  "door": [
+   72,
+   105,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 801,
+  "floor": 8,
+  "fy": 110,
+  "type": "suite_n",
+  "door": [
+   46,
+   111,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 802,
+  "floor": 8,
+  "fy": 110,
+  "type": "suite_n",
+  "door": [
+   58,
+   111,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 803,
+  "floor": 8,
+  "fy": 110,
+  "type": "suite_n",
+  "door": [
+   71,
+   111,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 804,
+  "floor": 8,
+  "fy": 110,
+  "type": "suite_s",
+  "door": [
+   47,
+   111,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 805,
+  "floor": 8,
+  "fy": 110,
+  "type": "suite_s",
+  "door": [
+   60,
+   111,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 806,
+  "floor": 8,
+  "fy": 110,
+  "type": "suite_s",
+  "door": [
+   72,
+   111,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 807,
+  "floor": 8,
+  "fy": 110,
+  "type": "standard_n",
+  "door": [
+   50,
+   111,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 808,
+  "floor": 8,
+  "fy": 110,
+  "type": "standard_n",
+  "door": [
+   61,
+   111,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 809,
+  "floor": 8,
+  "fy": 110,
+  "type": "standard_n",
+  "door": [
+   72,
+   111,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 810,
+  "floor": 8,
+  "fy": 110,
+  "type": "standard_s",
+  "door": [
+   50,
+   111,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 811,
+  "floor": 8,
+  "fy": 110,
+  "type": "standard_s",
+  "door": [
+   61,
+   111,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 812,
+  "floor": 8,
+  "fy": 110,
+  "type": "standard_s",
+  "door": [
+   72,
+   111,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 901,
+  "floor": 9,
+  "fy": 116,
+  "type": "suite_n",
+  "door": [
+   46,
+   117,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 902,
+  "floor": 9,
+  "fy": 116,
+  "type": "suite_n",
+  "door": [
+   58,
+   117,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 903,
+  "floor": 9,
+  "fy": 116,
+  "type": "suite_n",
+  "door": [
+   71,
+   117,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 904,
+  "floor": 9,
+  "fy": 116,
+  "type": "suite_s",
+  "door": [
+   47,
+   117,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 905,
+  "floor": 9,
+  "fy": 116,
+  "type": "suite_s",
+  "door": [
+   60,
+   117,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 906,
+  "floor": 9,
+  "fy": 116,
+  "type": "suite_s",
+  "door": [
+   72,
+   117,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 907,
+  "floor": 9,
+  "fy": 116,
+  "type": "standard_n",
+  "door": [
+   50,
+   117,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 908,
+  "floor": 9,
+  "fy": 116,
+  "type": "standard_n",
+  "door": [
+   61,
+   117,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 909,
+  "floor": 9,
+  "fy": 116,
+  "type": "standard_n",
+  "door": [
+   72,
+   117,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 910,
+  "floor": 9,
+  "fy": 116,
+  "type": "standard_s",
+  "door": [
+   50,
+   117,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 911,
+  "floor": 9,
+  "fy": 116,
+  "type": "standard_s",
+  "door": [
+   61,
+   117,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 912,
+  "floor": 9,
+  "fy": 116,
+  "type": "standard_s",
+  "door": [
+   72,
+   117,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1001,
+  "floor": 10,
+  "fy": 122,
+  "type": "suite_n",
+  "door": [
+   46,
+   123,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1002,
+  "floor": 10,
+  "fy": 122,
+  "type": "suite_n",
+  "door": [
+   58,
+   123,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1003,
+  "floor": 10,
+  "fy": 122,
+  "type": "suite_n",
+  "door": [
+   71,
+   123,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1004,
+  "floor": 10,
+  "fy": 122,
+  "type": "suite_s",
+  "door": [
+   47,
+   123,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1005,
+  "floor": 10,
+  "fy": 122,
+  "type": "suite_s",
+  "door": [
+   60,
+   123,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1006,
+  "floor": 10,
+  "fy": 122,
+  "type": "suite_s",
+  "door": [
+   72,
+   123,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1007,
+  "floor": 10,
+  "fy": 122,
+  "type": "standard_n",
+  "door": [
+   50,
+   123,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1008,
+  "floor": 10,
+  "fy": 122,
+  "type": "standard_n",
+  "door": [
+   61,
+   123,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1009,
+  "floor": 10,
+  "fy": 122,
+  "type": "standard_n",
+  "door": [
+   72,
+   123,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1010,
+  "floor": 10,
+  "fy": 122,
+  "type": "standard_s",
+  "door": [
+   50,
+   123,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1011,
+  "floor": 10,
+  "fy": 122,
+  "type": "standard_s",
+  "door": [
+   61,
+   123,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1012,
+  "floor": 10,
+  "fy": 122,
+  "type": "standard_s",
+  "door": [
+   72,
+   123,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1101,
+  "floor": 11,
+  "fy": 128,
+  "type": "suite_n",
+  "door": [
+   46,
+   129,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1102,
+  "floor": 11,
+  "fy": 128,
+  "type": "suite_n",
+  "door": [
+   58,
+   129,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1103,
+  "floor": 11,
+  "fy": 128,
+  "type": "suite_n",
+  "door": [
+   71,
+   129,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1104,
+  "floor": 11,
+  "fy": 128,
+  "type": "suite_s",
+  "door": [
+   47,
+   129,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1105,
+  "floor": 11,
+  "fy": 128,
+  "type": "suite_s",
+  "door": [
+   60,
+   129,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1106,
+  "floor": 11,
+  "fy": 128,
+  "type": "suite_s",
+  "door": [
+   72,
+   129,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1107,
+  "floor": 11,
+  "fy": 128,
+  "type": "standard_n",
+  "door": [
+   50,
+   129,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1108,
+  "floor": 11,
+  "fy": 128,
+  "type": "standard_n",
+  "door": [
+   61,
+   129,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1109,
+  "floor": 11,
+  "fy": 128,
+  "type": "standard_n",
+  "door": [
+   72,
+   129,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1110,
+  "floor": 11,
+  "fy": 128,
+  "type": "standard_s",
+  "door": [
+   50,
+   129,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1111,
+  "floor": 11,
+  "fy": 128,
+  "type": "standard_s",
+  "door": [
+   61,
+   129,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1112,
+  "floor": 11,
+  "fy": 128,
+  "type": "standard_s",
+  "door": [
+   72,
+   129,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1201,
+  "floor": 12,
+  "fy": 134,
+  "type": "suite_n",
+  "door": [
+   46,
+   135,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1202,
+  "floor": 12,
+  "fy": 134,
+  "type": "suite_n",
+  "door": [
+   58,
+   135,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1203,
+  "floor": 12,
+  "fy": 134,
+  "type": "suite_n",
+  "door": [
+   71,
+   135,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1204,
+  "floor": 12,
+  "fy": 134,
+  "type": "suite_s",
+  "door": [
+   47,
+   135,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1205,
+  "floor": 12,
+  "fy": 134,
+  "type": "suite_s",
+  "door": [
+   60,
+   135,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1206,
+  "floor": 12,
+  "fy": 134,
+  "type": "suite_s",
+  "door": [
+   72,
+   135,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1207,
+  "floor": 12,
+  "fy": 134,
+  "type": "standard_n",
+  "door": [
+   50,
+   135,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1208,
+  "floor": 12,
+  "fy": 134,
+  "type": "standard_n",
+  "door": [
+   61,
+   135,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1209,
+  "floor": 12,
+  "fy": 134,
+  "type": "standard_n",
+  "door": [
+   72,
+   135,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1210,
+  "floor": 12,
+  "fy": 134,
+  "type": "standard_s",
+  "door": [
+   50,
+   135,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1211,
+  "floor": 12,
+  "fy": 134,
+  "type": "standard_s",
+  "door": [
+   61,
+   135,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1212,
+  "floor": 12,
+  "fy": 134,
+  "type": "standard_s",
+  "door": [
+   72,
+   135,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1301,
+  "floor": 13,
+  "fy": 140,
+  "type": "suite_n",
+  "door": [
+   46,
+   141,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1302,
+  "floor": 13,
+  "fy": 140,
+  "type": "suite_n",
+  "door": [
+   58,
+   141,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1303,
+  "floor": 13,
+  "fy": 140,
+  "type": "suite_n",
+  "door": [
+   71,
+   141,
+   -25
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1304,
+  "floor": 13,
+  "fy": 140,
+  "type": "suite_s",
+  "door": [
+   47,
+   141,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1305,
+  "floor": 13,
+  "fy": 140,
+  "type": "suite_s",
+  "door": [
+   60,
+   141,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1306,
+  "floor": 13,
+  "fy": 140,
+  "type": "suite_s",
+  "door": [
+   72,
+   141,
+   25
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1307,
+  "floor": 13,
+  "fy": 140,
+  "type": "standard_n",
+  "door": [
+   50,
+   141,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1308,
+  "floor": 13,
+  "fy": 140,
+  "type": "standard_n",
+  "door": [
+   61,
+   141,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1309,
+  "floor": 13,
+  "fy": 140,
+  "type": "standard_n",
+  "door": [
+   72,
+   141,
+   -3
+  ],
+  "facing": "south"
+ },
+ {
+  "id": 1310,
+  "floor": 13,
+  "fy": 140,
+  "type": "standard_s",
+  "door": [
+   50,
+   141,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1311,
+  "floor": 13,
+  "fy": 140,
+  "type": "standard_s",
+  "door": [
+   61,
+   141,
+   2
+  ],
+  "facing": "north"
+ },
+ {
+  "id": 1312,
+  "floor": 13,
+  "fy": 140,
+  "type": "standard_s",
+  "door": [
+   72,
+   141,
+   2
+  ],
+  "facing": "north"
+ }
+]

@@ -67,3 +67,6 @@ execute unless entity @a[x=22,y=49,z=43,dx=4,dy=1,dz=6,tag=cc_has_card,scores={c
 execute unless entity @a[x=22,y=49,z=43,dx=4,dy=1,dz=6,tag=cc_has_card,scores={cc_role=4..}] if block 24 50 47 minecraft:iron_door[open=true] run setblock 24 50 47 minecraft:iron_door[facing=west,half=upper,hinge=left,open=false]
 execute as @a[x=22,y=49,z=43,dx=4,dy=1,dz=6,tag=!cc_has_card] unless score @s cc_door_cd matches 1.. run function corp_campus:door_deny
 execute as @a[x=22,y=49,z=43,dx=4,dy=1,dz=6,tag=cc_has_card,scores={cc_role=..3}] unless score @s cc_door_cd matches 1.. run function corp_campus:door_deny
+
+# ========== Phase 4 追加分（ホテル・D棟新設扉・時間帯・業務） ==========
+function corp_campus:phase4_tick
