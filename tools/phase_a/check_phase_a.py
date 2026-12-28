@@ -342,6 +342,27 @@ else:
         if "as @a at @s run playsound corp_campus:sfx.siren_loop master @s ~ ~ ~" not in l:
             err("lockdown_tick.mcfunction: siren must play at each player's position (@s)")
 
+# サイレン/警戒音は event.raid.horn（vanilla sounds.json 側の volume=0.01）を
+# type=event で参照すると実効音量が 0.01 倍になり無音同然になる。
+# 実ファイル (raidhorn_0N) を type=file で直接参照し volume>=0.8 であること。
+sounds = load_json(RP / "assets" / "corp_campus" / "sounds.json") or {}
+for sid in ["sfx.siren_loop", "voice.alert_on"]:
+    reg = sounds.get(sid) or {}
+    entries = reg.get("sounds") or []
+    if not entries:
+        err(f"sounds.json: {sid} missing")
+    for e in entries:
+        name = str(e.get("name", ""))
+        if "event.raid.horn" in name:
+            err(f"sounds.json: {sid} must not reference event.raid.horn (vanilla volume=0.01 makes it inaudible)")
+        # name may be namespaced (e.g. minecraft:event/raid/raidhorn_01) or default-namespace
+        # (event/raid/raidhorn_01); resolve to its path part for the check
+        path_part = name.split(":")[-1]
+        if e.get("type") != "file" or not path_part.startswith("event/raid/raidhorn_"):
+            err(f"sounds.json: {sid} must directly reference raidhorn file (got {name!r}, type={e.get('type')!r})")
+        if float(e.get("volume", 1.0)) < 0.8:
+            err(f"sounds.json: {sid} volume too low ({e.get('volume')})")
+
 # ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------

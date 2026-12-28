@@ -44,7 +44,7 @@
   "sfx.siren_loop": {
     "subtitle": "subtitles.corp_campus.sfx.siren_loop",
     "sounds": [
-      { "name": "minecraft:event.raid.horn", "type": "event", "volume": 0.7, "pitch": 1.0 }
+      { "name": "event/raid/raidhorn_01", "type": "file", "volume": 1.0, "pitch": 1.0 }
     ]
   },
   "voice.ev_arrive": {
@@ -56,7 +56,7 @@
   "voice.alert_on": {
     "subtitle": "subtitles.corp_campus.voice.alert_on",
     "sounds": [
-      { "name": "minecraft:event.raid.horn", "type": "event", "volume": 1.0, "pitch": 0.7 }
+      { "name": "event/raid/raidhorn_02", "type": "file", "volume": 1.0, "pitch": 0.8 }
     ]
   },
   "voice.alert_off": {

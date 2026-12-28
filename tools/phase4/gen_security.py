@@ -94,7 +94,7 @@ def gen_security():
         '# まだタイマーが動いておらず、未収監のプレイヤーが進入した場合に発報',
         'execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players set #global cc_alert 2',
         'execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players add #global cc_log_seq 1',
-        'execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run playsound corp_campus:sfx.log_alert master @a ~ ~ ~ 1 0.7',
+        'execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] at @s run playsound corp_campus:sfx.log_alert master @a ~ ~ ~ 1 0.7',
         'execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run tellraw @a [{"text":"[警報] ","color":"red","bold":true},{"selector":"@s","color":"yellow"},{"text":" が立入禁止区画 (56,65,19) に不法侵入しました！3秒後にD棟B2F独房Aへ転送します。","color":"red"}]',
         'execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players set @s cc_jail_timer 60',
         '',
@@ -131,7 +131,7 @@ def gen_security():
         '# 通常時のみ警報解除と D2-LOCK-* 全開錠',
         'execute unless score #global cc_lockdown matches 1 run scoreboard players set #global cc_alert 0',
         'execute unless score #global cc_lockdown matches 1 run function corp_campus:d2_locks_open',
-        'execute unless score #global cc_lockdown matches 1 run playsound corp_campus:sfx.ui_click master @a ~ ~ ~ 1 1.0',
+        'execute unless score #global cc_lockdown matches 1 as @a at @s run playsound corp_campus:sfx.ui_click master @s ~ ~ ~ 1 1.0',
         'execute unless score #global cc_lockdown matches 1 run tellraw @a [{"text":"[保安] ","color":"green","bold":true},{"text":"警報を解除し、D2-LOCK-A〜E / G1 / EV-01 の扉を開錠しました。","color":"green"}]',
         'execute if score #global cc_lockdown matches 1 run tellraw @a [{"text":"[保安] ","color":"yellow","bold":true},{"text":"収監を解除しました。ロックダウン継続中です（解除は /function corp_campus:time_set_0 など）。","color":"yellow"}]',
     ])
@@ -168,18 +168,21 @@ def gen_lockdown():
         '# 全 cc_light マーカーを赤色警戒灯 (redstone_lamp lit) に切り替え',
         'execute as @e[type=minecraft:marker,tag=cc_light] at @s run setblock ~ ~ ~ minecraft:redstone_lamp[lit=true]',
         '',
-        'playsound corp_campus:voice.alert_on master @a ~ ~ ~ 1 0.8',
+        'execute as @a at @s run playsound corp_campus:voice.alert_on master @s ~ ~ ~ 1 0.8',
         'title @a title [{"text":"非常事態（ロックダウン）","color":"red","bold":true}]',
         'title @a subtitle [{"text":"全棟の扉・シャッターを閉鎖しました — 解除は /function corp_campus:time_set_0 など","color":"red"}]',
     ]
     save('lockdown_start.mcfunction', start)
 
     save('lockdown_tick.mcfunction', [
-        '# Step 4-6: ロックダウン中のサイレン (毎tick・20tickごとに pling)',
+        '# Step 4-6 / Phase A: 警報・ロックダウン中の非常サイレン',
+        '# cc_alert=2（不法侵入警報・ロックダウン）の間、全プレイヤーの位置で約7秒周期にループ再生し続ける',
         '# 呼び出し: phase4_tick.mcfunction',
-        'execute if score #global cc_lockdown matches 1 run scoreboard players add #siren cc_lockdown 1',
-        'execute if score #global cc_lockdown matches 1 if score #siren cc_lockdown matches 20.. run playsound corp_campus:sfx.siren_loop master @a ~ ~ ~ 1 1.0',
-        'execute if score #global cc_lockdown matches 1 if score #siren cc_lockdown matches 20.. run scoreboard players set #siren cc_lockdown 0',
+        'execute unless score #global cc_alert matches 2 run scoreboard players set #siren cc_lockdown 0',
+        'execute if score #global cc_alert matches 2 unless score #siren cc_lockdown matches 1.. run scoreboard players set #siren cc_lockdown 140',
+        'execute if score #global cc_alert matches 2 run scoreboard players add #siren cc_lockdown 1',
+        'execute if score #global cc_alert matches 2 if score #siren cc_lockdown matches 141.. as @a at @s run playsound corp_campus:sfx.siren_loop master @s ~ ~ ~ 1 1.0',
+        'execute if score #global cc_alert matches 2 if score #siren cc_lockdown matches 141.. run scoreboard players set #siren cc_lockdown 1',
     ])
 
     end = [
@@ -197,7 +200,7 @@ def gen_lockdown():
         '# 照明マーカーを通常の sea_lantern に戻す（直後に各時間帯の照明関数が適用される）',
         'execute as @e[type=minecraft:marker,tag=cc_light] at @s run setblock ~ ~ ~ minecraft:sea_lantern',
         '',
-        'playsound corp_campus:voice.alert_off master @a ~ ~ ~ 1 1.0',
+        'execute as @a at @s run playsound corp_campus:voice.alert_off master @s ~ ~ ~ 1 1.0',
         'title @a title [{"text":"ロックダウン解除","color":"green","bold":true}]',
         'title @a subtitle [{"text":"通常の時間帯運用に戻ります","color":"green"}]',
     ]
