@@ -11,10 +11,10 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 4 実装完了・ゲーム内確認待ち（Step 4-1 はユーザー目視確認済み） |
-| **直近で完了したStep** | **`Step 4-2` / `Step 4-3` / `Step 4-4`（ホテル5F〜15F・D棟地上/地下拡張・時間帯/照明/業務クエスト。静的検証OK・実機確認待ち）** |
-| **次に着手するStep** | **`Step 4-2〜4-4` の実機確認と、`docs/phase4_layout_plan.md` の「設計書との矛盾・情報不足」の調整** |
-| **最新Gitコミット** | `feat: Step 4-4 time-of-day cycle, lighting and job quests`（Step 2-4 / 3-1〜3-4 のAntigravity分は未コミットのまま） |
+| **現在のフェーズ** | Phase 4 実装完了・Step 4-5 追加・ゲーム内確認待ち（Step 4-8はユーザー目視確認済み） |
+| **直近で完了したStep** | **`Step 4-5`（B棟EVシャフト3F〜15F延伸・全17停 `build_elevator`。静的検証OK・実機確認待ち）** |
+| **次に着手するStep** | **Step 4-6（`cc_room_expire`・`D2-LOCK-*`統一・非常事態ロックダウン・`cc_light`）または新設計図（bd_expansion_blueprint）の適用判断** |
+| **最新Gitコミット** | `feat: Step 4-5 B-tower elevator shaft to 15F with 17 stops`（Step 2-4 / 3-1〜3-4 のAntigravity分は未コミットのまま） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
@@ -22,7 +22,9 @@
 ## 2. 最新引き継ぎ（AIが毎回更新）
 
 - **担当AI**：Freebuff
-- **更新日**：2026-12-27
+- **更新日**：2026-12-28
+  - **2026-12-28 新規資料受領**: `docs/corp_campus_systems_and_npc_spec.md`（Mod要素・NPC IDレジストリ、Step S-1〜S-6）と `blueprint/corporate_campus_bd_expansion_blueprint.xlsx`（B5F/B6F/D1F〜3F/DB2Fの1ブロック設計図）を配置。EV位置は現状と一致。B5F/B6Fの間取り・階段位置とD棟の階段・独房配置は現状のStep 4-2/4-3建築と食い違うため、再建築するかは要判断。差異は `docs/phase4_layout_plan.md`「新規資料との差異」に記載。
+  - **Step 4-5（確定仕様 課題1・2）**: 生成器 `tools/phase4/gen_elevator.py` → `build_elevator.mcfunction`（109コマンド）。EVシャフト `X43..46, Z21..24` を 3F(Y78)〜15F(Y152) に延伸（床パッド `smooth_stone_slab`・外周 `gray_concrete`・出入口は西壁 `X=43, Z22..23`）。全17停（Y=48/56/64/71/78/85/92/98/104/110/116/122/128/134/140/146/152）の `(44, Y, 22)` に `corp_campus:elevator_block` を設置。B1Fは床がないため仮停止床 `polished_diorite` を追加。実行順は全建築のあとに `/function corp_campus:build_elevator`。既存3F〜15Fの壁・扉・家具・照明とはシャフト内で非衝突、各階の廊下アクセス（`X=42, Z22..23`）確認済み。`mod/`（未コミット）は触っておらず `ElevatorBlock.floorLabel` は 48/56/64/71 のままなので3F以上は「Y=○○」表示（移動は可能）。**ゲーム内確認は未実施**（`/reload` → 全建築 → `build_elevator` → シャフト内のブロックを右クリック）。
   - **2026-12-27 時間帯サイクルの修正**: `time_advance` が `#global cc_time_phase` を連続代入していたため1回で複数フェーズ進み、常に同じ時間帯（昼表示）になっていた。`#next` に次の値を入れてから `#global` へ反映する方式に変更。ワールドコピーへ同期済み。
 - **今回の追加（Step 4-8: 確定仕様 課題16）**：
   - 生成器 `tools/phase4/gen_signs_furniture.py`（看板一覧は `tools/phase4/signs.json`）→ `build_signs.mcfunction`（主要ゾーンの壁看板 **98枚**、`oak_wall_sign`＋`data merge block` で `front_text` 4行（1.21.5+ の素の SNBT コンポーネント `{text:"..."}`）: `[フロア] ゾーン名` / `権限: ○○以上`）と `build_room_furniture.mcfunction`（ホテル代表客室 501・601・610・611・612 に TV=`black_concrete`＋`smooth_quartz`枠 3幅×3高、社内端末=`lectern`、メニュー看板=`[フロア] ルームサービス`）。
@@ -150,6 +152,7 @@
 
 | 日付 | Step | 担当AI | 結果 | ひとことメモ |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | Step 4-5 | Freebuff | 実装済み（静的検証OK） | B棟EVシャフト3F〜15F延伸＋全17停（Y48..152）。実機確認待ち |
 | 2026-12-27 | Step 4-4 | Freebuff | 実装済み（静的検証OK） | 時間帯サイクル（5分/フェーズ）・廊下照明420灯切替・業務クエスト3種（300/350/400 CR）。実機確認待ち |
 | 2026-12-27 | Step 4-3 | Freebuff | 実装済み（静的検証OK） | D棟地上1F〜3F＋地下B1F/B2F拡張＋脱出サイロ＋保安扉7か所。実機確認待ち |
 | 2026-12-27 | Step 4-2 | Freebuff | 実装済み（静的検証OK） | B棟5F〜15F（6ピッチ）ホテル102室・スパ・レストラン＋予約/鍵関数。実機確認待ち |

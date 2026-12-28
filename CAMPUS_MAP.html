@@ -366,8 +366,8 @@
     </div>
     <div class="feature">
       <h4>エレベーター（Mod）</h4>
-      <div class="where">B棟EVシャフト X43..46, Z21..24（Y48/56/64/71）</div>
-      <p><code>corp_campus:elevator_block</code> を右クリックで上階、スニーク右クリックで下階へ。今は B2F・B1F・1F・2F の4階のみ対応。3F以上（ホテル含む）は階段室を使う。</p>
+      <div class="where">B棟EVシャフト X43..46, Z21..24（全17停: Y48/56/64/71/78/85/92/98/104/110/116/122/128/134/140/146/152）</div>
+      <p><code>corp_campus:elevator_block</code> を右クリックすると行先選択メニューが出る。Step 4-5 でシャフトを 3F〜15F に伸ばし、<code>build_elevator</code> で全17停に停車ブロックを置く。3F以上のラベルは Mod 側の対応待ちで「Y=○○」と表示される。</p>
     </div>
     <div class="feature">
       <h4>ICカードリーダー（Mod）</h4>
@@ -534,7 +534,8 @@
 /function corp_campus:build_corridor
 /function corp_campus:build_job_plates
 /function corp_campus:build_signs
-/function corp_campus:build_room_furniture</pre>
+/function corp_campus:build_room_furniture
+/function corp_campus:build_elevator</pre>
       <div class="note">既存ワールドでは、変更したファイルの分だけ再実行（例：1F/2F南側拡張は build_b1f_ext と build_b2f_ext）。</div>
     </div>
     <div class="card">
