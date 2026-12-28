@@ -84,6 +84,92 @@ public class CorpCampusMod implements ModInitializer {
             new BlockItem(ELEVATOR_BLOCK, new Item.Properties().setId(ELEVATOR_BLOCK_ITEM_KEY))
     );
 
+    // Step S-3: 防具・制服・コンビニ商品・伝票・武器アイテム登録
+    public static final ResourceKey<Item> SUIT_JACKET_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "suit_jacket"));
+    public static final Item SUIT_JACKET = Registry.register(BuiltInRegistries.ITEM, SUIT_JACKET_KEY, new Item(new Item.Properties().setId(SUIT_JACKET_KEY)));
+
+    public static final ResourceKey<Item> SUIT_PANTS_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "suit_pants"));
+    public static final Item SUIT_PANTS = Registry.register(BuiltInRegistries.ITEM, SUIT_PANTS_KEY, new Item(new Item.Properties().setId(SUIT_PANTS_KEY)));
+
+    public static final ResourceKey<Item> CHEF_UNIFORM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "chef_uniform"));
+    public static final Item CHEF_UNIFORM = Registry.register(BuiltInRegistries.ITEM, CHEF_UNIFORM_KEY, new Item(new Item.Properties().setId(CHEF_UNIFORM_KEY)));
+
+    public static final ResourceKey<Item> STORE_UNIFORM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "store_uniform"));
+    public static final Item STORE_UNIFORM = Registry.register(BuiltInRegistries.ITEM, STORE_UNIFORM_KEY, new Item(new Item.Properties().setId(STORE_UNIFORM_KEY)));
+
+    public static final ResourceKey<Item> CONCIERGE_UNIFORM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "concierge_uniform"));
+    public static final Item CONCIERGE_UNIFORM = Registry.register(BuiltInRegistries.ITEM, CONCIERGE_UNIFORM_KEY, new Item(new Item.Properties().setId(CONCIERGE_UNIFORM_KEY)));
+
+    public static final ResourceKey<Item> TACTICAL_HELMET_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "tactical_helmet"));
+    public static final Item TACTICAL_HELMET = Registry.register(BuiltInRegistries.ITEM, TACTICAL_HELMET_KEY, new Item(new Item.Properties().setId(TACTICAL_HELMET_KEY)));
+
+    public static final ResourceKey<Item> TACTICAL_VEST_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "tactical_vest"));
+    public static final Item TACTICAL_VEST = Registry.register(BuiltInRegistries.ITEM, TACTICAL_VEST_KEY, new Item(new Item.Properties().setId(TACTICAL_VEST_KEY)));
+
+    public static final ResourceKey<Item> TACTICAL_LEGGINGS_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "tactical_leggings"));
+    public static final Item TACTICAL_LEGGINGS = Registry.register(BuiltInRegistries.ITEM, TACTICAL_LEGGINGS_KEY, new Item(new Item.Properties().setId(TACTICAL_LEGGINGS_KEY)));
+
+    public static final ResourceKey<Item> TACTICAL_BOOTS_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "tactical_boots"));
+    public static final Item TACTICAL_BOOTS = Registry.register(BuiltInRegistries.ITEM, TACTICAL_BOOTS_KEY, new Item(new Item.Properties().setId(TACTICAL_BOOTS_KEY)));
+
+    public static final ResourceKey<Item> CLEANROOM_SUIT_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "cleanroom_suit"));
+    public static final Item CLEANROOM_SUIT = Registry.register(BuiltInRegistries.ITEM, CLEANROOM_SUIT_KEY, new Item(new Item.Properties().setId(CLEANROOM_SUIT_KEY)));
+
+    public static final ResourceKey<Item> NV_GOGGLES_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "nv_goggles"));
+    public static final Item NV_GOGGLES = Registry.register(BuiltInRegistries.ITEM, NV_GOGGLES_KEY, new Item(new Item.Properties().setId(NV_GOGGLES_KEY)));
+
+    public static final ResourceKey<Item> STUN_ROD_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "stun_rod"));
+    public static final Item STUN_ROD = Registry.register(BuiltInRegistries.ITEM, STUN_ROD_KEY, new Item(new Item.Properties().setId(STUN_ROD_KEY)));
+
+    public static final ResourceKey<Item> TASER_GUN_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "taser_gun"));
+    public static final Item TASER_GUN = Registry.register(BuiltInRegistries.ITEM, TASER_GUN_KEY, new Item(new Item.Properties().setId(TASER_GUN_KEY)));
+
+    public static final ResourceKey<Item> RIOT_SHIELD_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "riot_shield"));
+    public static final Item RIOT_SHIELD = Registry.register(BuiltInRegistries.ITEM, RIOT_SHIELD_KEY, new Item(new Item.Properties().setId(RIOT_SHIELD_KEY)));
+
+    public static final ResourceKey<Item> HANDCUFFS_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "handcuffs"));
+    public static final Item HANDCUFFS = Registry.register(BuiltInRegistries.ITEM, HANDCUFFS_KEY, new Item(new Item.Properties().setId(HANDCUFFS_KEY)));
+
+    public static final ResourceKey<Item> ID_SCANNER_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "id_scanner"));
+    public static final Item ID_SCANNER = Registry.register(BuiltInRegistries.ITEM, ID_SCANNER_KEY, new Item(new Item.Properties().setId(ID_SCANNER_KEY)));
+
+    public static final ResourceKey<Item> SMOKE_CAPSULE_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "smoke_capsule"));
+    public static final Item SMOKE_CAPSULE = Registry.register(BuiltInRegistries.ITEM, SMOKE_CAPSULE_KEY, new Item(new Item.Properties().setId(SMOKE_CAPSULE_KEY)));
+
+    public static final ResourceKey<Item> IC_CARD_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "ic_card"));
+    public static final Item IC_CARD = Registry.register(BuiltInRegistries.ITEM, IC_CARD_KEY, new Item(new Item.Properties().setId(IC_CARD_KEY)));
+
+    public static final ResourceKey<Item> MASTER_KEY_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "master_key"));
+    public static final Item MASTER_KEY = Registry.register(BuiltInRegistries.ITEM, MASTER_KEY_KEY, new Item(new Item.Properties().setId(MASTER_KEY_KEY)));
+
+    public static final ResourceKey<Item> LOCKDOWN_CARD_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "lockdown_card"));
+    public static final Item LOCKDOWN_CARD = Registry.register(BuiltInRegistries.ITEM, LOCKDOWN_CARD_KEY, new Item(new Item.Properties().setId(LOCKDOWN_CARD_KEY)));
+
+    public static final ResourceKey<Item> COMPANY_TABLET_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "company_tablet"));
+    public static final Item COMPANY_TABLET = Registry.register(BuiltInRegistries.ITEM, COMPANY_TABLET_KEY, new Item(new Item.Properties().setId(COMPANY_TABLET_KEY)));
+
+    public static final ResourceKey<Item> SECURITY_TABLET_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "security_tablet"));
+    public static final Item SECURITY_TABLET = Registry.register(BuiltInRegistries.ITEM, SECURITY_TABLET_KEY, new Item(new Item.Properties().setId(SECURITY_TABLET_KEY)));
+
+    public static final ResourceKey<Item> BENTO_BOX_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "bento_box"));
+    public static final Item BENTO_BOX = Registry.register(BuiltInRegistries.ITEM, BENTO_BOX_KEY, new Item(new Item.Properties().setId(BENTO_BOX_KEY)));
+
+    public static final ResourceKey<Item> COFFEE_CUP_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "coffee_cup"));
+    public static final Item COFFEE_CUP = Registry.register(BuiltInRegistries.ITEM, COFFEE_CUP_KEY, new Item(new Item.Properties().setId(COFFEE_CUP_KEY)));
+
+    public static final ResourceKey<Item> ENERGY_DRINK_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "energy_drink"));
+    public static final Item ENERGY_DRINK = Registry.register(BuiltInRegistries.ITEM, ENERGY_DRINK_KEY, new Item(new Item.Properties().setId(ENERGY_DRINK_KEY)));
+
+    public static final ResourceKey<Item> WORK_SLIP_KITCHEN_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "work_slip_kitchen"));
+    public static final Item WORK_SLIP_KITCHEN = Registry.register(BuiltInRegistries.ITEM, WORK_SLIP_KITCHEN_KEY, new Item(new Item.Properties().setId(WORK_SLIP_KITCHEN_KEY)));
+
+    public static final ResourceKey<Item> WORK_SLIP_LOGISTICS_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "work_slip_logistics"));
+    public static final Item WORK_SLIP_LOGISTICS = Registry.register(BuiltInRegistries.ITEM, WORK_SLIP_LOGISTICS_KEY, new Item(new Item.Properties().setId(WORK_SLIP_LOGISTICS_KEY)));
+
+    public static final ResourceKey<Item> PATROL_LOG_CHIP_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "patrol_log_chip"));
+    public static final Item PATROL_LOG_CHIP = Registry.register(BuiltInRegistries.ITEM, PATROL_LOG_CHIP_KEY, new Item(new Item.Properties().setId(PATROL_LOG_CHIP_KEY)));
+
+
     @Override
     public void onInitialize() {
         PayloadTypeRegistry.clientboundPlay().register(
