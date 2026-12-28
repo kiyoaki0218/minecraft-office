@@ -12,7 +12,7 @@
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
 | **現在のフェーズ** | **Phase A 実装＋不具合修正完了（実機再確認待ち）**。Phase 4 は Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み。次世代化は Phase A 完了、Phase B〜D 未着手 |
-| **直近で完了したStep** | **Phase A 不具合修正＋警報・ロックダウン時のサイレン永続ループ修正。静的検証OK・jar/DP/RPを実機環境へ同期済み・実機再確認待ち** |
+| **直近で完了したStep** | **Phase A 不具合修正＋サイレン永続ループ修正＋ICカード未反映の原因特定（RP未読み込み。options正規化済み・Minecraft再起動でRP有効化待ち）** |
 | **次に着手するStep** | **Phase A 実機再確認**（問題なければ Phase B: 電源系統 `cc_pwr_main/backup`・監査ログ記録API に着手可） |
 | **最新Gitコミット** | `be583a3` `fix: persistent per-player siren during alarm and lockdown`（前コミットは `d6757f6`） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
@@ -21,6 +21,14 @@
 
 ## 2. 最新引き継ぎ（AIが毎回更新）
 
+- **担当AI**：Antigravity（ICカードテクスチャ不具合の原因調査）
+- **更新日**：2026-12-28
+  - **ICカードのテクスチャが変わらない原因（コード不具合ではなくRP未読み込み）**:
+    - **事実**: 実機ログ（`%APPDATA%\.minecraft\logs\latest.log` 19:24〜19:31）の `Reloading ResourceManager:` に `file/corp_campus_rp` が含まれず、`corp_campus:sfx.siren_loop` / `sfx.ui_click` / `voice.alert_on` 等がすべて `Unable to play unknown soundEvent` になっていた。つまり ResourcePack が1度も読み込まれていない状態だった（HUDとDatapackはMod/DP側で動くため正常に見える）。ICカードの `assets/minecraft/items/paper.json`・モデル・テクスチャ・`sounds.json` はすべてRP側にあるため未反映だった。
+    - **原因**: 旧 `pack.mcmeta` が 26.3 非互換だった頃にユーザーがRPを選択したため `incompatibleResourcePacks` に `file/corp_campus_rp` が残っていた。`pack.mcmeta` を `min_format:[97,1]`/`max_format:[97,1]` に修正した後の起動で、バニラの `Options.loadSelectedResourcePacks` が「互換になったので incompatible リストから削除」する際、選択済みセットへは追加しない分岐に入り、その起動ではRPが読み込まれなかった（ログ73行目: `Removed resource pack file/corp_campus_rp from incompatibility list because it's now compatible`）。
+    - **状態**: `latest.log` 起動時に `incompatibleResourcePacks` は空へ更新済み。現在の `options.txt` は `resourcePacks:["vanilla","file/corp_campus_rp"]` / `incompatibleResourcePacks:[]` となっており、**次回起動でRPが自動的に読み込まれる**。またはゲーム内 `Options → Resource Packs` で有効化→適用（F3+T）でも即時反映可能。
+    - **静的検証**: `paper.json` の `minecraft:select` + `custom_model_data` index 0、モデル/テクスチャ、26.3の `CustomModelDataProperty`/`Sound.Event` の仕様、`sounds.json` の `"type":"event"` 形式はすべて26.3で有効であることを確認済み（コード変更なし）。
+    - **次の1ステップ**: ユーザーがMinecraftを再起動（またはRP有効化）後、`/function corp_campus:give_card_0` でICカードテクスチャ反映と、`time_set_9` のサイレン鳴動を実機確認。
 - **担当AI**：Antigravity（サイレン不具合修正）
 - **更新日**：2026-12-28
   - **警報・ロックダウン時のサイレン永続ループ修正**:
