@@ -329,6 +329,19 @@ else:
 if "StatusSyncPayload" not in client_java or "updateFromServer" not in client_java:
     err("CorpCampusClient: StatusSyncPayload receiver registration missing")
 
+# サイレンは cc_alert=2（警報・ロックダウン）の間、各プレイヤーの位置でループ再生する
+# （tick実行の playsound を ~ ~ ~ 1.0 で放送すると発信点から16ブロック以内しか届かない）
+siren_lines = [l for l in (DP_FN / "lockdown_tick.mcfunction").read_text(encoding="utf-8").splitlines()
+               if "playsound corp_campus:sfx.siren_loop" in l]
+if not siren_lines:
+    err("lockdown_tick.mcfunction: siren playsound missing")
+else:
+    for l in siren_lines:
+        if "cc_alert matches 2" not in l:
+            err("lockdown_tick.mcfunction: siren must run while cc_alert=2 (alarm / lockdown)")
+        if "as @a at @s run playsound corp_campus:sfx.siren_loop master @s ~ ~ ~" not in l:
+            err("lockdown_tick.mcfunction: siren must play at each player's position (@s)")
+
 # ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------

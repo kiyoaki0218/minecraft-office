@@ -103,7 +103,7 @@
     <div class="card"><div class="small muted">Phase 2</div><b>基本ロジック</b><br><span class="tag ok">完了</span><div class="small muted">カード・POS・自動/権限ドア・警報と収監</div></div>
     <div class="card"><div class="small muted">Phase 3</div><b>Mod最小機能</b><br><span class="tag ok">完了</span><div class="small muted">EVブロック（全17停・専用選択画面）、ICカードリーダー</div></div>
     <div class="card"><div class="small muted">Phase 4</div><b>B/D棟フル拡張＋都市リズム</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機確認待ち</span><div class="small muted">B棟1F〜15F、D棟地上3階・地下拡張、時間帯、業務、Step 4-6（期限・ロックダウン・cc_light）</div></div>
-    <div class="card"><div class="small muted">Phase A</div><b>RP・効果音・極細HUD</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機再確認待ち</span><div class="small muted">ピクセルテクスチャ18種＋ブロック3種、ICカード/弁当のカスタム表示、sounds.json 17ID（バニラ音仮割当）、右上ステータスHUD（Modパケット同期）、旧ICカードへのCustomModelData自動補完</div></div>
+    <div class="card"><div class="small muted">Phase A</div><b>RP・効果音・極細HUD</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機再確認待ち</span><div class="small muted">ピクセルテクスチャ18種＋ブロック3種、ICカード/弁当のカスタム表示、sounds.json 17ID（バニラ音仮割当）、右上ステータスHUD（Modパケット同期）、旧ICカードへのCustomModelData自動補完、警報・ロックダウン時のサイレン永続ループ</div></div>
   </div>
   <div class="card small">
     <b>いま建っている範囲</b>：B棟 <code>X40..88, Z-32..32</code> の <b>1F〜15F</b>（床Y=64〜152）／D棟 <code>X-24..24, Z40..72</code> の <b>B2F〜3F</b>（床Y=48/56/64/71/78、屋根84）／接続用の <b>L字裏サービス廊下</b>（Y=48〜53）。
@@ -363,12 +363,12 @@
     <div class="feature">
       <h4>不法侵入 → 警報 → 収監 → 解除</h4>
       <div class="where">B棟1F 立入禁止区画 (56,65,19) → D棟B2F独房 → D棟B1F監視室 (16,57,48)</div>
-      <p>Guest〜Hotel Guest（rank 3以下）が立入禁止区画に入ると警報（alert=2）。60tick後にD棟B2Fの独房Aへ転送され jailed=1。監視室端末に近づくか <code>/function corp_campus:security_reset</code> で解除。D2-LOCK-A〜E / G1 / EV1 の7扉は <code>security_tick</code> とマーカー <code>cc_d2_lock</code> で統一管理し、個別開閉は <code>d2_lock_&lt;id&gt;_open/close</code>、全開錠は <code>security_reset</code> が行う。</p>
+      <p>Guest〜Hotel Guest（rank 3以下）が立入禁止区画に入ると警報（alert=2）。警報中は全プレイヤー位置でサイレンがループ再生され続ける。60tick後にD棟B2Fの独房Aへ転送され jailed=1。監視室端末に近づくか <code>/function corp_campus:security_reset</code> で解除。D2-LOCK-A〜E / G1 / EV1 の7扉は <code>security_tick</code> とマーカー <code>cc_d2_lock</code> で統一管理し、個別開閉は <code>d2_lock_&lt;id&gt;_open/close</code>、全開錠は <code>security_reset</code> が行う。</p>
     </div>
     <div class="feature">
       <h4>非常事態ロックダウン（cc_time_phase=9）</h4>
       <div class="where">発動: /function corp_campus:time_set_9 ／ 解除: time_set_0〜3</div>
-      <p>自動ドア2か所をシャッター（iron_bars）、ICゲート2か所を壁で封鎖。厨房・テスト客室・D棟連絡扉・D2全7扉・ホテル全102室の扉を閉鎖し、全照明を赤色警戒灯（redstone_lamp）へ切替。20tickごとにサイレン（pling）。解除すると自動ドアと照明を復元する。</p>
+      <p>自動ドア2か所をシャッター（iron_bars）、ICゲート2か所を壁で封鎖。厨房・テスト客室・D棟連絡扉・D2全7扉・ホテル全102室の扉を閉鎖し、全照明を赤色警戒灯（redstone_lamp）へ切替。ロックダウン中は全プレイヤー位置でサイレン（<code>sfx.siren_loop</code>）を約7秒周期でループ再生し続ける。解除すると自動ドアと照明を復元する。</p>
     </div>
     <div class="feature">
       <h4>エレベーター（Mod）</h4>

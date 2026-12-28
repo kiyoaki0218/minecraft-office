@@ -12,7 +12,7 @@
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
 | **現在のフェーズ** | **Phase A 実装＋不具合修正完了（実機再確認待ち）**。Phase 4 は Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み。次世代化は Phase A 完了、Phase B〜D 未着手 |
-| **直近で完了したStep** | **Phase A 不具合修正: HUDのModパケット同期（`status_sync`）・旧ICカードへの`CustomModelData`自動補完・`give_card_0..6`構文修正・D2ロック関数の小文字化・`pack.mcmeta`を`min_format`/`max_format`へ更新。静的検証＋ModビルドOK、jar/DP/RPを実機環境へ同期済み・実機再確認待ち** |
+| **直近で完了したStep** | **Phase A 不具合修正＋警報・ロックダウン時のサイレン永続ループ修正。静的検証OK・jar/DP/RPを実機環境へ同期済み・実機再確認待ち** |
 | **次に着手するStep** | **Phase A 実機再確認**（問題なければ Phase B: 電源系統 `cc_pwr_main/backup`・監査ログ記録API に着手可） |
 | **最新Gitコミット** | `d6757f6` `fix: Phase A runtime issues (HUD status sync, legacy IC card models, give_card syntax, lowercase D2 lock functions)`（前コミットは `f8bbf28`） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
@@ -21,6 +21,15 @@
 
 ## 2. 最新引き継ぎ（AIが毎回更新）
 
+- **担当AI**：Antigravity（サイレン不具合修正）
+- **更新日**：2026-12-28
+  - **警報・ロックダウン時のサイレン永続ループ修正**:
+    - **原因**: `lockdown_tick.mcfunction` の `playsound ... master @a ~ ~ ~ 1 1.0` はティック実行時、発信点がワールドスポーン基準になり、音量1.0では16ブロック以内にしか届かず建物内のプレイヤーに聞こえなかった。さらにサイレンは `cc_lockdown=1` 限定で、不法侵入警報（`cc_alert=2` のみ）では鳴らなかった。`sfx.siren_loop`（`event.raid.horn`）は約6.9秒あるが20tickごとに再生していた。
+    - **修正**: `lockdown_tick.mcfunction` を `cc_alert=2` の間、`as @a at @s run playsound corp_campus:sfx.siren_loop master @s ~ ~ ~ 1 1.0` で各プレイヤー位置に約7秒周期（140tick、初回は即時）でループ再生し続ける方式へ変更。警報解除・ロックダウン解除で停止。`lockdown_start` / `lockdown_end` / `security_tick`（侵入通知）/ `security_reset` の通知音も各プレイヤー位置で再生するよう修正。
+    - **音量**: `resourcepack/corp_campus_rp/assets/corp_campus/sounds.json` の `sfx.siren_loop` 音量を 0.45 → 0.7 に引き上げ。
+    - **検証**: `tools/phase_a/check_phase_a.py` に「サイレンは `cc_alert=2` かつ `as @a at @s` で再生」の静的検査を追加し OK。ワールド `saves/検証/datapacks/corp_campus` と `%APPDATA%\.minecraft\resourcepacks\corp_campus_rp\assets\corp_campus\sounds.json` へ同期済み（Mod jar 変更なし）。
+    - **実機確認依頼**: `/reload` 後、`/function corp_campus:time_set_9` でロックダウンしてサイレンが約7秒周期で持続的に聞こえること、`/function corp_campus:time_set_0` で停止すること、立入禁止区画侵入（`cc_alert=2`）でもサイレンが鳴り `security_reset` で止まることを確認。
+    - **次の1ステップ**: サイレン実機確認フィードバック。問題なければ Phase B（電源系統 `cc_pwr_main/backup`・監査ログ記録API）へ。
 - **担当AI**：Antigravity（Phase A 不具合修正）
 - **更新日**：2026-12-28
   - **Phase A 実機報告3件＋ログ不具合の修正**:

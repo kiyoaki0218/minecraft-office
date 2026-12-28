@@ -44,7 +44,7 @@
   "sfx.siren_loop": {
     "subtitle": "subtitles.corp_campus.sfx.siren_loop",
     "sounds": [
-      { "name": "minecraft:event.raid.horn", "type": "event", "volume": 0.45, "pitch": 1.0 }
+      { "name": "minecraft:event.raid.horn", "type": "event", "volume": 0.7, "pitch": 1.0 }
     ]
   },
   "voice.ev_arrive": {

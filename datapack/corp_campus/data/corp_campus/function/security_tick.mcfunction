@@ -6,7 +6,7 @@
 # まだタイマーが動いておらず、未収監のプレイヤーが進入した場合に発報
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players set #global cc_alert 2
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players add #global cc_log_seq 1
-execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run playsound corp_campus:sfx.log_alert master @a ~ ~ ~ 1 0.7
+execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] at @s run playsound corp_campus:sfx.log_alert master @a ~ ~ ~ 1 0.7
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run tellraw @a [{"text":"[警報] ","color":"red","bold":true},{"selector":"@s","color":"yellow"},{"text":" が立入禁止区画 (56,65,19) に不法侵入しました！3秒後にD棟B2F独房Aへ転送します。","color":"red"}]
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players set @s cc_jail_timer 60
 

@@ -240,7 +240,7 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 
 - `time_set_9` / `time_phase_9` から `lockdown_start` を呼ぶ。`#global cc_lockdown=1`・`cc_alert=2` にし、自動ドア2か所を `iron_bars`、ICゲート2か所を壁ブロックで封鎖する。
 - 厨房扉2枚・B2Fテスト客室扉・D棟連絡扉3枚・D2全7扉・ホテル全102室の扉を閉鎖する。
-- 全 `cc_light` マーカーを `redstone_lamp[lit=true]`（赤色警戒灯）へ切り替える。`lockdown_tick` が20tickごとに `block.note_block.pling` のサイレンを鳴らす。
+- 全 `cc_light` マーカーを `redstone_lamp[lit=true]`（赤色警戒灯）へ切り替える。`lockdown_tick` が `cc_alert=2`（不法侵入警報・ロックダウン）の間、全プレイヤーの位置で `corp_campus:sfx.siren_loop` を約7秒周期（140tick）でループ再生し続ける（解除・警報リセットまで永続）。
 - ロックダウン中は `door_tick` / `hotel_doors` / `d_door_tick` の扉・ゲートが開かない（`unless score #global cc_lockdown matches 1`）。
 - `time_set_0〜3` で通常フェーズへ戻すと、`time_apply` が `lockdown_end` を実行する。`cc_lockdown=0`・`cc_alert=0`、自動ドアを `light_blue_stained_glass` に戻し、全照明マーカーを `sea_lantern` に戻してから時間帯の照明を適用する。
 - 新規 objective `cc_lockdown`（`#global` = 0/1、`#siren` = サイレン間隔カウンタ）。
@@ -268,7 +268,7 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 8. **非常用脱出サイロの仕様が未定義**: 設計書は「拡張枠」のみ。→ `X-23..-19, Z68..71` に B2F→B1F→1F の縦梯子シャフトとして仮実装。地上への直接出口ではなく1F西廊下（北壁 `Z=67, X-21..-20`）へ出る。
 9. **D棟地上への外部動線**: D棟1F北玄関は屋外（中央広場・A棟/C棟方面）に面するが、屋外は Phase 5 で未建築。現状はテレポート以外でB棟からD棟地上へ直接歩けない（地下は既存L字廊下＋Security扉で接続済み）。
 10. **時間帯サイクルの長さ・演出内容が未定義**: 1フェーズ=5分（6000tick）・1周20分、朝=1000/昼=6000/夜=13000/深夜=18000 はAI提案。`setup_world` の `advance_time false` 前提で毎フェーズ `time set`。
-11. **非常事態(9)の詳細が未定義**: Step 4-6 で実装。`time_set_9`（自動遷移なし）で `lockdown_start` が全ロックダウン扉・シャッター・ホテル102室を閉鎖し、全照明を赤色警戒灯へ切替、20tickごとにサイレン。解除は `time_set_0〜3` で `time_apply` が `lockdown_end` を実行。
+11. **非常事態(9)の詳細が未定義**: Step 4-6 で実装。`time_set_9`（自動遷移なし）で `lockdown_start` が全ロックダウン扉・シャッター・ホテル102室を閉鎖し、全照明を赤色警戒灯へ切替、`cc_alert=2` の間は `lockdown_tick` が全プレイヤー位置でサイレンをループ再生し続ける。解除は `time_set_0〜3` で `time_apply` が `lockdown_end` を実行。
 12. **照明切替の対象範囲**: Step 4-6 で `cc_light` マーカー方式に移行し、全 `build_*.mcfunction` の `sea_lantern` **796灯**（廊下420灯・office 376灯）を対象にした。MVP 1F/2F は `sea_lantern` を置いていないため対象0灯。将来の A/C 棟・MVP は `sea_lantern` を置いて `build_light_markers` を再実行すれば自動で編入される。
 13. **業務クエストの報酬・条件が未定義**: 報酬 300/350/400 CR、必要ランク `cc_role>=1`（Employee 以上）、プレート式、進捗は `cc_job_status`/`cc_j_step1..2`。多人数の同時受注可。再受注可。
 14. **BGM・環境音・テクスチャ**: リソースパック未作成のためバニラ音（`note_block.pling/chime/bass`）のみ。`resourcepack/corp_campus_rp/POLISH_CHECKLIST.md` は未対応。

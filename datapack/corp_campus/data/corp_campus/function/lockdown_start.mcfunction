@@ -34,6 +34,6 @@ function corp_campus:hotel_lockdown
 # 全 cc_light マーカーを赤色警戒灯 (redstone_lamp lit) に切り替え
 execute as @e[type=minecraft:marker,tag=cc_light] at @s run setblock ~ ~ ~ minecraft:redstone_lamp[lit=true]
 
-playsound corp_campus:voice.alert_on master @a ~ ~ ~ 1 0.8
+execute as @a at @s run playsound corp_campus:voice.alert_on master @s ~ ~ ~ 1 0.8
 title @a title [{"text":"非常事態（ロックダウン）","color":"red","bold":true}]
 title @a subtitle [{"text":"全棟の扉・シャッターを閉鎖しました — 解除は /function corp_campus:time_set_0 など","color":"red"}]
