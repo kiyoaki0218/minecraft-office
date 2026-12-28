@@ -21,6 +21,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -169,6 +171,51 @@ public class CorpCampusMod implements ModInitializer {
     public static final ResourceKey<Item> PATROL_LOG_CHIP_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "patrol_log_chip"));
     public static final Item PATROL_LOG_CHIP = Registry.register(BuiltInRegistries.ITEM, PATROL_LOG_CHIP_KEY, new Item(new Item.Properties().setId(PATROL_LOG_CHIP_KEY)));
 
+
+    public static final java.util.List<Item> CORP_CAMPUS_ITEMS = java.util.List.of(
+        ELEVATOR_BLOCK_ITEM,
+        IC_CARD_READER_ITEM,
+        SUIT_JACKET,
+        SUIT_PANTS,
+        CHEF_UNIFORM,
+        STORE_UNIFORM,
+        CONCIERGE_UNIFORM,
+        TACTICAL_HELMET,
+        TACTICAL_VEST,
+        TACTICAL_LEGGINGS,
+        TACTICAL_BOOTS,
+        CLEANROOM_SUIT,
+        NV_GOGGLES,
+        STUN_ROD,
+        TASER_GUN,
+        RIOT_SHIELD,
+        HANDCUFFS,
+        ID_SCANNER,
+        SMOKE_CAPSULE,
+        IC_CARD,
+        MASTER_KEY,
+        LOCKDOWN_CARD,
+        COMPANY_TABLET,
+        SECURITY_TABLET,
+        BENTO_BOX,
+        COFFEE_CUP,
+        ENERGY_DRINK,
+        WORK_SLIP_KITCHEN,
+        WORK_SLIP_LOGISTICS,
+        PATROL_LOG_CHIP
+    );
+
+    public static final CreativeModeTab CORP_CAMPUS_TAB = Registry.register(
+            BuiltInRegistries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(MOD_ID, "corp_campus"),
+            CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+                    .icon(() -> new ItemStack(SUIT_JACKET))
+                    .title(Component.translatable("itemGroup.corp_campus"))
+                    .displayItems((params, output) -> {
+                        for (Item it : CORP_CAMPUS_ITEMS) output.accept(it);
+                    })
+                    .build()
+    );
 
     @Override
     public void onInitialize() {
