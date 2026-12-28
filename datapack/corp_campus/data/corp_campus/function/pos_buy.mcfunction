@@ -16,16 +16,16 @@ execute if entity @s[tag=cc_pos_card] if score @s cc_credit matches 150.. run ta
 # --- 購入成立: 150 CR 減算 + 弁当付与 + レジ音 ---
 execute if entity @s[tag=cc_pos_ok] run scoreboard players remove @s cc_credit 150
 execute if entity @s[tag=cc_pos_ok] run scoreboard players add #global cc_log_seq 1
-execute if entity @s[tag=cc_pos_ok] run give @s minecraft:rabbit_stew[minecraft:custom_data={cc_bento:true,price:150},minecraft:item_name={text:"コンビニ弁当",color:"gold",italic:false}] 1
-execute if entity @s[tag=cc_pos_ok] run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.8
+execute if entity @s[tag=cc_pos_ok] run give @s minecraft:rabbit_stew[minecraft:custom_data={cc_bento:true,price:150},minecraft:item_name={text:"コンビニ弁当",color:"gold",italic:false},minecraft:custom_model_data={strings:["bento"]}] 1
+execute if entity @s[tag=cc_pos_ok] run playsound corp_campus:sfx.ui_click master @s ~ ~ ~ 1 1.0
 execute if entity @s[tag=cc_pos_ok] run title @s actionbar [{"text":"[POS] ","color":"gold","bold":true},{"text":"弁当を購入しました（-150 CR / 残高 ","color":"green"},{"score":{"name":"@s","objective":"cc_credit"},"color":"yellow"},{"text":" CR）","color":"green"}]
 
 # --- カードを持っていない ---
-execute unless entity @s[tag=cc_pos_card] run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5
+execute unless entity @s[tag=cc_pos_card] run playsound corp_campus:sfx.card_deny master @s ~ ~ ~ 1 0.5
 execute unless entity @s[tag=cc_pos_card] run title @s actionbar [{"text":"[POS] ","color":"gold","bold":true},{"text":"ICカードをメインハンドに持ってください","color":"red"}]
 
 # --- カードはあるが残高不足 ---
-execute if entity @s[tag=cc_pos_card] unless entity @s[tag=cc_pos_ok] run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5
+execute if entity @s[tag=cc_pos_card] unless entity @s[tag=cc_pos_ok] run playsound corp_campus:sfx.card_deny master @s ~ ~ ~ 1 0.5
 execute if entity @s[tag=cc_pos_card] unless entity @s[tag=cc_pos_ok] run title @s actionbar [{"text":"[POS] ","color":"gold","bold":true},{"text":"残高が足りません（必要 150 CR / 残高 ","color":"red"},{"score":{"name":"@s","objective":"cc_credit"},"color":"yellow"},{"text":" CR）","color":"red"}]
 
 tag @s remove cc_pos_ok

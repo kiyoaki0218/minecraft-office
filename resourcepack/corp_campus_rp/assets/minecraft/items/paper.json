@@ -1,0 +1,76 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "ic_card_guest",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_guest"
+        }
+      },
+      {
+        "when": "ic_card_emp",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_emp"
+        }
+      },
+      {
+        "when": "ic_card_service",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_service"
+        }
+      },
+      {
+        "when": "ic_card_hotel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_hotel"
+        }
+      },
+      {
+        "when": "ic_card_sec",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_sec"
+        }
+      },
+      {
+        "when": "ic_card_exec",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_exec"
+        }
+      },
+      {
+        "when": "ic_card_admin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_admin"
+        }
+      },
+      {
+        "when": "ic_card_audit",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_audit"
+        }
+      },
+      {
+        "when": "ic_card_fake",
+        "model": {
+          "type": "minecraft:model",
+          "model": "corp_campus:item/ic_card_fake"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/paper"
+    }
+  }
+}

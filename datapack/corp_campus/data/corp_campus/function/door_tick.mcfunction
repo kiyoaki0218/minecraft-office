@@ -18,14 +18,14 @@ execute unless score #global cc_lockdown matches 1 if entity @a[x=43,y=65,z=5,dx
 execute unless score #global cc_lockdown matches 1 unless entity @a[x=43,y=65,z=5,dx=6,dy=2,dz=5] if block 45 65 8 minecraft:air run fill 45 65 8 47 67 8 minecraft:light_blue_stained_glass
 
 # ========== B1F 中央ICゲート (44,65..66,10..14) 必要: Guest以上 + カード ==========
-execute if entity @a[x=42,y=65,z=9,dx=4,dy=1,dz=7,tag=cc_has_card,scores={cc_role=0..}] if block 44 65 10 minecraft:polished_blackstone_wall run playsound minecraft:block.iron_door.open master @a 44 65 10 0.8 1.2
+execute if entity @a[x=42,y=65,z=9,dx=4,dy=1,dz=7,tag=cc_has_card,scores={cc_role=0..}] if block 44 65 10 minecraft:polished_blackstone_wall run playsound corp_campus:sfx.card_ok master @a 44 65 10 0.9 1.0
 execute unless score #global cc_lockdown matches 1 if entity @a[x=42,y=65,z=9,dx=4,dy=1,dz=7,tag=cc_has_card,scores={cc_role=0..}] if block 44 65 10 minecraft:polished_blackstone_wall run fill 44 65 10 44 66 14 minecraft:air
 execute unless entity @a[x=42,y=65,z=9,dx=4,dy=1,dz=7,tag=cc_has_card,scores={cc_role=0..}] if block 44 65 10 minecraft:air run playsound minecraft:block.iron_door.close master @a 44 65 10 0.8 1.2
 execute unless score #global cc_lockdown matches 1 unless entity @a[x=42,y=65,z=9,dx=4,dy=1,dz=7,tag=cc_has_card,scores={cc_role=0..}] if block 44 65 10 minecraft:air run fill 44 65 10 44 66 14 minecraft:polished_blackstone_wall
 execute as @a[x=42,y=65,z=9,dx=4,dy=1,dz=7,tag=!cc_has_card] unless score @s cc_door_cd matches 1.. run function corp_campus:door_deny
 
 # ========== B1F 食堂入口ゲート (49,65..66,11..13) 必要: Employee以上 + カード ==========
-execute if entity @a[x=47,y=65,z=10,dx=4,dy=1,dz=4,tag=cc_has_card,scores={cc_role=1..}] if block 49 65 11 minecraft:polished_blackstone_wall run playsound minecraft:block.iron_door.open master @a 49 65 11 0.8 1.2
+execute if entity @a[x=47,y=65,z=10,dx=4,dy=1,dz=4,tag=cc_has_card,scores={cc_role=1..}] if block 49 65 11 minecraft:polished_blackstone_wall run playsound corp_campus:sfx.card_ok master @a 49 65 11 0.9 1.0
 execute unless score #global cc_lockdown matches 1 if entity @a[x=47,y=65,z=10,dx=4,dy=1,dz=4,tag=cc_has_card,scores={cc_role=1..}] if block 49 65 11 minecraft:polished_blackstone_wall run fill 49 65 11 49 66 13 minecraft:air
 execute unless entity @a[x=47,y=65,z=10,dx=4,dy=1,dz=4,tag=cc_has_card,scores={cc_role=1..}] if block 49 65 11 minecraft:air run playsound minecraft:block.iron_door.close master @a 49 65 11 0.8 1.2
 execute unless score #global cc_lockdown matches 1 unless entity @a[x=47,y=65,z=10,dx=4,dy=1,dz=4,tag=cc_has_card,scores={cc_role=1..}] if block 49 65 11 minecraft:air run fill 49 65 11 49 66 13 minecraft:polished_blackstone_wall

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "corp_campus:item/ic_card_role_2"
+    "layer0": "corp_campus:item/ic_card_audit"
   }
 }

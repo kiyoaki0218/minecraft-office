@@ -6,7 +6,7 @@
 # まだタイマーが動いておらず、未収監のプレイヤーが進入した場合に発報
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players set #global cc_alert 2
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players add #global cc_log_seq 1
-execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 0.5
+execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run playsound corp_campus:sfx.log_alert master @a ~ ~ ~ 1 0.7
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run tellraw @a [{"text":"[警報] ","color":"red","bold":true},{"selector":"@s","color":"yellow"},{"text":" が立入禁止区画 (56,65,19) に不法侵入しました！3秒後にD棟B2F独房Aへ転送します。","color":"red"}]
 execute as @a[x=55,y=65,z=18,dx=2,dy=2,dz=2,scores={cc_role=..3,cc_jailed=0,cc_jail_timer=0}] run scoreboard players set @s cc_jail_timer 60
 
@@ -16,7 +16,7 @@ scoreboard players remove @a[scores={cc_jail_timer=2..}] cc_jail_timer 1
 # --- 3. タイマーが1になったら D棟B2F独房A (12,49,50) へ転送＆収監 ---
 # D2-LOCK-A は統一制御関数で閉鎖する
 execute as @a[scores={cc_jail_timer=1}] run function corp_campus:d2_lock_A_close
-execute as @a[scores={cc_jail_timer=1}] run playsound minecraft:block.iron_door.close master @s ~ ~ ~ 1 0.8
+execute as @a[scores={cc_jail_timer=1}] run playsound corp_campus:sfx.door_heavy master @s ~ ~ ~ 1 0.8
 execute as @a[scores={cc_jail_timer=1}] run tp @s 12.5 49.0 50.5
 execute as @a[scores={cc_jail_timer=1}] run scoreboard players set @s cc_jailed 1
 execute as @a[scores={cc_jail_timer=1}] run tellraw @s [{"text":"[保安] ","color":"dark_red","bold":true},{"text":"D棟B2F独房Aに収監されました。監視室端末 (16,57,48) で解除できます。","color":"red"}]

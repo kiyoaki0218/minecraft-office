@@ -105,5 +105,5 @@ execute if entity @s[scores={cc_room_id=1..}] run scoreboard players set @s cc_r
 execute if entity @s[scores={cc_room_id=0,cc_room_expire=1..}] run scoreboard players set @s cc_room_expire 0
 scoreboard players set @a[scores={cc_room_id=0}] cc_room_expire 0
 scoreboard players add #global cc_log_seq 1
-playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.6
+playsound corp_campus:sfx.log_alert master @s ~ ~ ~ 1 0.6
 title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"契約期限切れ: 客室を自動解放しました（フロントで再チェックインしてください）","color":"red"}]

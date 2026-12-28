@@ -1,12 +1,12 @@
 package com.corpcampus.block;
 
+import com.corpcampus.CorpCampusMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -61,7 +61,7 @@ public class ICCardReaderBlock extends Block {
             level.setBlock(pos, state.setValue(REQUIRED_ROLE, nextRole), Block.UPDATE_ALL);
             player.sendSystemMessage(
                     Component.literal("[CorpCampus] 必要ランクを " + nextRole + " に設定しました。"));
-            level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.8f, 1.2f);
+            level.playSound(null, pos, CorpCampusMod.SFX_UI_CLICK, SoundSource.BLOCKS, 0.7f, 1.2f);
             return InteractionResult.SUCCESS;
         }
 
@@ -83,7 +83,7 @@ public class ICCardReaderBlock extends Block {
             level.setBlock(pos, state.setValue(AUTHORIZED, true), Block.UPDATE_ALL);
             level.updateNeighborsAt(pos, this);
             level.scheduleTick(pos, this, UNLOCK_DURATION_TICKS);
-            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.BLOCKS, 1.0f, 1.6f);
+            level.playSound(null, pos, CorpCampusMod.SFX_CARD_OK, SoundSource.BLOCKS, 1.0f, 1.6f);
             player.sendSystemMessage(
                     Component.literal("[認証OK] ランク " + cardRole + " / 必要 " + requiredRole));
             return InteractionResult.SUCCESS;
@@ -93,7 +93,7 @@ public class ICCardReaderBlock extends Block {
     }
 
     private InteractionResult deny(Level level, BlockPos pos, Player player, String message) {
-        level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 1.0f, 0.7f);
+        level.playSound(null, pos, CorpCampusMod.SFX_CARD_DENY, SoundSource.BLOCKS, 1.0f, 0.7f);
         player.sendSystemMessage(Component.literal(message));
         return InteractionResult.SUCCESS;
     }

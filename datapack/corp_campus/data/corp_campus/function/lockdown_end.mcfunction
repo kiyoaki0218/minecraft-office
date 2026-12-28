@@ -10,6 +10,6 @@ execute if block 45 65 8 minecraft:iron_bars run fill 45 65 8 47 67 8 minecraft:
 # 照明マーカーを通常の sea_lantern に戻す（直後に各時間帯の照明関数が適用される）
 execute as @e[type=minecraft:marker,tag=cc_light] at @s run setblock ~ ~ ~ minecraft:sea_lantern
 
-playsound minecraft:block.note_block.chime master @a ~ ~ ~ 1 1.0
+playsound corp_campus:voice.alert_off master @a ~ ~ ~ 1 1.0
 title @a title [{"text":"ロックダウン解除","color":"green","bold":true}]
 title @a subtitle [{"text":"通常の時間帯運用に戻ります","color":"green"}]

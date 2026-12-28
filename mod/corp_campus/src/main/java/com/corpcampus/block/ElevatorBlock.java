@@ -3,7 +3,6 @@ package com.corpcampus.block;
 import com.corpcampus.CorpCampusMod;
 import com.corpcampus.client.CorpCampusClient;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -47,7 +46,7 @@ public class ElevatorBlock extends Block {
         if (level.isClientSide()) {
             CorpCampusClient.openElevatorScreen(level, pos);
         } else {
-            level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.6f, 1.2f);
+            level.playSound(null, pos, CorpCampusMod.SFX_UI_CLICK, SoundSource.BLOCKS, 0.7f, 1.2f);
         }
         return InteractionResult.SUCCESS;
     }
@@ -63,6 +62,24 @@ public class ElevatorBlock extends Block {
             }
         }
         return floors;
+    }
+
+    /** フロア床面Yの一覧（昇順）。B3F〜15F。HUD・EVで共通利用する。 */
+    public static final int[] FLOOR_HEIGHTS = {
+            40, 48, 56, 64, 71, 78, 85, 92, 98, 104, 110, 116, 122, 128, 134, 140, 146, 152
+    };
+
+    /** プレイヤーY座標から所属フロアの床面Yを返す（そのY以下で最大のフロア）。 */
+    public static int floorHeightAt(double y) {
+        int result = FLOOR_HEIGHTS[0];
+        for (int h : FLOOR_HEIGHTS) {
+            if (y >= h - 0.01) {
+                result = h;
+            } else {
+                break;
+            }
+        }
+        return result;
     }
 
     public static String floorLabel(int y) {

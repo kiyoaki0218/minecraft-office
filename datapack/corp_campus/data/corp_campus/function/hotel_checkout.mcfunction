@@ -106,7 +106,7 @@ execute if entity @s[scores={cc_room_id=1311}] run scoreboard players set #room1
 execute if entity @s[scores={cc_room_id=1312}] run scoreboard players set #room1312 cc_room_id 0
 execute if entity @s[tag=cc_co_ok] run scoreboard players set @s cc_room_id 0
 execute if entity @s[tag=cc_co_ok] run scoreboard players set @s cc_room_expire 0
-execute if entity @s[tag=cc_co_ok] run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 1 1.0
+execute if entity @s[tag=cc_co_ok] run playsound corp_campus:sfx.card_ok master @s ~ ~ ~ 1 1.0
 execute if entity @s[tag=cc_co_ok] run scoreboard players add #global cc_log_seq 1
 execute if entity @s[tag=cc_co_ok] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"チェックアウト完了。客室を解放しました。","color":"green"}]
 execute unless entity @s[tag=cc_co_ok] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"契約中の客室はありません","color":"yellow"}]

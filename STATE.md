@@ -11,16 +11,27 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 4 実装完了・Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み・実機確認待ち。新設計図は `phase4_layout_plan.md` 準拠の最新版へ同期済み |
-| **直近で完了したStep** | **`Step 4-6`（`cc_room_expire` 自動解放・D2-LOCK-* 統一制御・非常事態ロックダウン・`cc_light` マーカー照明。静的検証OK・実機確認待ち）** |
-| **次に着手するStep** | **Phase A 着手（`corp_campus_evolution_plan.md` 参照）: sounds.json 最小テンプレート＋ic_card_* 5種テクスチャ定義＋極細HUD実装）** または 実機確認フィードバック対応 → Step 4-7 と統合可 |
-| **最新Gitコミット** | `b13a89b feat: Step 4-6 room expiry, unified D2 locks, lockdown, cc_light markers`（未ステージ: AGENTS/docs一部/tick/blueprint/mod基盤など） |
+| **現在のフェーズ** | **Phase A 実装完了（実機確認待ち）**。Phase 4 は Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み。次世代化は Phase A 完了、Phase B〜D 未着手 |
+| **直近で完了したStep** | **Phase A（`corp_campus_evolution_plan.md`）: ピクセルテクスチャ18種＋ブロック3種・`paper.json`/`rabbit_stew.json` の select 表示経路・`sounds.json` 17ID＋lang・datapack/Mod 効果音配線・右上極細ステータスHUD。静的検証＋ModビルドOK・実機確認待ち** |
+| **次に着手するStep** | **Phase A 実機確認フィードバック対応**（問題なければ Phase B: 電源系統 `cc_pwr_main/backup`・監査ログ記録API に着手可） |
+| **最新Gitコミット** | `feat: Phase A pixel textures, sound events, status HUD`（Phase A 実装コミット。ベースラインは `7e67bf1`） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
 
 ## 2. 最新引き継ぎ（AIが毎回更新）
 
+- **担当AI**：Antigravity（Phase A 実装）
+- **更新日**：2026-12-28
+  - **Phase A 実装（実機確認待ち）**:
+    - **テクスチャ**: `tools/phase_a/gen_textures.py` で 16x16 のアイテム18種（ICカード9種: `ic_card_guest` / `emp` / `service` / `hotel` / `sec` / `exec` / `admin` / `audit` / `fake`、`bento`、`audit_ledger`、`radio_transceiver`、`stun_baton`、`maint_wrench`、`evidence_case`、`breaker_key`、`room_receipt`、32x32 の `sec_tablet`）とブロック3種（`ic_card_reader_off/on`、`elevator_block`）を生成し、RP の `assets/corp_campus/textures/{item,block}/` に配置。ブロック3種は RP 無効時のフォールバックとして Mod jar の `assets/corp_campus/textures/block/` にも同梱し、Mod のブロックモデル参照を `corp_campus:block/*` に変更。
+    - **アイテム表示経路**: 旧 `corp_campus:ic_card` / `corp_campus:bento` の item 定義と `ic_card_role_0..6` モデルを削除。`assets/minecraft/items/paper.json` と `rabbit_stew.json` を新設し、`minecraft:select`（`property: minecraft:custom_model_data` / `index: 0`）で `strings` の値に応じて `corp_campus:item/*` を出し分け、fallback はバニラの紙・シチュー。`give_card_0..6.mcfunction` に `minecraft:custom_model_data={strings:["..."]}` を追加（0 Guest→`ic_card_guest`、1 Employee→`ic_card_emp`、2 Service→`ic_card_service`、3 Hotel Guest→`ic_card_hotel`、4 Security→`ic_card_sec`、5 Executive→`ic_card_exec`、6 Master→`ic_card_admin`）。`pos_buy.mcfunction` の弁当に `strings:["bento"]` を追加。
+    - **効果音**: `sounds.json` を計画書の17ID（`sfx.*` 8 / `voice.*` 5 / `bgm.*` 4）に刷新。ffmpeg が無いため全件 `"type": "event"` でバニラ音イベントへ仮割当（例: `sfx.card_ok`→`block.note_block.pling`、`sfx.card_deny`→`block.note_block.bass`、`sfx.ev_chime`→`block.note_block.chime`、`sfx.door_heavy`→`block.iron_door.close`、`sfx.siren_loop`→`event.raid.horn`）。字幕キー `subtitles.corp_campus.<id>` を `assets/corp_campus/lang/ja_jp.json` / `en_us.json` に登録。
+    - **効果音配線**: datapack 22関数と生成器4本（`gen_security.py` / `gen_hotel_dp.py` / `gen_time_jobs.py` / `gen_d.py`）の認証・チェックイン・ロックダウン・警報・一部扉音を `corp_campus:sfx.*` / `corp_campus:voice.*` に置換（`hotel_doors`・業務クエスト・客室以外の大量扉音はバニラ維持）。Mod は `CorpCampusMod.customSound()` と SFX 定数を追加し、`ElevatorBlock` / `ICCardReaderBlock` / `corp_campus_ev` コマンドの再生音を差し替え。
+    - **HUD**: `CorpCampusClient` に `ClientModInitializer` を実装し、`fabric.mod.json` に `"client": ["com.corpcampus.client.CorpCampusClient"]` を追加。`HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("corp_campus","status_hud"), new StatusHud())` で右上に半透明パネル＋金アクセントの2行HUDを表示（1行目: フロア名 | 時間帯、2行目: `CR` 残高 | 警戒）。フロア名は `ElevatorBlock.FLOOR_HEIGHTS` と `floorHeightAt(playerY)` から算出（`cc_floor` は不使用）。値はクライアントのスコアボードから `cc_credit`（プレイヤー名）、`cc_time_phase` / `cc_alert` / `cc_lockdown`（`#global`）を取得。
+    - **検証**: `python tools/phase_a/check_phase_a.py` が OK（PNG 21種のサイズ・RGBA・非透過、JSON構文、モデル／テクスチャ参照切れ、バニラ参照、`sounds.json` の17IDと全 `event` 参照のバニラ `sounds.json` 存在、字幕キー、`give_card`／`pos_buy` の `custom_model_data` 整合、HUD配線）。`gradlew.bat --offline build` は BUILD SUCCESSFUL。jar を `%APPDATA%\.minecraft\mods\corp_campus-0.1.0.jar`、RP を `%APPDATA%\.minecraft\resourcepacks\corp_campus_rp\` に配置し、ワールド `saves/検証` の datapack 22関数を同期済み。
+    - **残課題**: 実機確認（RP有効化→`/reload`→`give_card_0..6` の見た目・HUD右上表示・効果音再生）、`.ogg` 本番音源への差し替え（`"type": "file"`）、BGM／環境音の再生トリガー、バニラ音が残る扉・業務音の扱い。
+    - **次の1ステップ**: 実機確認フィードバック対応。問題なければ Phase B（電源系統 `cc_pwr_main/backup`・監査ログ記録API）。
 - **担当AI**：Kiro
 - **更新日**：2026-12-28
   - **2026-12-28 次世代化3点セット受領・計画統合**：

@@ -1,0 +1,19 @@
+{
+  "subtitles.corp_campus.sfx.card_ok": "IC card accepted",
+  "subtitles.corp_campus.sfx.card_deny": "IC card denied",
+  "subtitles.corp_campus.sfx.ev_chime": "Elevator arrives",
+  "subtitles.corp_campus.sfx.ev_move": "Elevator moves",
+  "subtitles.corp_campus.sfx.door_heavy": "Heavy door moves",
+  "subtitles.corp_campus.sfx.ui_click": "Terminal clicks",
+  "subtitles.corp_campus.sfx.log_alert": "Alert tone",
+  "subtitles.corp_campus.sfx.siren_loop": "Emergency siren",
+  "subtitles.corp_campus.voice.ev_arrive": "Doors opening",
+  "subtitles.corp_campus.voice.alert_on": "Emergency declared",
+  "subtitles.corp_campus.voice.alert_off": "Alert lifted",
+  "subtitles.corp_campus.voice.night_info": "Switching to night operation",
+  "subtitles.corp_campus.voice.checkin_ok": "Check-in accepted",
+  "subtitles.corp_campus.bgm.lobby_day": "Lobby (day)",
+  "subtitles.corp_campus.bgm.lobby_night": "Lobby (night)",
+  "subtitles.corp_campus.bgm.basement_hum": "Basement hum",
+  "subtitles.corp_campus.bgm.alert_pulse": "Alert pulse"
+}

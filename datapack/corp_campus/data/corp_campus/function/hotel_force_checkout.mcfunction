@@ -105,5 +105,5 @@ scoreboard players set #room1312 cc_room_id 0
 scoreboard players set @a cc_room_id 0
 scoreboard players set @a cc_room_expire 0
 scoreboard players add #global cc_log_seq 1
-playsound minecraft:block.note_block.chime master @a ~ ~ ~ 1 0.8
+playsound corp_campus:sfx.ui_click master @a ~ ~ ~ 1 1.0
 tellraw @a [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"全室を強制チェックアウトしました（契約・期限を全解除）。","color":"green"}]

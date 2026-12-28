@@ -15,7 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -37,6 +37,21 @@ public class CorpCampusMod implements ModInitializer {
             Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "elevator_block"));
     public static final ResourceKey<Item> ELEVATOR_BLOCK_ITEM_KEY = ResourceKey.create(
             Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "elevator_block"));
+
+    /** Phase A: カスタム効果音IDは ResourcePack の assets/corp_campus/sounds.json で定義する。 */
+    public static SoundEvent customSound(String path) {
+        return SoundEvent.createVariableRangeEvent(
+                Identifier.fromNamespaceAndPath(MOD_ID, path));
+    }
+
+    public static final SoundEvent SFX_CARD_OK = customSound("sfx.card_ok");
+    public static final SoundEvent SFX_CARD_DENY = customSound("sfx.card_deny");
+    public static final SoundEvent SFX_EV_CHIME = customSound("sfx.ev_chime");
+    public static final SoundEvent SFX_EV_MOVE = customSound("sfx.ev_move");
+    public static final SoundEvent SFX_DOOR_HEAVY = customSound("sfx.door_heavy");
+    public static final SoundEvent SFX_UI_CLICK = customSound("sfx.ui_click");
+    public static final SoundEvent SFX_LOG_ALERT = customSound("sfx.log_alert");
+    public static final SoundEvent SFX_SIREN_LOOP = customSound("sfx.siren_loop");
 
     public static final Block IC_CARD_READER = Registry.register(
             BuiltInRegistries.BLOCK,
@@ -89,9 +104,11 @@ public class CorpCampusMod implements ModInitializer {
                                                     double destX = x + 0.5;
                                                     double destY = y + 1.0;
                                                     double destZ = z + 0.5;
+                                                    level.playSound(null, player.blockPosition(),
+                                                            SFX_EV_MOVE, SoundSource.BLOCKS, 0.7f, 1.0f);
                                                     player.teleportTo(destX, destY, destZ);
                                                     level.playSound(null, BlockPos.containing(destX, destY, destZ),
-                                                            SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.0f, 1.2f);
+                                                            SFX_EV_CHIME, SoundSource.BLOCKS, 1.0f, 1.2f);
                                                     player.sendSystemMessage(Component.literal(
                                                             "[EV] " + ElevatorBlock.floorLabel(y) + " に到着しました。"));
                                                     return 1;

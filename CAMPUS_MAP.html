@@ -73,7 +73,7 @@
 <header>
   <div class="wrap">
     <h1>コネクテッド・キャンパス <span>現在地図＆機能ガイド</span></h1>
-    <p>Minecraft Java 26.4.1 / Fabric ｜ 最終更新: 2026-12-27 ｜ Phase 4 実装済み・Phase 5 未着手</p>
+    <p>Minecraft Java 26.3 / Fabric ｜ 最終更新: 2026-12-28 ｜ Phase 4 実装済み・Phase A 実装済み（実機確認待ち）・Phase 5 未着手</p>
     <p>方角：北 = -Z / 南 = +Z / 西 = -X / 東 = +X ｜ 原点 (0, 64, 0) ｜ 敷地 X:-96..+95, Z:-96..+95</p>
     <p class="small">※このファイルは追記用の概要シートです。各セクションを書き足して更新します。詳しい座標・調整事項は <code>docs/phase4_layout_plan.md</code>、進捗は <code>STATE.md</code> にあります。</p>
   </div>
@@ -97,12 +97,13 @@
 
 <!-- ============================================================ 実装状況 -->
 <section id="status">
-  <h2>実装状況 <small>完了フェーズと足元の状態 ｜ 更新: 2026-12-28 ／ 整合OK</small></h2>
+  <h2>実装状況 <small>完了フェーズと足元の状態 ｜ 更新: 2026-12-28 ／ Phase A 反映・整合OK</small></h2>
   <div class="grid g4">
     <div class="card"><div class="small muted">Phase 0〜1</div><b>環境・MVP建築</b><br><span class="tag ok">完了</span><div class="small muted">B棟1F/2F、D棟B1F/B2F、L字裏廊下</div></div>
     <div class="card"><div class="small muted">Phase 2</div><b>基本ロジック</b><br><span class="tag ok">完了</span><div class="small muted">カード・POS・自動/権限ドア・警報と収監</div></div>
     <div class="card"><div class="small muted">Phase 3</div><b>Mod最小機能</b><br><span class="tag ok">完了</span><div class="small muted">EVブロック（全17停・専用選択画面）、ICカードリーダー</div></div>
     <div class="card"><div class="small muted">Phase 4</div><b>B/D棟フル拡張＋都市リズム</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機確認待ち</span><div class="small muted">B棟1F〜15F、D棟地上3階・地下拡張、時間帯、業務、Step 4-6（期限・ロックダウン・cc_light）</div></div>
+    <div class="card"><div class="small muted">Phase A</div><b>RP・効果音・極細HUD</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機確認待ち</span><div class="small muted">ピクセルテクスチャ18種＋ブロック3種、ICカード/弁当のカスタム表示、sounds.json 17ID（バニラ音仮割当）、右上ステータスHUD</div></div>
   </div>
   <div class="card small">
     <b>いま建っている範囲</b>：B棟 <code>X40..88, Z-32..32</code> の <b>1F〜15F</b>（床Y=64〜152）／D棟 <code>X-24..24, Z40..72</code> の <b>B2F〜3F</b>（床Y=48/56/64/71/78、屋根84）／接続用の <b>L字裏サービス廊下</b>（Y=48〜53）。
@@ -573,13 +574,13 @@
 
 <!-- ============================================================ 次の予定 -->
 <section id="next">
-  <h2>未実装・調整中のこと <small>詳細は docs/phase4_layout_plan.md の末尾 ｜ 更新: 2026-12-28 ／ 東北橋Y98同期済・Phase A〜D追加</small></h2>
+  <h2>未実装・調整中のこと <small>詳細は docs/phase4_layout_plan.md の末尾 ｜ 更新: 2026-12-28 ／ 東北橋Y98同期済・Phase A実装済（整合OK）</small></h2>
   <div class="grid g2">
     <div class="card">
       <h3>次世代化ロードマップ（Phase A〜D）</h3>
       <p class="small">詳細仕様は <code>docs/corp_campus_evolution_plan.md</code>、進捗管理は <code>blueprint/corp_campus_evolution_tracker.xlsx</code>、ビジョン概要は <code>corp_campus.html</code> を参照。</p>
       <ul class="small">
-        <li><b>Phase A</b>（次の着手）: 15種ピクセルテクスチャ・sounds.json（EV/認証/非常音）・極細ステータスHUD ／ 主担当: Freebuff + Antigravity</li>
+        <li><b>Phase A</b>（実装済み・実機確認待ち）: ピクセルテクスチャ18種＋ブロック3種・ICカード/弁当のカスタム表示・sounds.json 17ID（当面バニラ音イベント仮割当）・右上極細ステータスHUD ／ 主担当: Freebuff + Antigravity</li>
         <li><b>Phase B</b>: 電源系統（<code>cc_pwr_main/backup</code>）・監査ログ記録API ／ 主担当: Antigravity + Kiro</li>
         <li><b>Phase C</b>: <code>cc_trust</code> 信用スコア・軽量NPC（シフト＆目撃フラグ）・ホテル予約/監視カメラ/監査ログ専用UI ／ 主担当: Freebuff + Antigravity</li>
         <li><b>Phase D</b>: 壁色/階別カラーコード・A棟・C棟・中央広場・スカイブリッジ3本 統合 ／ 主担当: Freebuff + Antigravity</li>
@@ -602,7 +603,7 @@
         <li>D棟1F北玄関は屋外（未建築）に面するため、現状はB棟から地上で直接行けない。</li>
         <li>非常事態（9）は警報・全点灯・メッセージのみ（防火シャッター等は未実装）。</li>
         <li>照明は Step 4-6 の cc_light マーカー方式（全796灯）。将来のA/C棟も <code>build_light_markers</code> 再実行で編入可能。</li>
-        <li>BGM・環境音・テクスチャは未整備（バニラ音のみ。Phase A で整備予定）。</li>
+        <li>テクスチャ・効果音は Phase A で先行整備（sounds.json は17IDを定義し、当面はバニラ音イベントへ仮割当。本番 .ogg と BGM/環境音トリガーは後日差し替え）。</li>
         <li>ホテルのチェックアウト忘れは自動解放されない。</li>
       </ul>
     </div>

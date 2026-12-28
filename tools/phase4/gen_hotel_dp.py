@@ -62,9 +62,9 @@ def main():
              'tag @s remove cc_newroom',
              'execute if items entity @s weapon.mainhand minecraft:paper[minecraft:custom_data~{cc_card:true}] run tag @s add cc_fd_card',
              'execute unless entity @s[tag=cc_fd_card] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"ICカードをメインハンドに持ってください","color":"red"}]',
-             'execute unless entity @s[tag=cc_fd_card] run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5',
+             'execute unless entity @s[tag=cc_fd_card] run playsound corp_campus:sfx.card_deny master @s ~ ~ ~ 1 0.5',
              'execute if entity @s[tag=cc_fd_card] unless entity @s[scores={cc_role=3..}] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"Hotel Guest 以上のカードが必要です","color":"red"}]',
-             'execute if entity @s[tag=cc_fd_card] unless entity @s[scores={cc_role=3..}] run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5',
+             'execute if entity @s[tag=cc_fd_card] unless entity @s[scores={cc_role=3..}] run playsound corp_campus:sfx.card_deny master @s ~ ~ ~ 1 0.5',
              'execute if entity @s[tag=cc_fd_card,scores={cc_role=3..,cc_room_id=1..}] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"すでに客室 ","color":"yellow"},{"score":{"name":"@s","objective":"cc_room_id"},"color":"white"},{"text":" を契約中です（チェックアウトは受付左のプレート）","color":"yellow"}]',
              'execute if entity @s[tag=cc_fd_card,scores={cc_role=3..,cc_room_id=0}] run tag @s add cc_assign']
     for rid in ids:
@@ -74,11 +74,11 @@ def main():
         lines.append('execute as @s[tag=cc_assign] if score @s cc_room_id matches 1.. run tag @s remove cc_assign')
     lines += [
         'execute if entity @s[tag=cc_newroom] run scoreboard players set @s cc_room_expire 24000',
-        'execute if entity @s[tag=cc_newroom] run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 1 1.4',
+        'execute if entity @s[tag=cc_newroom] run playsound corp_campus:voice.checkin_ok master @s ~ ~ ~ 1 1.0',
         'execute if entity @s[tag=cc_newroom] run scoreboard players add #global cc_log_seq 1',
         'execute if entity @s[tag=cc_newroom] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"チェックイン完了: 客室 ","color":"green"},{"score":{"name":"@s","objective":"cc_room_id"},"color":"white"},{"text":"（カードで扉が開きます）","color":"green"}]',
         'execute if entity @s[tag=cc_fd_card,scores={cc_role=3..,cc_room_id=0}] unless entity @s[tag=cc_newroom] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"空室がありません（満室）","color":"red"}]',
-        'execute if entity @s[tag=cc_fd_card,scores={cc_role=3..,cc_room_id=0}] unless entity @s[tag=cc_newroom] run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5',
+        'execute if entity @s[tag=cc_fd_card,scores={cc_role=3..,cc_room_id=0}] unless entity @s[tag=cc_newroom] run playsound corp_campus:sfx.card_deny master @s ~ ~ ~ 1 0.5',
         'tag @s remove cc_newroom',
         'tag @s remove cc_assign',
         'tag @s remove cc_fd_card']
@@ -94,7 +94,7 @@ def main():
     lines += [
         'execute if entity @s[tag=cc_co_ok] run scoreboard players set @s cc_room_id 0',
         'execute if entity @s[tag=cc_co_ok] run scoreboard players set @s cc_room_expire 0',
-        'execute if entity @s[tag=cc_co_ok] run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 1 1.0',
+        'execute if entity @s[tag=cc_co_ok] run playsound corp_campus:sfx.card_ok master @s ~ ~ ~ 1 1.0',
         'execute if entity @s[tag=cc_co_ok] run scoreboard players add #global cc_log_seq 1',
         'execute if entity @s[tag=cc_co_ok] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"チェックアウト完了。客室を解放しました。","color":"green"}]',
         'execute unless entity @s[tag=cc_co_ok] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"契約中の客室はありません","color":"yellow"}]',
@@ -121,7 +121,7 @@ def main():
         'execute if entity @s[scores={cc_room_id=0,cc_room_expire=1..}] run scoreboard players set @s cc_room_expire 0',
         'scoreboard players set @a[scores={cc_room_id=0}] cc_room_expire 0',
         'scoreboard players add #global cc_log_seq 1',
-        'playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.6',
+        'playsound corp_campus:sfx.log_alert master @s ~ ~ ~ 1 0.6',
         'title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"契約期限切れ: 客室を自動解放しました（フロントで再チェックインしてください）","color":"red"}]',
     ]
     save('hotel_expire.mcfunction', lines)
@@ -135,7 +135,7 @@ def main():
         'scoreboard players set @a cc_room_id 0',
         'scoreboard players set @a cc_room_expire 0',
         'scoreboard players add #global cc_log_seq 1',
-        'playsound minecraft:block.note_block.chime master @a ~ ~ ~ 1 0.8',
+        'playsound corp_campus:sfx.ui_click master @a ~ ~ ~ 1 1.0',
         'tellraw @a [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"全室を強制チェックアウトしました（契約・期限を全解除）。","color":"green"}]',
     ]
     save('hotel_force_checkout.mcfunction', lines)
@@ -153,7 +153,7 @@ def main():
     save('hotel_deny.mcfunction', [
         '# Step 4-2: 客室扉の権限違い警告（40tickに1回）',
         'scoreboard players set @s cc_door_cd 40',
-        'playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5',
+        'playsound corp_campus:sfx.card_deny master @s ~ ~ ~ 1 0.5',
         'title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"この客室のキーではありません（フロントでチェックインしてください）","color":"red"}]'])
 
     # ---- hotel_doors ----

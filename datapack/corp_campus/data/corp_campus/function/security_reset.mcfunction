@@ -10,6 +10,6 @@ scoreboard players set @a[scores={cc_jail_timer=1..}] cc_jail_timer 0
 # 通常時のみ警報解除と D2-LOCK-* 全開錠
 execute unless score #global cc_lockdown matches 1 run scoreboard players set #global cc_alert 0
 execute unless score #global cc_lockdown matches 1 run function corp_campus:d2_locks_open
-execute unless score #global cc_lockdown matches 1 run playsound minecraft:block.note_block.chime master @a ~ ~ ~ 1 1.2
+execute unless score #global cc_lockdown matches 1 run playsound corp_campus:sfx.ui_click master @a ~ ~ ~ 1 1.0
 execute unless score #global cc_lockdown matches 1 run tellraw @a [{"text":"[保安] ","color":"green","bold":true},{"text":"警報を解除し、D2-LOCK-A〜E / G1 / EV-01 の扉を開錠しました。","color":"green"}]
 execute if score #global cc_lockdown matches 1 run tellraw @a [{"text":"[保安] ","color":"yellow","bold":true},{"text":"収監を解除しました。ロックダウン継続中です（解除は /function corp_campus:time_set_0 など）。","color":"yellow"}]

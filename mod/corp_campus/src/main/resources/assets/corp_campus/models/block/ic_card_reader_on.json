@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/lime_concrete"
+    "all": "corp_campus:block/ic_card_reader_on"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "subtitles.corp_campus.sfx.card_ok": "IC認証 成功",
+  "subtitles.corp_campus.sfx.card_deny": "IC認証 拒否",
+  "subtitles.corp_campus.sfx.ev_chime": "エレベーター 到着",
+  "subtitles.corp_campus.sfx.ev_move": "エレベーター 走行",
+  "subtitles.corp_campus.sfx.door_heavy": "重扉 開閉",
+  "subtitles.corp_campus.sfx.ui_click": "端末 クリック",
+  "subtitles.corp_campus.sfx.log_alert": "警告音",
+  "subtitles.corp_campus.sfx.siren_loop": "非常サイレン",
+  "subtitles.corp_campus.voice.ev_arrive": "ドアが開きます",
+  "subtitles.corp_campus.voice.alert_on": "非常事態が発生しました",
+  "subtitles.corp_campus.voice.alert_off": "警戒態勢を解除しました",
+  "subtitles.corp_campus.voice.night_info": "まもなく夜間運用に切り替わります",
+  "subtitles.corp_campus.voice.checkin_ok": "チェックインを承りました",
+  "subtitles.corp_campus.bgm.lobby_day": "ロビー（昼）",
+  "subtitles.corp_campus.bgm.lobby_night": "ロビー（夜）",
+  "subtitles.corp_campus.bgm.basement_hum": "地下 空調音",
+  "subtitles.corp_campus.bgm.alert_pulse": "警戒パルス"
+}

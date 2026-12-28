@@ -1,30 +1,104 @@
 {
-  "door.auto_open": {
-    "subtitle": "subtitles.corp_campus.door.auto_open",
-    "sounds": []
+  "sfx.card_ok": {
+    "subtitle": "subtitles.corp_campus.sfx.card_ok",
+    "sounds": [
+      { "name": "minecraft:block.note_block.pling", "type": "event", "volume": 1.0, "pitch": 1.6 }
+    ]
   },
-  "door.auto_close": {
-    "subtitle": "subtitles.corp_campus.door.auto_close",
-    "sounds": []
+  "sfx.card_deny": {
+    "subtitle": "subtitles.corp_campus.sfx.card_deny",
+    "sounds": [
+      { "name": "minecraft:block.note_block.bass", "type": "event", "volume": 1.0, "pitch": 0.5 }
+    ]
   },
-  "gate.auth_ok": {
-    "subtitle": "subtitles.corp_campus.gate.auth_ok",
-    "sounds": []
+  "sfx.ev_chime": {
+    "subtitle": "subtitles.corp_campus.sfx.ev_chime",
+    "sounds": [
+      { "name": "minecraft:block.note_block.chime", "type": "event", "volume": 1.0, "pitch": 1.2 }
+    ]
   },
-  "gate.auth_deny": {
-    "subtitle": "subtitles.corp_campus.gate.auth_deny",
-    "sounds": []
+  "sfx.ev_move": {
+    "subtitle": "subtitles.corp_campus.sfx.ev_move",
+    "sounds": [
+      { "name": "minecraft:block.piston.extend", "type": "event", "volume": 0.55, "pitch": 0.7 }
+    ]
   },
-  "pos.checkout": {
-    "subtitle": "subtitles.corp_campus.pos.checkout",
-    "sounds": []
+  "sfx.door_heavy": {
+    "subtitle": "subtitles.corp_campus.sfx.door_heavy",
+    "sounds": [
+      { "name": "minecraft:block.iron_door.close", "type": "event", "volume": 1.0, "pitch": 0.8 }
+    ]
   },
-  "ev.arrive": {
-    "subtitle": "subtitles.corp_campus.ev.arrive",
-    "sounds": []
+  "sfx.ui_click": {
+    "subtitle": "subtitles.corp_campus.sfx.ui_click",
+    "sounds": [
+      { "name": "minecraft:ui.button.click", "type": "event", "volume": 0.7, "pitch": 1.2 }
+    ]
   },
-  "alarm.siren": {
-    "subtitle": "subtitles.corp_campus.alarm.siren",
-    "sounds": []
+  "sfx.log_alert": {
+    "subtitle": "subtitles.corp_campus.sfx.log_alert",
+    "sounds": [
+      { "name": "minecraft:block.note_block.bell", "type": "event", "volume": 0.9, "pitch": 0.8 }
+    ]
+  },
+  "sfx.siren_loop": {
+    "subtitle": "subtitles.corp_campus.sfx.siren_loop",
+    "sounds": [
+      { "name": "minecraft:event.raid.horn", "type": "event", "volume": 0.45, "pitch": 1.0 }
+    ]
+  },
+  "voice.ev_arrive": {
+    "subtitle": "subtitles.corp_campus.voice.ev_arrive",
+    "sounds": [
+      { "name": "minecraft:block.note_block.bell", "type": "event", "volume": 0.7, "pitch": 1.0 }
+    ]
+  },
+  "voice.alert_on": {
+    "subtitle": "subtitles.corp_campus.voice.alert_on",
+    "sounds": [
+      { "name": "minecraft:event.raid.horn", "type": "event", "volume": 1.0, "pitch": 0.7 }
+    ]
+  },
+  "voice.alert_off": {
+    "subtitle": "subtitles.corp_campus.voice.alert_off",
+    "sounds": [
+      { "name": "minecraft:block.note_block.chime", "type": "event", "volume": 0.9, "pitch": 0.9 }
+    ]
+  },
+  "voice.night_info": {
+    "subtitle": "subtitles.corp_campus.voice.night_info",
+    "sounds": [
+      { "name": "minecraft:block.note_block.bell", "type": "event", "volume": 0.6, "pitch": 0.8 }
+    ]
+  },
+  "voice.checkin_ok": {
+    "subtitle": "subtitles.corp_campus.voice.checkin_ok",
+    "sounds": [
+      { "name": "minecraft:block.note_block.pling", "type": "event", "volume": 0.9, "pitch": 1.3 }
+    ]
+  },
+  "bgm.lobby_day": {
+    "subtitle": "subtitles.corp_campus.bgm.lobby_day",
+    "sounds": [
+      { "name": "minecraft:music.overworld.lush_caves", "type": "event", "volume": 0.35, "pitch": 1.0 }
+    ]
+  },
+  "bgm.lobby_night": {
+    "subtitle": "subtitles.corp_campus.bgm.lobby_night",
+    "sounds": [
+      { "name": "minecraft:music.overworld.swamp", "type": "event", "volume": 0.3, "pitch": 1.0 }
+    ]
+  },
+  "bgm.basement_hum": {
+    "subtitle": "subtitles.corp_campus.bgm.basement_hum",
+    "sounds": [
+      { "name": "minecraft:ambient.cave", "type": "event", "volume": 0.4, "pitch": 1.0 }
+    ]
+  },
+  "bgm.alert_pulse": {
+    "subtitle": "subtitles.corp_campus.bgm.alert_pulse",
+    "sounds": [
+      { "name": "minecraft:music.nether.soul_sand_valley", "type": "event", "volume": 0.35, "pitch": 1.0 }
+    ]
   }
 }
