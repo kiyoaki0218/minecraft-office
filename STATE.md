@@ -14,7 +14,7 @@
 | **現在のフェーズ** | Phase 4 実装完了・Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み・実機確認待ち。新設計図は `phase4_layout_plan.md` 準拠の最新版へ同期済み |
 | **直近で完了したStep** | **`Step 4-6`（`cc_room_expire` 自動解放・D2-LOCK-* 統一制御・非常事態ロックダウン・`cc_light` マーカー照明。静的検証OK・実機確認待ち）** |
 | **次に着手するStep** | **Step 4-7（RP Tier A/B: 音・看板アイコン等の最小リソースパック）／Step S-3、または実機確認のフィードバック対応** |
-| **最新Gitコミット** | `959dcc3 docs: confirm synced expansion blueprint and record decision`（Antigravity分の load/tick/security/mod基盤は未コミットのまま） |
+| **最新Gitコミット** | `b13a89b feat: Step 4-6 room expiry, unified D2 locks, lockdown, cc_light markers`（未ステージ: AGENTS/docs一部/tick/blueprint/mod基盤など） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
