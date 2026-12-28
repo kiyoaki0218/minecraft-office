@@ -117,14 +117,15 @@ def main():
         sec = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=4..}}]'
         wrong = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=3..}}]'
         lines.append(f'# room {rid}')
+        # 音は状態が変わる直前に1回だけ鳴らす（状態が続く間は条件が不成立になる）
+        lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
-        lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=true] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute if entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
+        lines.append(f'execute if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
-        lines.append(f'execute if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=true] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute if entity {sec} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
+        lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y} {z} minecraft:iron_door[open=true] run playsound minecraft:block.iron_door.close master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y} {z} minecraft:iron_door[open=true] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=false]')
-        lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.close master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y+1} {z} minecraft:iron_door[open=true] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=false]')
         lines.append(f'execute as {wrong} unless entity @s[scores={{cc_room_id={rid},cc_role=3..}}] unless entity @s[scores={{cc_role=4..}}] unless score @s cc_door_cd matches 1.. run function corp_campus:hotel_deny')
     save('hotel_doors.mcfunction', lines)

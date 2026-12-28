@@ -399,11 +399,12 @@ def build_under():
         sel = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=4..}}]'
         wrong = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=..3}}]'
         lines.append(f'# {label}')
+        # 音は状態が変わる直前に1回だけ鳴らす（状態が続く間は条件が不成立になる）
+        lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
-        lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=true] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute if entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
+        lines.append(f'execute unless entity {sel} if block {x} {y} {z} minecraft:iron_door[open=true] run playsound minecraft:block.iron_door.close master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute unless entity {sel} if block {x} {y} {z} minecraft:iron_door[open=true] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=false]')
-        lines.append(f'execute unless entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.close master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute unless entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=true] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=false]')
         lines.append(f'execute as {wrong} unless score @s cc_door_cd matches 1.. run function corp_campus:door_deny')
     with open(os.path.join(OUT, 'd_door_tick.mcfunction'), 'w', encoding='utf-8', newline='\n') as f:
