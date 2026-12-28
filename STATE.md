@@ -14,7 +14,7 @@
 | **現在のフェーズ** | **Phase A 実装＋不具合修正完了（実機再確認待ち）**。Phase 4 は Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み。次世代化は Phase A 完了、Phase B〜D 未着手 |
 | **直近で完了したStep** | **Phase A 不具合修正＋警報・ロックダウン時のサイレン永続ループ修正。静的検証OK・jar/DP/RPを実機環境へ同期済み・実機再確認待ち** |
 | **次に着手するStep** | **Phase A 実機再確認**（問題なければ Phase B: 電源系統 `cc_pwr_main/backup`・監査ログ記録API に着手可） |
-| **最新Gitコミット** | `d6757f6` `fix: Phase A runtime issues (HUD status sync, legacy IC card models, give_card syntax, lowercase D2 lock functions)`（前コミットは `f8bbf28`） |
+| **最新Gitコミット** | `be583a3` `fix: persistent per-player siren during alarm and lockdown`（前コミットは `d6757f6`） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
