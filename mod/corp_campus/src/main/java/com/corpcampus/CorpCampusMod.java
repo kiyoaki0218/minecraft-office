@@ -2,6 +2,10 @@ package com.corpcampus;
 
 import com.corpcampus.block.ElevatorBlock;
 import com.corpcampus.block.ICCardReaderBlock;
+import com.corpcampus.item.StunRodItem;
+import com.corpcampus.item.TaserGunItem;
+import com.corpcampus.item.IdScannerItem;
+import com.corpcampus.item.HandcuffsItem;
 import com.corpcampus.network.StatusSync;
 import com.corpcampus.network.StatusSyncPayload;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -121,19 +125,19 @@ public class CorpCampusMod implements ModInitializer {
     public static final Item NV_GOGGLES = Registry.register(BuiltInRegistries.ITEM, NV_GOGGLES_KEY, new Item(new Item.Properties().setId(NV_GOGGLES_KEY)));
 
     public static final ResourceKey<Item> STUN_ROD_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "stun_rod"));
-    public static final Item STUN_ROD = Registry.register(BuiltInRegistries.ITEM, STUN_ROD_KEY, new Item(new Item.Properties().setId(STUN_ROD_KEY)));
+    public static final Item STUN_ROD = Registry.register(BuiltInRegistries.ITEM, STUN_ROD_KEY, new StunRodItem(new Item.Properties().setId(STUN_ROD_KEY)));
 
     public static final ResourceKey<Item> TASER_GUN_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "taser_gun"));
-    public static final Item TASER_GUN = Registry.register(BuiltInRegistries.ITEM, TASER_GUN_KEY, new Item(new Item.Properties().setId(TASER_GUN_KEY)));
+    public static final Item TASER_GUN = Registry.register(BuiltInRegistries.ITEM, TASER_GUN_KEY, new TaserGunItem(new Item.Properties().setId(TASER_GUN_KEY)));
 
     public static final ResourceKey<Item> RIOT_SHIELD_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "riot_shield"));
     public static final Item RIOT_SHIELD = Registry.register(BuiltInRegistries.ITEM, RIOT_SHIELD_KEY, new Item(new Item.Properties().setId(RIOT_SHIELD_KEY)));
 
     public static final ResourceKey<Item> HANDCUFFS_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "handcuffs"));
-    public static final Item HANDCUFFS = Registry.register(BuiltInRegistries.ITEM, HANDCUFFS_KEY, new Item(new Item.Properties().setId(HANDCUFFS_KEY)));
+    public static final Item HANDCUFFS = Registry.register(BuiltInRegistries.ITEM, HANDCUFFS_KEY, new HandcuffsItem(new Item.Properties().setId(HANDCUFFS_KEY)));
 
     public static final ResourceKey<Item> ID_SCANNER_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "id_scanner"));
-    public static final Item ID_SCANNER = Registry.register(BuiltInRegistries.ITEM, ID_SCANNER_KEY, new Item(new Item.Properties().setId(ID_SCANNER_KEY)));
+    public static final Item ID_SCANNER = Registry.register(BuiltInRegistries.ITEM, ID_SCANNER_KEY, new IdScannerItem(new Item.Properties().setId(ID_SCANNER_KEY)));
 
     public static final ResourceKey<Item> SMOKE_CAPSULE_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "smoke_capsule"));
     public static final Item SMOKE_CAPSULE = Registry.register(BuiltInRegistries.ITEM, SMOKE_CAPSULE_KEY, new Item(new Item.Properties().setId(SMOKE_CAPSULE_KEY)));
@@ -216,6 +220,22 @@ public class CorpCampusMod implements ModInitializer {
                     })
                     .build()
     );
+
+
+    public static int getScore(net.minecraft.world.entity.Entity entity, String objName) {
+        net.minecraft.world.scores.Scoreboard sb = entity.level().getScoreboard();
+        net.minecraft.world.scores.Objective obj = sb.getObjective(objName);
+        if (obj == null) return 0;
+        net.minecraft.world.scores.ScoreAccess score = sb.getOrCreatePlayerScore(entity, obj);
+        return score.get();
+    }
+    public static void setScore(net.minecraft.world.entity.Entity entity, String objName, int val) {
+        net.minecraft.world.scores.Scoreboard sb = entity.level().getScoreboard();
+        net.minecraft.world.scores.Objective obj = sb.getObjective(objName);
+        if (obj == null) return;
+        net.minecraft.world.scores.ScoreAccess score = sb.getOrCreatePlayerScore(entity, obj);
+        score.set(val);
+    }
 
     @Override
     public void onInitialize() {
