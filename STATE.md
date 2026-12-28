@@ -13,7 +13,7 @@
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
 | **現在のフェーズ** | Phase 4 実装完了・Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み・実機確認待ち。新設計図は `phase4_layout_plan.md` 準拠の最新版へ同期済み |
 | **直近で完了したStep** | **`Step 4-6`（`cc_room_expire` 自動解放・D2-LOCK-* 統一制御・非常事態ロックダウン・`cc_light` マーカー照明。静的検証OK・実機確認待ち）** |
-| **次に着手するStep** | **Step 4-7（RP Tier A/B: 音・看板アイコン等の最小リソースパック）／Step S-3、または実機確認のフィードバック対応** |
+| **次に着手するStep** | **Phase A 着手（`corp_campus_evolution_plan.md` 参照）: sounds.json 最小テンプレート＋ic_card_* 5種テクスチャ定義＋極細HUD実装）** または 実機確認フィードバック対応 → Step 4-7 と統合可 |
 | **最新Gitコミット** | `b13a89b feat: Step 4-6 room expiry, unified D2 locks, lockdown, cc_light markers`（未ステージ: AGENTS/docs一部/tick/blueprint/mod基盤など） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
@@ -21,6 +21,22 @@
 
 ## 2. 最新引き継ぎ（AIが毎回更新）
 
+- **担当AI**：Kiro
+- **更新日**：2026-12-28
+  - **2026-12-28 次世代化3点セット受領・計画統合**：
+    - ユーザーが以下の3ファイルを新設した。
+      - `corp_campus.html`（プロジェクトルート）: 次世代化・脱マイクラビジョンの HTML ビジュアル資料
+      - `blueprint/corp_campus_evolution_tracker.xlsx`: Phase A〜D の進捗トラッカー（Excel）
+      - `docs/corp_campus_evolution_plan.md`: Phase A〜D の詳細実装計画書（テクスチャ・音・UI・6大連動システム・ロードマップ）
+    - `docs/decisions.md` に「次世代化3点セット受領・Phase A〜D 正式化」として記録済み。
+    - `CAMPUS_MAP.html` の `#next` セクションに Phase A〜D 参照リンクと概要を追記済み。
+    - `AGENTS.md` のフォルダ構成に3ファイルを追記済み。
+    - **Phase A〜D の概要**（詳細は `docs/corp_campus_evolution_plan.md`）:
+      - Phase A: RP/HUD（15種テクスチャ・sounds.json・極細ステータスHUD）/ 主担当: Freebuff + Antigravity
+      - Phase B: 電源系統（`cc_pwr_main/backup`）・監査ログ記録API / 主担当: Antigravity + Kiro
+      - Phase C: `cc_trust` 信用スコア・軽量NPC・ホテル予約/監視カメラ/監査ログ専用UI / 主担当: Freebuff + Antigravity
+      - Phase D: 壁色/階別カラー・A棟/C棟/中央広場/スカイブリッジ統合建築 / 主担当: Freebuff + Antigravity
+    - **次の一手**: Phase A の最初の一歩として `sounds.json` 最小テンプレートと `ic_card_*` 5種テクスチャ定義を確定する（`docs/corp_campus_evolution_plan.md` §8「次のアクション」参照）。Phase 4 実機確認が先に来た場合はそちらを優先。
 - **担当AI**：Freebuff
 - **更新日**：2026-12-28
   - **2026-12-28 Step 4-6（確定仕様 課題4・7・11・12）**:
@@ -173,6 +189,7 @@
 
 | 日付 | Step | 担当AI | 結果 | ひとことメモ |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | 次世代化計画統合 | Kiro | 完了 | corp_campus.html / evolution_tracker.xlsx / evolution_plan.md を受領。Phase A〜D をロードマップに組み込み、decisions.md・STATE.md・CAMPUS_MAP.html・AGENTS.md を更新 |
 | 2026-12-28 | Step 4-6 | Freebuff | 実装済み（静的検証OK） | 契約期限24,000tick・D2ロック7扉統一・ロックダウン（扉/赤灯/サイレン）・cc_light化796灯。実機確認待ち |
 | 2026-12-28 | Step 4-5 | Freebuff | 実装済み（静的検証OK） | B棟EVシャフト3F〜15F延伸＋全17停（Y48..152）。実機確認待ち |
 | 2026-12-28 | 追加修正 | Freebuff | 実装済み（ModビルドOK・静的検証OK） | 看板の文字欠け修正・鉄ドア開閉音・階段の1段段差修正（B/D棟）・EV階名表示と専用選択画面。実機確認待ち |
