@@ -138,6 +138,8 @@
 ## 3. 既知のバグ・要調整メモ
 
 - **既知のバグ・要調整メモ**：
+  - 2026-12-28：`build_b3f`〜`build_b15f` を再実行すると、床と室内の `fill` が EV シャフト `X43..46, Z21..24` も上書きするため、`build_elevator` で置いた停車ブロック（3F〜15F）とシャフトが消える。フロアを再建築したら **必ず最後に `/function corp_campus:build_elevator` を再実行**する（1F/2F/B1F/B2Fは残るため「途中の階からEVが無い」状態になる）。
+  - 2026-12-28：Mod の jar（`%APPDATA%\.minecraft\mods\corp_campus-0.1.0.jar`）はワールド内 `/reload` では読み直されない。新しい EV UI を使うには **Minecraft を完全に終了して再起動**する。
   - 2026-12-26：`setup_world` が `/function` の候補に出ない・無効な関数になる → 原因は 26.3 でゲームルール名がリネーム済みだったこと（1行でも解析エラーがあると関数ファイル全体が読み込まれない）。新名に修正し `/reload` で復旧。
   - 2026-12-26：`build_b1f` が `/function` の候補に出ない → ログで原因判明：`minecraft:spruce_carpet` は存在しないブロックID（カーペットは色名のみ、木材名は不可）。`minecraft:brown_carpet` へ全置換して修正。仕様書 `corporate_campus_mvp_spec.md` の記号 `J` の記載も `spruce_carpet` だが、正しくは色付きカーペット。
   - 全mcfunctionのブロックIDを実機 26.4.1 の jar（blockstates / loot_table/blocks）と照合済み：不明IDは上記のみ。
