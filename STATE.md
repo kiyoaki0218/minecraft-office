@@ -14,7 +14,7 @@
 | **現在のフェーズ** | Phase 4 実装完了・追加修正（看板/扉音/階段/EV表示・UI）の実機確認待ち。新設計図 `corporate_campus_bd_expansion_blueprint.xlsx` は `phase4_layout_plan.md` 準拠の最新版へ同期済み |
 | **直近で完了したStep** | **`Step 4-5`（B棟EVシャフト3F〜15F延伸・全17停 `build_elevator`。静的検証OK・実機確認待ち）** |
 | **次に着手するStep** | **Step 4-6（Freebuff担当: `cc_light` マーカー方式への照明移行、ほかはAntigravity担当）／Step S-3** |
-| **最新Gitコミット** | `0b1b3c4 fix: sign text width, door sounds, stair landing step, elevator UI`（Antigravity分の load/tick/security/mod基盤は未コミットのまま） |
+| **最新Gitコミット** | `959dcc3 docs: confirm synced expansion blueprint and record decision`（Antigravity分の load/tick/security/mod基盤は未コミットのまま） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
