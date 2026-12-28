@@ -11,10 +11,10 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 4 実装完了・Step 4-5 追加・ゲーム内確認待ち（Step 4-8はユーザー目視確認済み） |
+| **現在のフェーズ** | Phase 4 実装完了・追加修正（看板/扉音/階段/EV表示・UI）の実機確認待ち |
 | **直近で完了したStep** | **`Step 4-5`（B棟EVシャフト3F〜15F延伸・全17停 `build_elevator`。静的検証OK・実機確認待ち）** |
 | **次に着手するStep** | **Step 4-6（`cc_room_expire`・`D2-LOCK-*`統一・非常事態ロックダウン・`cc_light`）または新設計図（bd_expansion_blueprint）の適用判断** |
-| **最新Gitコミット** | `feat: Step 4-5 B-tower elevator shaft to 15F with 17 stops`（Step 2-4 / 3-1〜3-4 のAntigravity分は未コミットのまま） |
+| **最新Gitコミット** | `0b1b3c4 fix: sign text width, door sounds, stair landing step, elevator UI`（Antigravity分の load/tick/security/mod基盤は未コミットのまま） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
