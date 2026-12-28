@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "corp_campus:block/ic_card_reader_off"
+  }
+}

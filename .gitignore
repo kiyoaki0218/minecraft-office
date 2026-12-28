@@ -13,3 +13,11 @@ desktop.ini
 mod/build/
 mod/.gradle/
 mod/run/
+
+# サブプロジェクト mod/corp_campus のビルド生成物
+mod/corp_campus/build/
+mod/corp_campus/.gradle/
+mod/corp_campus/run/
+
+# ローカル検証用ワールド（saves/検証 のコピー）
+/検証/

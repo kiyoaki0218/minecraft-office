@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "corp_campus",
+  "version": "${version}",
+  "name": "CorpCampus",
+  "description": "コネクテッド・キャンパス型 高層複合本社 オリジナルMod",
+  "authors": [
+    "CorpCampus Team"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.corpcampus.CorpCampusMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=26.3",
+    "fabric-api": "*"
+  }
+}

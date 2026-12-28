@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "authorized=false": {
+      "model": "corp_campus:block/ic_card_reader_off"
+    },
+    "authorized=true": {
+      "model": "corp_campus:block/ic_card_reader_on"
+    }
+  }
+}

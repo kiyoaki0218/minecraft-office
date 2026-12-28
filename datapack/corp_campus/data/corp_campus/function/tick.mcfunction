@@ -8,3 +8,6 @@ function corp_campus:pos_register
 
 # 自動ドア＆権限扉の簡易判定（Step 2-3）
 function corp_campus:door_tick
+
+# 不法侵入警報・独房収監・監視室リセット（Step 2-4）
+function corp_campus:security_tick

@@ -1,7 +1,7 @@
 # corp_campus システム拡張・アイテム・車両・NPC ID仕様書
 
-> **目的**  
-> Google Antigravity / Freebuff / Kiro のどれに作業を振っても **IDズレ・命名ブレを起こさないための正本（レジストリ）** です。  
+> **目的**
+> Google Antigravity / Freebuff / Kiro のどれに作業を振っても **IDズレ・命名ブレを起こさないための正本（レジストリ）** です。
 > すべての Mod 要素は名前空間 **`corp_campus:`**、DataPack スコア/タグは接頭辞 **`cc_`** で統一します。
 
 ---
@@ -30,6 +30,7 @@
 | `corp_campus:digital_signage` | 動的サイネージ | `facing`, `mode(clock/alert/menu)` | 時刻・時間帯・警備レベル・食堂メニューを表示する薄型ディスプレイ | Tier 3 |
 
 ### 監視カメラ視点切替の安全設計（軽量・こけない方式）
+
 1. カメラ設置時に固有の `cam_id`（例：`B1-CAM-01`, `D2-CAM-CELLA`）と座標・向きを保存。
 2. 監視室端末から選択すると、プレイヤーをその座標の一時カメラ状態（操作制限・無敵・HUD表示「LIVE / 復帰: Shift」）へ移行。
 3. 解除またはダメージ/ログアウト時は必ず元の監視室座標へ戻す。
