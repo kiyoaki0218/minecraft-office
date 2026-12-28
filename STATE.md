@@ -11,9 +11,9 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 4 実装完了・追加修正（看板/扉音/階段/EV表示・UI）の実機確認待ち。新設計図 `corporate_campus_bd_expansion_blueprint.xlsx` は `phase4_layout_plan.md` 準拠の最新版へ同期済み |
-| **直近で完了したStep** | **`Step 4-5`（B棟EVシャフト3F〜15F延伸・全17停 `build_elevator`。静的検証OK・実機確認待ち）** |
-| **次に着手するStep** | **Step 4-6（Freebuff担当: `cc_light` マーカー方式への照明移行、ほかはAntigravity担当）／Step S-3** |
+| **現在のフェーズ** | Phase 4 実装完了・Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み・実機確認待ち。新設計図は `phase4_layout_plan.md` 準拠の最新版へ同期済み |
+| **直近で完了したStep** | **`Step 4-6`（`cc_room_expire` 自動解放・D2-LOCK-* 統一制御・非常事態ロックダウン・`cc_light` マーカー照明。静的検証OK・実機確認待ち）** |
+| **次に着手するStep** | **Step 4-7（RP Tier A/B: 音・看板アイコン等の最小リソースパック）／Step S-3、または実機確認のフィードバック対応** |
 | **最新Gitコミット** | `959dcc3 docs: confirm synced expansion blueprint and record decision`（Antigravity分の load/tick/security/mod基盤は未コミットのまま） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
@@ -23,10 +23,17 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-28
+  - **2026-12-28 Step 4-6（確定仕様 課題4・7・11・12）**:
+    - **ホテル契約期限**: objective `cc_room_expire` を追加。チェックイン成功時に 24,000 tick（20分）を設定し、`phase4_tick` から毎tick呼ぶ `hotel_expire_tick` が残り1で `hotel_expire` を実行して `#room<ID>` を空室に戻す。既存契約は期限未設定なら自動補完。チェックアウトで期限0。管理者用 `/function corp_campus:hotel_force_checkout` で全室一括強制チェックアウト。
+    - **D2-LOCK-* 統一**: 新規 `tools/phase4/gen_security.py` に D2-LOCK-A〜E / G1 / EV1 の7扉を登録し、個別 `d2_lock_<id>_close/open`・一括 `d2_locks_close/open`・マーカー再配置 `d2_locks_build`（entity タグ `cc_d2_lock` / `cc_d2_<id>`）を生成。`security_tick` は独房A閉鎖に `d2_lock_A_close` を使い、`security_reset` は通常時に `d2_locks_open` で全7扉を開錠（ロックダウン中は収監解除のみ）。
+    - **非常事態ロックダウン**: `time_set_9` / `time_phase_9` → `lockdown_start` が `#global cc_lockdown=1`・`cc_alert=2`、自動ドア2か所を `iron_bars`、ICゲート2か所を壁、厨房扉2・テスト客室扉・D棟連絡扉3・D2全7扉・ホテル全102室を閉鎖し、全照明マーカーを `redstone_lamp[lit=true]` へ切替。`lockdown_tick` が20tickごとにサイレン（pling）。`door_tick` / `hotel_doors` / `d_door_tick` は `#global cc_lockdown=1` 中に開かない。`time_set_0〜3` で戻ると `time_apply` が `lockdown_end` を実行して復元。objective `cc_lockdown` 追加（`#global` 0/1、`#siren`）。
+    - **cc_light マーカー照明**: `gen_time_jobs.py` が全 `build_*.mcfunction` の `sea_lantern` 796灯を走査し、`build_light_markers` で marker entity を配置（hallway 420＝うち deep 23、office 376）。`time_lights_dim`（昼: 廊下のみ減光）、`time_lights_min`（深夜: 廊下＋office）、`time_lights_full`（全点灯）はマーカーを `execute as @e[type=minecraft:marker,...] at @s run setblock ~ ~ ~` で切替え、座標ハードコードを廃止。`load` でマーカー未配置なら `build_light_markers` / `d2_locks_build` を自動実行。
+    - 追加・更新ファイル: `tools/phase4/gen_security.py`、`gen_hotel_dp.py`、`gen_time_jobs.py`、`gen_d.py`、`load.mcfunction`、`phase4_tick.mcfunction`、`door_tick.mcfunction`、`security_tick.mcfunction`、`security_reset.mcfunction`、`d_door_tick.mcfunction`、`hotel_*.mcfunction`、`time_*.mcfunction`、`build_light_markers.mcfunction`、`d2_lock_*.mcfunction`、`d2_locks_*.mcfunction`、`lockdown_*.mcfunction`、`docs/phase4_layout_plan.md`、`CAMPUS_MAP.html`、`docs/decisions.md`。
+    - 静的検証: 全103関数の参照切れなし（D2個別関数は大文字IDのため検査スクリプトの正規表現外だがファイル存在確認済み）、`hotel_doors` 開放条件612行すべて `cc_lockdown` ガード済み、`build_light_markers` 796マーカー、`time_lights_dim/min/full` のロール別参照一致。ワールド `saves/検証` の datapack に全関数を同期済み。**ゲーム内確認は未実施**（`/reload` → ホテル期限・D2開閉・`time_set_9`→`time_set_0`・照明切替）。
   - **2026-12-28 新設計図の同期確認・方針確定**:
     - `blueprint/corporate_campus_bd_expansion_blueprint.xlsx` を読み込み、`phase4_layout_plan.md` 準拠の最新版（2026-12-28 15:07 更新）であることを確認した。B5F/B6Fの間取り・EV西口 `X=43, Z=22..23`・階段40マス（B5F/B6F/D1F〜3F/DB2F）・D棟B2F独房B〜E/G1/EV-01・脱出サイロ `X-23..-19, Z68..71`・東北スカイブリッジ `B6F Y=98`（610回避で `Z=-24..-21` 推奨）が現状の建築・計画と一致。
     - これにより **建築側の作り直し（6〜9ステップ案）は不要** と確定。今後の設計図は `docs/phase4_layout_plan.md` を正とし、Excelは同期済み版を維持する。`docs/decisions.md` に追記済み。
-    - 未反映だった `docs/phase4_layout_plan.md` の「新規資料との差異（未適用・要判断）」節は旧内容のまま（Antigravity更新分のため今回は未編集）。次回のドキュメント整理で「同期済み」へ更新する。
+    - `docs/phase4_layout_plan.md` の旧「新規資料との差異（未適用・要判断）」節は「新規資料との同期状況（2026-12-28 同期済み）」へ更新済み。
   - **2026-12-28 追加修正（看板の文字欠け・鉄ドア音・階段段差・EV表示/UI）**:
     - 看板: 看板描画が1行を90pxで切り、先頭片だけ描くため長い行の後半が消えていた。`gen_signs_furniture.py` の全看板（98枚＋客室メニュー5枚）を1行88px以内に短縮し、1行目の太字を廃止（gold・yellowは維持）。幅チェック（>88pxで失敗）を追加。例: `権限: 宿泊者以上`、`[5F] フロント受付`、`[14F] リラックス`、`[5F] 客室メニュー` / `内線 501` / `朝食 7:00-10:00`。
     - 鉄ドア音: `door_tick` / `hotel_doors`（客室102室） / `d_door_tick` の開閉時（下半分）に `playsound minecraft:block.iron_door.open|close master @a <x> <y> <z> 0.8 1.0` を追加。ICゲートは pitch 1.2。
@@ -135,7 +142,7 @@
   - ローカルに未pushのコミットがある（`8cca585`、`8884e7f`、Step 2-1 のコミット）。push はユーザーが `git push` で行う。
 - **概要ビジュアル**：プロジェクト直下に `CAMPUS_MAP.html`（現在の地図・高さ・フロア・機能・コマンド早見。単一HTML、ブラウザで開ける）を追加。今後書き足して更新する。
 - **次のAIへの1行指示**：
-  - ユーザーが実機確認した結果と、`docs/phase4_layout_plan.md` の「設計書との矛盾・情報不足（要調整）」への調整指示を受けて、Step 4-2〜4-4 の修正または Phase 5 に進んでください。
+  - ユーザーが実機確認した結果を受けて、Step 4-7（RP Tier A/B）または Step S-3、Phase 5 に進んでください。
 
 ---
 
@@ -166,6 +173,7 @@
 
 | 日付 | Step | 担当AI | 結果 | ひとことメモ |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | Step 4-6 | Freebuff | 実装済み（静的検証OK） | 契約期限24,000tick・D2ロック7扉統一・ロックダウン（扉/赤灯/サイレン）・cc_light化796灯。実機確認待ち |
 | 2026-12-28 | Step 4-5 | Freebuff | 実装済み（静的検証OK） | B棟EVシャフト3F〜15F延伸＋全17停（Y48..152）。実機確認待ち |
 | 2026-12-28 | 追加修正 | Freebuff | 実装済み（ModビルドOK・静的検証OK） | 看板の文字欠け修正・鉄ドア開閉音・階段の1段段差修正（B/D棟）・EV階名表示と専用選択画面。実機確認待ち |
 | 2026-12-27 | Step 4-4 | Freebuff | 実装済み（静的検証OK） | 時間帯サイクル（5分/フェーズ）・廊下照明420灯切替・業務クエスト3種（300/350/400 CR）。実機確認待ち |

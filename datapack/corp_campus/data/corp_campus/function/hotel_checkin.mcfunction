@@ -419,6 +419,7 @@ execute as @s[tag=cc_assign] if score #room1312 cc_room_id matches 0 run scorebo
 execute as @s[tag=cc_assign] if score @s cc_room_id matches 1312 run scoreboard players set #room1312 cc_room_id 1
 execute as @s[tag=cc_assign] if score @s cc_room_id matches 1312 run tag @s add cc_newroom
 execute as @s[tag=cc_assign] if score @s cc_room_id matches 1.. run tag @s remove cc_assign
+execute if entity @s[tag=cc_newroom] run scoreboard players set @s cc_room_expire 24000
 execute if entity @s[tag=cc_newroom] run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 1 1.4
 execute if entity @s[tag=cc_newroom] run scoreboard players add #global cc_log_seq 1
 execute if entity @s[tag=cc_newroom] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"チェックイン完了: 客室 ","color":"green"},{"score":{"name":"@s","objective":"cc_room_id"},"color":"white"},{"text":"（カードで扉が開きます）","color":"green"}]

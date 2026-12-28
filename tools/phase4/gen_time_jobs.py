@@ -4,6 +4,7 @@
 #   time_tick / time_advance / time_apply / time_phase_0..3,9 / time_set_0..3,9
 #   time_lights_dim / time_lights_full
 #   build_job_plates / job_tick / job_* (9プレート用ハンドラ) / jobs
+import glob
 import json
 import os
 import re
@@ -19,38 +20,68 @@ def save(name, lines):
 
 
 def collect_lamps():
-    lamps = set()
-    for fn in ('lamps_hotel.json', 'lamps_d.json'):
+    # Step 4-6: cc_light マーカー方式。既存の全 build_*.mcfunction の sea_lantern を走査して
+    # 座標ごとに role (hallway / hallway_deep / office) を割り当てる。
+    # 将来の A/C 棟・MVP も sea_lantern を置いて build_light_markers を再実行すれば自動で編入される。
+    hotel = set()
+    dset = set()
+    for fn, target in (('lamps_hotel.json', hotel), ('lamps_d.json', dset)):
         p = os.path.join(HERE, fn)
         if os.path.exists(p):
             for x, y, z in json.load(open(p, encoding='utf-8')):
-                lamps.add((x, y, z))
-    # B棟3F/4F (Step 4-1) の外周廊下・東通路の sea_lantern を取り込む
-    for fn in ('build_b3f.mcfunction', 'build_b4f.mcfunction'):
-        p = os.path.join(OUT, fn)
-        if not os.path.exists(p):
-            continue
+                target.add((x, y, z))
+    lamps = {}
+    for p in sorted(glob.glob(os.path.join(OUT, 'build_*.mcfunction'))):
+        fn = os.path.basename(p)
         for line in open(p, encoding='utf-8'):
-            m = re.match(r'setblock (-?\d+) (-?\d+) (-?\d+) minecraft:sea_lantern$', line.strip())
+            m = re.match(r'setblock (-?\d+) (-?\d+) (-?\d+) minecraft:sea_lantern\s*$', line.strip())
             if not m:
                 continue
             x, y, z = int(m[1]), int(m[2]), int(m[3])
-            if (41 <= x <= 44) or (79 <= x <= 82) or (-24 <= z <= -21) or (21 <= z <= 24):
-                lamps.add((x, y, z))
-    return sorted(lamps)
+            if (x, y, z) in hotel:
+                role = 'hallway'
+            elif (x, y, z) in dset:
+                role = 'hallway_deep' if y in (54, 62) else 'hallway'
+            elif fn in ('build_b3f.mcfunction', 'build_b4f.mcfunction') and \
+                    ((41 <= x <= 44) or (79 <= x <= 82) or (-24 <= z <= -21) or (21 <= z <= 24)):
+                role = 'hallway'
+            else:
+                role = 'office'
+            lamps[(x, y, z)] = role
+    return lamps
 
 
 def gen_time():
     lamps = collect_lamps()
-    dim = ['# Step 4-4: 昼・深夜に公共廊下の照明を消灯 (sea_lantern → smooth_quartz)',
-           '# 対象: B棟3F〜15F 廊下 / D棟1F〜3F 廊下 / D棟B1F・B2F 廊下 (計 %d)' % len(lamps)]
-    full = ['# Step 4-4: 朝・夜・非常時に公共廊下の照明を点灯 (sea_lantern に戻す)',
-            '# 対象: B棟3F〜15F 廊下 / D棟1F〜3F 廊下 / D棟B1F・B2F 廊下 (計 %d)' % len(lamps)]
-    for x, y, z in lamps:
-        dim_mat = 'minecraft:polished_deepslate' if y in (54, 62) else 'minecraft:smooth_quartz'
-        dim.append(f'setblock {x} {y} {z} {dim_mat}')
-        full.append(f'setblock {x} {y} {z} minecraft:sea_lantern')
+    counts = {}
+    for role in lamps.values():
+        counts[role] = counts.get(role, 0) + 1
+    markers = ['# Step 4-6: cc_light マーカー再配置 (kill → summon)',
+               '# 対象: build_*.mcfunction の sea_lantern 全 %d 灯 (hallway %d / hallway_deep %d / office %d)' % (
+                   len(lamps), counts.get('hallway', 0), counts.get('hallway_deep', 0), counts.get('office', 0)),
+               'kill @e[type=minecraft:marker,tag=cc_light]']
+    for (x, y, z), role in sorted(lamps.items()):
+        markers.append(f'summon minecraft:marker {x} {y} {z} {{Tags:["cc_light","cc_light_{role}"]}}')
+    save('build_light_markers.mcfunction', markers)
+
+    dim = ['# Step 4-6: 昼の廊下減光 (cc_light マーカー方式・座標ハードコードなし)',
+           '# hallway: smooth_quartz / hallway_deep (D棟地下 y54/62): polished_deepslate',
+           '# office と emergency ロールは点灯維持',
+           '# 対象: hallway %d 灯 (うち hallway_deep %d 灯)' % (
+               counts.get('hallway', 0) + counts.get('hallway_deep', 0), counts.get('hallway_deep', 0)),
+           'execute as @e[type=minecraft:marker,tag=cc_light_hallway] at @s run setblock ~ ~ ~ minecraft:smooth_quartz',
+           'execute as @e[type=minecraft:marker,tag=cc_light_hallway_deep] at @s run setblock ~ ~ ~ minecraft:polished_deepslate']
+    mins = ['# Step 4-6: 深夜に最小保安灯のみ (hallway / office を消灯、emergency は点灯維持)',
+            '# 対象: hallway %d 灯 / office %d 灯' % (
+                counts.get('hallway', 0) + counts.get('hallway_deep', 0), counts.get('office', 0)),
+            'execute as @e[type=minecraft:marker,tag=cc_light_hallway] at @s run setblock ~ ~ ~ minecraft:smooth_quartz',
+            'execute as @e[type=minecraft:marker,tag=cc_light_hallway_deep] at @s run setblock ~ ~ ~ minecraft:polished_deepslate',
+            'execute as @e[type=minecraft:marker,tag=cc_light_office] at @s run setblock ~ ~ ~ minecraft:smooth_quartz']
+    full = ['# Step 4-6: 朝・夜・非常時に全照明を点灯 (sea_lantern に戻す)',
+            '# 対象: cc_light マーカー全 %d 灯 (hallway / hallway_deep / office / emergency)' % len(lamps),
+            'execute as @e[type=minecraft:marker,tag=cc_light] at @s run setblock ~ ~ ~ minecraft:sea_lantern']
     save('time_lights_dim.mcfunction', dim)
+    save('time_lights_min.mcfunction', mins)
     save('time_lights_full.mcfunction', full)
 
     save('time_tick.mcfunction', [
@@ -73,12 +104,14 @@ def gen_time():
         'function corp_campus:time_apply',
     ])
     save('time_apply.mcfunction', [
-        '# Step 4-4: cc_time_phase に応じて時刻・照明・演出を切り替える',
+        '# Step 4-4 / Step 4-6: cc_time_phase に応じて時刻・照明・演出を切り替える',
+        '# 非常事態(9)から通常フェーズへ戻った時はロックダウンを解除してから照明を適用する',
+        'execute if score #global cc_time_phase matches 9 run function corp_campus:time_phase_9',
+        'execute unless score #global cc_time_phase matches 9 if score #global cc_lockdown matches 1 run function corp_campus:lockdown_end',
         'execute if score #global cc_time_phase matches 0 run function corp_campus:time_phase_0',
         'execute if score #global cc_time_phase matches 1 run function corp_campus:time_phase_1',
         'execute if score #global cc_time_phase matches 2 run function corp_campus:time_phase_2',
         'execute if score #global cc_time_phase matches 3 run function corp_campus:time_phase_3',
-        'execute if score #global cc_time_phase matches 9 run function corp_campus:time_phase_9',
     ])
     save('time_phase_0.mcfunction', [
         '# Step 4-4: 朝 (0) — 出勤・開店準備',
@@ -107,19 +140,14 @@ def gen_time():
     save('time_phase_3.mcfunction', [
         '# Step 4-4: 深夜 (3) — 巡回警備・搬入・裏通路',
         'time set 18000',
-        'function corp_campus:time_lights_dim',
+        'function corp_campus:time_lights_min',
         'playsound minecraft:block.note_block.bass master @a ~ ~ ~ 1 0.8',
         'title @a title [{"text":"深夜 (0:00)","color":"gold","bold":true}]',
-        'title @a subtitle [{"text":"巡回警備・搬入の時間帯 — 公共廊下の照明を消灯","color":"yellow"}]',
+        'title @a subtitle [{"text":"巡回警備・搬入の時間帯 — 最小保安灯のみ","color":"yellow"}]',
     ])
     save('time_phase_9.mcfunction', [
-        '# Step 4-4: 非常事態 (9) — 全棟警戒モード (自動では進まない)',
-        'scoreboard players set #global cc_alert 2',
-        'time set 18000',
-        'function corp_campus:time_lights_full',
-        'playsound minecraft:block.note_block.bass master @a ~ ~ ~ 1 0.5',
-        'title @a title [{"text":"非常事態 (cc_time_phase=9)","color":"red","bold":true}]',
-        'title @a subtitle [{"text":"全棟警戒モード — 解除は /function corp_campus:time_set_0 など","color":"red"}]',
+        '# Step 4-4 / Step 4-6: 非常事態 (9) — ロックダウン開始 (自動では進まない)',
+        'function corp_campus:lockdown_start',
     ])
     for n in (0, 1, 2, 3, 9):
         save(f'time_set_{n}.mcfunction', [

@@ -97,12 +97,12 @@
 
 <!-- ============================================================ 実装状況 -->
 <section id="status">
-  <h2>実装状況 <small>完了フェーズと足元の状態</small></h2>
+  <h2>実装状況 <small>完了フェーズと足元の状態 ｜ 更新: 2026-12-28 ／ 整合OK</small></h2>
   <div class="grid g4">
     <div class="card"><div class="small muted">Phase 0〜1</div><b>環境・MVP建築</b><br><span class="tag ok">完了</span><div class="small muted">B棟1F/2F、D棟B1F/B2F、L字裏廊下</div></div>
     <div class="card"><div class="small muted">Phase 2</div><b>基本ロジック</b><br><span class="tag ok">完了</span><div class="small muted">カード・POS・自動/権限ドア・警報と収監</div></div>
     <div class="card"><div class="small muted">Phase 3</div><b>Mod最小機能</b><br><span class="tag ok">完了</span><div class="small muted">EVブロック（全17停・専用選択画面）、ICカードリーダー</div></div>
-    <div class="card"><div class="small muted">Phase 4</div><b>B/D棟フル拡張＋都市リズム</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機確認待ち</span><div class="small muted">B棟1F〜15F、D棟地上3階・地下拡張、時間帯、業務</div></div>
+    <div class="card"><div class="small muted">Phase 4</div><b>B/D棟フル拡張＋都市リズム</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機確認待ち</span><div class="small muted">B棟1F〜15F、D棟地上3階・地下拡張、時間帯、業務、Step 4-6（期限・ロックダウン・cc_light）</div></div>
   </div>
   <div class="card small">
     <b>いま建っている範囲</b>：B棟 <code>X40..88, Z-32..32</code> の <b>1F〜15F</b>（床Y=64〜152）／D棟 <code>X-24..24, Z40..72</code> の <b>B2F〜3F</b>（床Y=48/56/64/71/78、屋根84）／接続用の <b>L字裏サービス廊下</b>（Y=48〜53）。
@@ -112,7 +112,7 @@
 
 <!-- ============================================================ 全体マップ -->
 <section id="map">
-  <h2>全体マップ（平面・北が上） <small>1マス = 3px、範囲 X/Z -96..+95</small></h2>
+  <h2>全体マップ（平面・北が上） <small>1マス = 3px、範囲 X/Z -96..+95 ｜ 更新: 2026-12-28 ／ 整合OK</small></h2>
   <svg class="mapsvg" viewBox="0 0 600 600" role="img" aria-label="キャンパス全体平面図">
     <defs>
       <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -171,7 +171,7 @@
 
 <!-- ============================================================ 高さ -->
 <section id="elevation">
-  <h2>高さ（Y）の全体図 <small>床面Y・1目盛 = 1ブロック相当</small></h2>
+  <h2>高さ（Y）の全体図 <small>床面Y・1目盛 = 1ブロック相当 ｜ 更新: 2026-12-28 ／ 東北橋Y98同期済</small></h2>
   <svg class="mapsvg" viewBox="0 0 920 420" role="img" aria-label="建物の高さ方向の図">
     <!-- 目盛り -->
     <g stroke="#23304a" stroke-width="1" font-size="10" fill="#6f7f9c">
@@ -213,14 +213,14 @@
     <line x1="520" y1="238" x2="740" y2="238" stroke="#f26d6d" stroke-width="2"/>
     <text x="750" y="242" fill="#e8a1a1" font-size="10">屋根 Y84</text>
     <!-- EV shaft -->
-    <rect x="392" y="304" width="60" height="72" fill="#132e2c" stroke="#4fd1c5"/>
-    <text x="422" y="290" fill="#9ff0e6" font-size="10" text-anchor="middle">EVシャフト</text>
-    <text x="422" y="340" fill="#9ff0e6" font-size="10" text-anchor="middle">Y48/56</text>
-    <text x="422" y="354" fill="#9ff0e6" font-size="10" text-anchor="middle">64/71</text>
-    <text x="422" y="370" fill="#5aa9ff" font-size="9" text-anchor="middle">※2Fまで</text>
+    <rect x="392" y="84" width="60" height="292" fill="#132e2c" stroke="#4fd1c5"/>
+    <text x="422" y="74" fill="#9ff0e6" font-size="10" text-anchor="middle">EVシャフト</text>
+    <text x="422" y="218" fill="#9ff0e6" font-size="10" text-anchor="middle">B2F〜15F</text>
+    <text x="422" y="234" fill="#9ff0e6" font-size="10" text-anchor="middle">Y48〜152</text>
+    <text x="422" y="250" fill="#5aa9ff" font-size="9" text-anchor="middle">全17停</text>
     <!-- スカイブリッジ予定 -->
     <line x1="140" y1="292" x2="70" y2="292" stroke="#3d5f9a" stroke-dasharray="4 4" opacity="0"/>
-    <text x="790" y="120" fill="#5b7bb0" font-size="10">予定：スカイブリッジ Y100</text>
+    <text x="760" y="120" fill="#5b7bb0" font-size="10">予定：東北橋 Y98 / 西北 Y100</text>
     <line x1="740" y1="220" x2="780" y2="116" stroke="#3d5f9a" stroke-dasharray="3 3" opacity=".6"/>
   </svg>
   <div class="note">1F〜4Fは7ピッチ（室内高5・天井スラブあり）、5F〜15Fは6ピッチ（室内高4、15Fのみ室内高5）。B棟1F〜2Fは地上、B棟の地下フロアは未建築（B1F/B2FはD棟のみ）。</div>
@@ -228,7 +228,7 @@
 
 <!-- ============================================================ B棟 -->
 <section id="b-wing">
-  <h2>B棟 フロア詳細 <small>X40..88 / Z-32..32 ・ 床Y=64〜152</small></h2>
+  <h2>B棟 フロア詳細 <small>X40..88 / Z-32..32 ・ 床Y=64〜152 ｜ 更新: 2026-12-28 ／ Excel同期OK（H後日装飾）</small></h2>
 
   <div class="floor mvp">
     <div class="fh"><span class="fn">1F</span><span class="fy">床Y=64 ／ 室内65..69 ／ 天井70</span><span class="tag mvp">商業・コンビニ・食堂</span></div>
@@ -291,7 +291,7 @@
 
 <!-- ============================================================ D棟 -->
 <section id="d-wing">
-  <h2>D棟 フロア詳細 <small>X-24..24 / Z40..72 ・ 地上1F〜3F＋地下B1F/B2F</small></h2>
+  <h2>D棟 フロア詳細 <small>X-24..24 / Z40..72 ・ 地上1F〜3F＋地下B1F/B2F ｜ 更新: 2026-12-28 ／ Excel同期OK</small></h2>
 
   <div class="floor d">
     <div class="fh"><span class="fn">地上 1F</span><span class="fy">床Y=64 ／ 室内65..69 ／ 天井70</span><span class="tag">総合防災センター</span></div>
@@ -327,7 +327,7 @@
 
 <!-- ============================================================ 機能 -->
 <section id="features">
-  <h2>どこで何ができるか <small>機能別ガイド</small></h2>
+  <h2>どこで何ができるか <small>機能別ガイド ｜ 更新: 2026-12-28 ／ Step 4-6同期OK</small></h2>
   <div class="grid g2">
     <div class="feature">
       <h4>コンビニ・POSレジ購入</h4>
@@ -337,7 +337,7 @@
     <div class="feature">
       <h4>ホテル チェックイン／アウト</h4>
       <div class="where">B棟5F フロントロビー／IN (64,93,-5) ・ OUT (62,93,-5)</div>
-      <p>Hotel Guest（rank 3）以上＋ICカードで、空室のうち一番若い番号を1室割り当て。チェックアウトで部屋を解放。客室扉は「部屋ID一致のHotel Guest以上」または「Security以上」がカードを持っていると開く。</p>
+      <p>Hotel Guest（rank 3）以上＋ICカードで、空室のうち一番若い番号を1室割り当て。契約期限は 24,000 tick（20分）で、期限切れは自動解放（<code>cc_room_expire</code>）。チェックアウトでも解放。管理用の一括解除は <code>/function corp_campus:hotel_force_checkout</code>。客室扉は「部屋ID一致のHotel Guest以上」または「Security以上」がカードを持っていると開く。</p>
     </div>
     <div class="feature">
       <h4>宿泊・プール・サウナ・レストラン</h4>
@@ -351,8 +351,8 @@
     </div>
     <div class="feature">
       <h4>時間帯サイクルと照明</h4>
-      <div class="where">全棟廊下の照明420灯／5分ごとに自動で変化</div>
-      <p>朝→昼→夜→深夜→朝（1周20分）。昼と深夜は公共廊下の照明が消灯（消灯中は廊下が少し暗くなる）。<code>time_set_0〜3,9</code> で手動切替、9は非常事態。</p>
+      <div class="where">cc_light マーカー全796灯（廊下420・室内376）／5分ごとに自動で変化</div>
+      <p>朝→昼→夜→深夜→朝（1周20分）。昼は廊下のみ減光、深夜は最小保安灯のみ（廊下・室内を消灯）。照明はマーカー方式で、将来のフロアも <code>build_light_markers</code> 再実行で編入できる。<code>time_set_0〜3,9</code> で手動切替、9は非常事態（ロックダウン）。</p>
     </div>
     <div class="feature">
       <h4>権限ゲート・自動ドア</h4>
@@ -362,7 +362,12 @@
     <div class="feature">
       <h4>不法侵入 → 警報 → 収監 → 解除</h4>
       <div class="where">B棟1F 立入禁止区画 (56,65,19) → D棟B2F独房 → D棟B1F監視室 (16,57,48)</div>
-      <p>Guest〜Hotel Guest（rank 3以下）が立入禁止区画に入ると警報（alert=2）。60tick後にD棟B2Fの独房へ転送され jailed=1。監視室端末に近づくか <code>/function corp_campus:security_reset</code> で解除。</p>
+      <p>Guest〜Hotel Guest（rank 3以下）が立入禁止区画に入ると警報（alert=2）。60tick後にD棟B2Fの独房Aへ転送され jailed=1。監視室端末に近づくか <code>/function corp_campus:security_reset</code> で解除。D2-LOCK-A〜E / G1 / EV1 の7扉は <code>security_tick</code> とマーカー <code>cc_d2_lock</code> で統一管理し、個別開閉は <code>d2_lock_&lt;id&gt;_open/close</code>、全開錠は <code>security_reset</code> が行う。</p>
+    </div>
+    <div class="feature">
+      <h4>非常事態ロックダウン（cc_time_phase=9）</h4>
+      <div class="where">発動: /function corp_campus:time_set_9 ／ 解除: time_set_0〜3</div>
+      <p>自動ドア2か所をシャッター（iron_bars）、ICゲート2か所を壁で封鎖。厨房・テスト客室・D棟連絡扉・D2全7扉・ホテル全102室の扉を閉鎖し、全照明を赤色警戒灯（redstone_lamp）へ切替。20tickごとにサイレン（pling）。解除すると自動ドアと照明を復元する。</p>
     </div>
     <div class="feature">
       <h4>エレベーター（Mod）</h4>
@@ -389,7 +394,7 @@
 
 <!-- ============================================================ 仕組み -->
 <section id="systems">
-  <h2>仕組み <small>権限・ICカード・ホテル・時間帯</small></h2>
+  <h2>仕組み <small>権限・ICカード・ホテル・時間帯 ｜ 更新: 2026-12-28 ／ Step 4-6同期OK</small></h2>
   <div class="grid g2">
     <div class="card">
       <h3>権限ランク（cc_role）</h3>
@@ -414,17 +419,17 @@
         <div>割当順</div><div>501→506→601→…→1312 の若い番号から</div>
         <div>鍵判定</div><div>部屋ID一致＋rank 3以上、またはSecurity（4）以上＋カード所持で鉄扉が開く。離れると閉じる</div>
       </div>
-      <div class="note">チェックアウトしないと部屋は使用中のまま（自動解放なし）。</div>
+      <div class="note">契約期限は 24,000 tick（20分）。期限切れで <code>cc_room_expire</code> により自動解放。<code>/function corp_campus:hotel_force_checkout</code> で全室一括解除。</div>
     </div>
     <div class="card">
       <h3>時間帯（#global cc_time_phase）</h3>
       <table>
-        <tr><th>値</th><th>時間帯</th><th>時刻</th><th>廊下照明</th></tr>
-        <tr><td>0</td><td>朝</td><td>time 1000</td><td>点灯</td></tr>
-        <tr><td>1</td><td>昼</td><td>time 6000</td><td>消灯</td></tr>
-        <tr><td>2</td><td>夜</td><td>time 13000</td><td>点灯</td></tr>
-        <tr><td>3</td><td>深夜</td><td>time 18000</td><td>消灯</td></tr>
-        <tr><td>9</td><td>非常事態</td><td>time 18000</td><td>点灯・alert=2</td></tr>
+        <tr><th>値</th><th>時間帯</th><th>時刻</th><th>照明・状態</th></tr>
+        <tr><td>0</td><td>朝</td><td>time 1000</td><td>全点灯</td></tr>
+        <tr><td>1</td><td>昼</td><td>time 6000</td><td>廊下のみ減光</td></tr>
+        <tr><td>2</td><td>夜</td><td>time 13000</td><td>全点灯</td></tr>
+        <tr><td>3</td><td>深夜</td><td>time 18000</td><td>最小保安灯（廊下・室内消灯）</td></tr>
+        <tr><td>9</td><td>非常事態</td><td>time 18000</td><td>ロックダウン・赤色警戒灯・サイレン・alert=2</td></tr>
       </table>
       <div class="note">1フェーズ=6000tick（5分）、1周20分。9は自動で進まない。時刻は <code>advance_time false</code> の時に有効。</div>
     </div>
@@ -439,10 +444,12 @@
         <tr><td><code>cc_time_phase</code></td><td>時間帯（現在値・タイマー #timer）</td></tr>
         <tr><td><code>cc_floor</code></td><td>フロアID（予備）</td></tr>
         <tr><td><code>cc_room_id</code></td><td>契約客室ID／#room&lt;ID&gt; 空室フラグ</td></tr>
+        <tr><td><code>cc_room_expire</code></td><td>契約の残り時間（24,000 tick から減算）</td></tr>
         <tr><td><code>cc_job_status</code></td><td>業務状態 0/1/2/3</td></tr>
         <tr><td><code>cc_log_seq</code></td><td>ログ連番</td></tr>
         <tr><td><code>cc_door_cd</code></td><td>警告の間隔（40tick）</td></tr>
         <tr><td><code>cc_jail_timer</code></td><td>収監タイマー（60tick）</td></tr>
+        <tr><td><code>cc_lockdown</code></td><td>ロックダウン中フラグ（#global 0/1、#siren カウンタ）</td></tr>
       </table>
     </div>
   </div>
@@ -450,7 +457,7 @@
 
 <!-- ============================================================ 業務 -->
 <section id="jobs">
-  <h2>業務クエスト <small>cc_job_status ／ 要：Employee以上＋ICカード</small></h2>
+  <h2>業務クエスト <small>cc_job_status ／ 要：Employee以上＋ICカード ｜ 更新: 2026-12-28 ／ 整合OK</small></h2>
   <table>
     <tr><th>#</th><th>業務</th><th>報酬</th><th>プレート順（座標）</th><th>進捗タグ</th></tr>
     <tr>
@@ -474,7 +481,7 @@
 
 <!-- ============================================================ ドア -->
 <section id="doors">
-  <h2>ドア・ゲート一覧 <small>座標と開く条件</small></h2>
+  <h2>ドア・ゲート一覧 <small>座標と開く条件 ｜ 更新: 2026-12-28 ／ 整合OK（d_door_tick連携）</small></h2>
   <div class="grid g2">
     <div class="card">
       <h3>自動ドア（誰でも）</h3>
@@ -513,7 +520,7 @@
 
 <!-- ============================================================ コマンド -->
 <section id="commands">
-  <h2>コマンド・実行順 <small>チャットに入力（先頭に / ）</small></h2>
+  <h2>コマンド・実行順 <small>チャットに入力（先頭に / ） ｜ 更新: 2026-12-28 ／ Step 4-6同期OK</small></h2>
   <div class="grid g2">
     <div class="card">
       <h3>建築コマンド（実行順）</h3>
@@ -545,6 +552,9 @@
 /function corp_campus:jobs
 /function corp_campus:time_set_0…3,9
 /function corp_campus:security_reset
+/function corp_campus:hotel_force_checkout
+/function corp_campus:build_light_markers
+/function corp_campus:d2_locks_build
 /function corp_campus:setup_world
 /function corp_campus:mark_campus</pre>
       <h3>状態を直接見る・戻す</h3>
@@ -553,6 +563,8 @@
 /scoreboard players get @s cc_room_id
 /scoreboard players get @s cc_job_status
 /scoreboard players get #global cc_time_phase
+/scoreboard players get @s cc_room_expire
+/scoreboard players get #global cc_lockdown
 /scoreboard players set @s cc_job_status 0
 /scoreboard players set @s cc_room_id 0</pre>
     </div>
@@ -561,14 +573,14 @@
 
 <!-- ============================================================ 次の予定 -->
 <section id="next">
-  <h2>未実装・調整中のこと <small>詳細は docs/phase4_layout_plan.md の末尾</small></h2>
+  <h2>未実装・調整中のこと <small>詳細は docs/phase4_layout_plan.md の末尾 ｜ 更新: 2026-12-28 ／ 東北橋Y98同期済</small></h2>
   <div class="grid g2">
     <div class="card">
       <h3>Phase 5 で作る予定</h3>
       <ul class="small">
         <li>A棟（本社タワー）・C棟（R&amp;D・インフラ）・中央広場（サンクン）</li>
         <li>B1Fプロムナード（地下街）・B2Fサービスリング・B3F地下シャトル駅（Y40）</li>
-        <li>スカイブリッジ3本（Y100 / Y124）・屋上など</li>
+        <li>スカイブリッジ3本（東北Y98・Z-24..-21推奨 / 西北Y100 / B↔C Y124）・屋上など</li>
         <li>サイネージ・社内端末・防犯カメラなどの高度UI</li>
       </ul>
     </div>
@@ -579,7 +591,7 @@
         <li>B棟1F〜4Fは7ピッチ、5F〜15Fは6ピッチ。</li>
         <li>D棟1F北玄関は屋外（未建築）に面するため、現状はB棟から地上で直接行けない。</li>
         <li>非常事態（9）は警報・全点灯・メッセージのみ（防火シャッター等は未実装）。</li>
-        <li>時間帯で消灯するのは廊下の照明420灯（B棟3F〜15F、D棟廊下）。MVP区画・1F/2F・A/C棟は対象外。</li>
+        <li>照明は Step 4-6 の cc_light マーカー方式（全796灯）。将来のA/C棟も <code>build_light_markers</code> 再実行で編入可能。</li>
         <li>BGM・環境音・テクスチャは未整備（バニラ音のみ。Step 4-7でRP作成予定）。</li>
         <li>ホテルのチェックアウト忘れは自動解放されない。</li>
       </ul>

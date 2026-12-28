@@ -27,6 +27,7 @@ def main():
     PLATE_LINE = 'minecraft:heavy_weighted_pressure_plate'
     CHECKIN = (64, 93, -5)   # 5F フロント チェックイン
     CHECKOUT = (62, 93, -5)  # 5F フロント チェックアウト
+    ROOM_TICKS = 24000       # Step 4-6: 契約期限 (1周=24,000 tick)
 
     # ---- hotel_init: 空室フラグ初期化 (cc_room_id 客室ID の偽プレイヤー #room<id>) ----
     lines = ['# Step 4-2: 空室フラグ #room<id> を cc_room_id スコアボードに初期化（0 = 空室）',
@@ -72,6 +73,7 @@ def main():
         lines.append(f'execute as @s[tag=cc_assign] if score @s cc_room_id matches {rid} run tag @s add cc_newroom')
         lines.append('execute as @s[tag=cc_assign] if score @s cc_room_id matches 1.. run tag @s remove cc_assign')
     lines += [
+        'execute if entity @s[tag=cc_newroom] run scoreboard players set @s cc_room_expire 24000',
         'execute if entity @s[tag=cc_newroom] run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 1 1.4',
         'execute if entity @s[tag=cc_newroom] run scoreboard players add #global cc_log_seq 1',
         'execute if entity @s[tag=cc_newroom] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"チェックイン完了: 客室 ","color":"green"},{"score":{"name":"@s","objective":"cc_room_id"},"color":"white"},{"text":"（カードで扉が開きます）","color":"green"}]',
@@ -91,12 +93,61 @@ def main():
         lines.append(f'execute if entity @s[scores={{cc_room_id={rid}}}] run scoreboard players set #room{rid} cc_room_id 0')
     lines += [
         'execute if entity @s[tag=cc_co_ok] run scoreboard players set @s cc_room_id 0',
+        'execute if entity @s[tag=cc_co_ok] run scoreboard players set @s cc_room_expire 0',
         'execute if entity @s[tag=cc_co_ok] run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 1 1.0',
         'execute if entity @s[tag=cc_co_ok] run scoreboard players add #global cc_log_seq 1',
         'execute if entity @s[tag=cc_co_ok] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"チェックアウト完了。客室を解放しました。","color":"green"}]',
         'execute unless entity @s[tag=cc_co_ok] run title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"契約中の客室はありません","color":"yellow"}]',
         'tag @s remove cc_co_ok']
     save('hotel_checkout.mcfunction', lines)
+
+    # ---- hotel_expire_tick / hotel_expire ----
+    save('hotel_expire_tick.mcfunction', [
+        '# Step 4-6: ホテル契約の期限切れ自動チェックアウト (毎tick・全プレイヤー対象)',
+        '# 呼び出し: phase4_tick.mcfunction',
+        '# 0. 未設定プレイヤーの初期化と、期限未設定の既存契約は 24,000 tick に補完',
+        'scoreboard players add @a cc_room_expire 0',
+        'execute as @a[scores={cc_room_id=1..,cc_room_expire=0}] run scoreboard players set @s cc_room_expire 24000',
+        '# 1. 残り時間を減らす',
+        'execute as @a[scores={cc_room_id=1..,cc_room_expire=2..}] run scoreboard players remove @s cc_room_expire 1',
+        '# 2. 期限切れ (残り1以下) で自動解放',
+        'execute as @a[scores={cc_room_id=1..,cc_room_expire=1}] run function corp_campus:hotel_expire',
+    ])
+    lines = ['# Step 4-6: 期限切れ契約の自動解放（部屋フラグを空室に戻す）']
+    for rid in ids:
+        lines.append(f'execute if entity @s[scores={{cc_room_id={rid}}}] run scoreboard players set #room{rid} cc_room_id 0')
+    lines += [
+        'execute if entity @s[scores={cc_room_id=1..}] run scoreboard players set @s cc_room_id 0',
+        'execute if entity @s[scores={cc_room_id=0,cc_room_expire=1..}] run scoreboard players set @s cc_room_expire 0',
+        'scoreboard players set @a[scores={cc_room_id=0}] cc_room_expire 0',
+        'scoreboard players add #global cc_log_seq 1',
+        'playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.6',
+        'title @s actionbar [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"契約期限切れ: 客室を自動解放しました（フロントで再チェックインしてください）","color":"red"}]',
+    ]
+    save('hotel_expire.mcfunction', lines)
+
+    # ---- hotel_force_checkout: 全室一括強制チェックアウト (管理者コマンド) ----
+    lines = ['# Step 4-6: 全室一括強制チェックアウト (管理者コマンド)',
+             '# 実行方法: /function corp_campus:hotel_force_checkout']
+    for rid in ids:
+        lines.append(f'scoreboard players set #room{rid} cc_room_id 0')
+    lines += [
+        'scoreboard players set @a cc_room_id 0',
+        'scoreboard players set @a cc_room_expire 0',
+        'scoreboard players add #global cc_log_seq 1',
+        'playsound minecraft:block.note_block.chime master @a ~ ~ ~ 1 0.8',
+        'tellraw @a [{"text":"[HOTEL] ","color":"gold","bold":true},{"text":"全室を強制チェックアウトしました（契約・期限を全解除）。","color":"green"}]',
+    ]
+    save('hotel_force_checkout.mcfunction', lines)
+
+    # ---- hotel_lockdown: 全客室扉を閉鎖 (lockdown_start から呼ぶ) ----
+    lines = ['# Step 4-6: ロックダウン時の全ホテル客室扉 閉鎖']
+    for r in rooms:
+        x, y, z = r['door']
+        f = r['facing']
+        lines.append(f'setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=false]')
+        lines.append(f'setblock {x} {y + 1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=false]')
+    save('hotel_lockdown.mcfunction', lines)
 
     # ---- hotel_deny ----
     save('hotel_deny.mcfunction', [
@@ -118,12 +169,12 @@ def main():
         wrong = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=3..}}]'
         lines.append(f'# room {rid}')
         # 音は状態が変わる直前に1回だけ鳴らす（状態が続く間は条件が不成立になる）
-        lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
-        lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
-        lines.append(f'execute if entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
-        lines.append(f'execute if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
-        lines.append(f'execute if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
-        lines.append(f'execute if entity {sec} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
+        lines.append(f'execute unless score #global cc_lockdown matches 1 if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
+        lines.append(f'execute unless score #global cc_lockdown matches 1 if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
+        lines.append(f'execute unless score #global cc_lockdown matches 1 if entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
+        lines.append(f'execute unless score #global cc_lockdown matches 1 if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
+        lines.append(f'execute unless score #global cc_lockdown matches 1 if entity {sec} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
+        lines.append(f'execute unless score #global cc_lockdown matches 1 if entity {sec} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
         lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y} {z} minecraft:iron_door[open=true] run playsound minecraft:block.iron_door.close master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y} {z} minecraft:iron_door[open=true] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=false]')
         lines.append(f'execute unless entity {sel} unless entity {sec} if block {x} {y+1} {z} minecraft:iron_door[open=true] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=false]')

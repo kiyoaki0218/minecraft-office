@@ -44,6 +44,7 @@
 ### 2F 拡張（`build_b2f_ext.mcfunction`）
 
 MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）:
+
 - `X=54, Z=20..22`（EVロビー ⇄ 2F東側空地）
 - `Z=0, X=57..59`（2F東側空地 ⇄ 北側拡張）
 - `X=64, Z=10..12`（2F東側空地 ⇄ 東側拡張）
@@ -98,6 +99,7 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 - 北室帯 `Z-31..-26`（壁 `Z=-25`）、南室帯 `Z26..31`（壁 `Z=25`）。
 - 東側サービス帯 `X84..87, Z-20..31`（北: リネン室 / 南: 売店・製氷・自販機）。入口は西壁 `X=83` の `Z-11..-10` と `Z15..16`。
 - 階段室 `X84..87, Z-31..-22`。西壁 `X=83` の扉は奇数階 `Z-23..-22`（南踊り場）、偶数階 `Z-31..-30`（北踊り場、4Fは`Z-31..-30`相当）。
+
   階段は奇数階 `X84..85, Z-24..-28` を北向き、偶数階 `X86..87, Z-28..-24` を南向き、5段（6ピッチ）。
 
 ### 客室の割り当て（102室）
@@ -140,9 +142,12 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 - `hotel_init`: `#hotel_init cc_room_id` が未設定なら全102室を0で初期化（`hotel_tick` から1回だけ実行）。
 - `hotel_tick`: フロント2プレートの踏み直し防止（`cc_fd_ready`）と `hotel_doors` 呼び出し。
 - `hotel_checkin`（`(64,93,-5)`）: メインハンドに ICカード（`paper[custom_data~{cc_card:true}]`）＋ `cc_role>=3`（Hotel Guest 以上）。
+
   未契約（`cc_room_id=0`）なら番号の若い空室を1室割り当て、`#room<ID>=1`、`cc_room_id=<ID>`。満室時はメッセージのみ。
+
 - `hotel_checkout`（`(62,93,-5)`）: 契約中の部屋を `#room<ID>=0` に戻し `cc_room_id=0` に。
 - `hotel_doors`: 各客室扉の左右1ブロック・前後1ブロック以内にいるプレイヤーを判定。
+
   `cc_role>=3` かつ `cc_room_id == 部屋番号`、または `cc_role>=4`（Security 以上）で、メインハンドに ICカード ⇒ 鉄扉を開く（いなければ閉じる）。
   カードはあるが部屋番号が違う/権限不足のプレイヤーには `hotel_deny`（40tickに1回、`cc_door_cd`）。
 
@@ -184,16 +189,15 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 | 値 | 時間帯 | 設定時刻 | 照明 | 遷移 |
 | :--- | :--- | :--- | :--- | :--- |
 | 0 | 朝 | 1000 | 全点灯 | 5分後に 1 |
-| 1 | 昼 | 6000 | 廊下消灯（`smooth_quartz` / D地下は `polished_deepslate`） | 5分後に 2 |
+| 1 | 昼 | 6000 | 廊下減光（officeは点灯） | 5分後に 2 |
 | 2 | 夜 | 13000 | 全点灯 | 5分後に 3 |
-| 3 | 深夜 | 18000 | 廊下消灯 | 5分後に 0 |
-| 9 | 非常事態 | 18000 | 全点灯・`#global cc_alert=2` | 自動遷移しない（手動 `time_set_*` で復帰） |
+| 3 | 深夜 | 18000 | 最小保安灯のみ（廊下・office消灯） | 5分後に 0 |
+| 9 | 非常事態 | 18000 | ロックダウン・赤色警戒灯・サイレン・`#global cc_alert=2` | 自動遷移しない（手動 `time_set_*` で復帰） |
 
 - 1フェーズ = 6000tick（5分）、1周20分。現在値は `#global cc_time_phase`、タイマーは `#timer cc_time_phase`。
 - 関数: `time_tick`（毎tick加算・6000以上で `time_advance`）/ `time_advance`（次フェーズへ）/ `time_apply`（現フェーズの演出再適用）/ `time_phase_0..3,9` / `time_set_0..3,9`（手動切替）。
-- 照明は廊下の `sea_lantern` を `smooth_quartz`（D棟地下 `y=54/62` は `polished_deepslate`）へ置換して消灯。対象 **420灯**（B棟5F〜15F 廊下 297灯＋B棟3F/4F 廊下＋D棟地上3層・地下廊下 71灯）。
-  `time_lights_dim` / `time_lights_full` は1コマンドずつの `setblock` で置換（元ブロックは lamps JSON と生成器から復元）。
-- 非常事態は現状メッセージ・`cc_alert=2`・全点灯のみ（防火シャッター/ロックダウンは未実装）。
+- 照明は Step 4-6 の **`cc_light` マーカー方式**（全796灯、下記「Step 4-6」参照）に移行済み。
+- 非常事態は Step 4-6 でロックダウン（扉・シャッター閉鎖、赤色警戒灯、サイレン）を実装済み。
 
 ### 業務クエスト（`cc_job_status`）
 
@@ -211,26 +215,64 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 ### tick 呼び出し
 
 - `door_tick.mcfunction` 末尾から `phase4_tick.mcfunction` を毎tick呼び出し。
-- `phase4_tick` は `hotel_tick` / `d_door_tick` / `time_tick` / `job_tick` を順に呼ぶ（`load.mcfunction` と `tick.mcfunction` は未変更）。
+- `phase4_tick` は `hotel_tick` / `hotel_expire_tick` / `d_door_tick` / `time_tick` / `lockdown_tick` / `job_tick` を順に呼ぶ（Step 4-6 で期限切れ・ロックダウンを追加）。
 - `status.mcfunction` は rank / CR / jailed に加え、契約部屋番号・業務状態・時間帯・残高を表示。
+
+## Step 4-6: 契約期限・D2ロック統一・ロックダウン・cc_light（確定仕様 課題4・7・11・12）
+
+生成器: `tools/phase4/gen_security.py`（新規）、`tools/phase4/gen_hotel_dp.py`・`gen_time_jobs.py`・`gen_d.py` を更新。直接編集: `load` / `phase4_tick` / `door_tick`。実行順: 既存建築のあとに `/reload`（マーカーが無ければ `load` が `build_light_markers` と `d2_locks_build` を自動実行する）。手動で再配置する場合は `/function corp_campus:build_light_markers` と `/function corp_campus:d2_locks_build`。
+
+### ホテル契約期限（cc_room_expire）
+
+- 新規 objective `cc_room_expire`。チェックイン成功時に **24,000 tick**（20分）を設定する。
+- `hotel_expire_tick` を `phase4_tick` から毎tick実行。残り1で `hotel_expire` が `#room<ID>` を空室に戻し、`cc_room_id=0`・`cc_room_expire=0`、低い音とアクションバーで通知する。
+- 既存契約で期限未設定のプレイヤーは 24,000 tick に自動補完。手動チェックアウトで期限を0に戻す。
+- 管理者コマンド `/function corp_campus:hotel_force_checkout` で全室一括強制チェックアウト（全 `#room*` と全プレイヤーの契約・期限を解除）。
+
+### D2-LOCK-* 統一制御（security_tick）
+
+- `gen_security.py` の登録リストで `D2-LOCK-A〜E / G1 / EV1` の7扉を管理し、マーカー entity（`cc_d2_lock` / `cc_d2_<id>`）を `d2_locks_build` で配置する。
+- 個別関数 `d2_lock_<id>_close` / `d2_lock_<id>_open`、一括関数 `d2_locks_close` / `d2_locks_open` を生成する。
+- `security_tick`: 従来どおり立入禁止区画 `(56,65,19)` の侵入で `cc_alert=2`・60tick後に D棟B2F独房A へ転送する。独房Aの閉鎖は `d2_lock_A_close` を使用する。
+- `security_reset`: 収監解除に加え、通常時は `d2_locks_open` で D2 全7扉を開錠する。ロックダウン中は収監フラグのみ解除し、警報と扉は維持する（解除は `time_set_*`）。
+
+### 非常事態ロックダウン（cc_time_phase=9）
+
+- `time_set_9` / `time_phase_9` から `lockdown_start` を呼ぶ。`#global cc_lockdown=1`・`cc_alert=2` にし、自動ドア2か所を `iron_bars`、ICゲート2か所を壁ブロックで封鎖する。
+- 厨房扉2枚・B2Fテスト客室扉・D棟連絡扉3枚・D2全7扉・ホテル全102室の扉を閉鎖する。
+- 全 `cc_light` マーカーを `redstone_lamp[lit=true]`（赤色警戒灯）へ切り替える。`lockdown_tick` が20tickごとに `block.note_block.pling` のサイレンを鳴らす。
+- ロックダウン中は `door_tick` / `hotel_doors` / `d_door_tick` の扉・ゲートが開かない（`unless score #global cc_lockdown matches 1`）。
+- `time_set_0〜3` で通常フェーズへ戻すと、`time_apply` が `lockdown_end` を実行する。`cc_lockdown=0`・`cc_alert=0`、自動ドアを `light_blue_stained_glass` に戻し、全照明マーカーを `sea_lantern` に戻してから時間帯の照明を適用する。
+- 新規 objective `cc_lockdown`（`#global` = 0/1、`#siren` = サイレン間隔カウンタ）。
+
+### cc_light マーカー照明
+
+- `gen_time_jobs.py` が全 `build_*.mcfunction` の `setblock ... minecraft:sea_lantern` を走査する（**796灯**）。`build_light_markers` が各灯に marker entity を配置する（`cc_light` ＋ role タグ）。
+  - `cc_light_hallway`: 廊下 420灯（B棟5F〜15F・B棟3F/4F・D棟廊下。D棟地下 y54/62 の23灯は `cc_light_hallway_deep`）。
+  - `cc_light_office`: 客室・室内など 376灯。
+  - `cc_light_emergency`: 常時点灯ロール（現在0灯、将来の保安灯用）。
+- 照明関数はマーカーを `execute as @e[type=minecraft:marker,...] at @s run setblock ~ ~ ~` で切り替える。座標ハードコードなし。
+  - `time_lights_dim`: 昼(1)に廊下（hallway / hallway_deep）を減光（`smooth_quartz` / D地下は `polished_deepslate`）。office は点灯維持。
+  - `time_lights_min`: 深夜(3)に廊下と office を減光（最小保安灯のみ、emergency は点灯維持）。
+  - `time_lights_full`: 朝(0)・夜(2)・非常時に全マーカーを `sea_lantern` に戻す。
 
 ## 設計書との矛盾・情報不足（要調整）
 
 1. **B棟階高の矛盾**: 設計書は 5F=`Y92`・15F=`Y152..160` だが、1F〜4Fの7ピッチを続けると15F=`Y162` で `Y160` を超える。→ 5F〜15Fを **6ピッチ**（5F=92, 6F=98, …, 15F=152、15Fのみ室内高5・天井158・屋根159..160）で実装。1F〜4F（7ピッチ）と5F〜15F（6ピッチ）でピッチが混在する。
 2. **B棟EVの階対応不足 → Step 4-5 で解消（データパック側）**: EVシャフト `X43..46, Z21..24` を 3F(Y78)〜15F(Y152) に延伸し、全17停（Y=48/56/64/71/78/85/92/98/104/110/116/122/128/134/140/146/152）に `corp_campus:elevator_block` を `(44, Y, 22)` に置く（`build_elevator`）。`ElevatorBlock` は Y=32..270 を走査するので追加のMod改修なしで全階へ移動できる。ただし Mod のフロア名表示（`floorLabel`）は 48/56/64/71 のみ対応のままなので、3F以上は「Y=○○」表示になる（Mod側の表示更新は未実施）。
 3. **ホテル仕様の未定義部分**: 部屋番号体系・客室数・客室グレード・フロント位置が設計書に無い。→ フロントは5F中央ロビー、部屋番号は5F=`501..506`・6F〜13F=`<階>01..<階>12`（計102室）、グレードは確定仕様どおり5F全室と6F〜13Fの `X01〜X09` がスタンダード、`X10〜X12` が西側スイート（計78室/24室）。
-4. **チェックイン/アウトの仕様が未定義**: キーと部屋の紐付け方法が未定義。→ スコアボード `cc_room_id` で管理（ICカードの `custom_data.room_id` は固定のまま書き換えない）。チェックアウト忘れ・ログアウト時の自動解放は無し。受付はプレート方式。
+4. **チェックイン/アウトの仕様が未定義**: キーと部屋の紐付け方法が未定義。→ スコアボード `cc_room_id` で管理（ICカードの `custom_data.room_id` は固定のまま書き換えない）。受付はプレート方式。Step 4-6 で `cc_room_expire`（24,000 tick）による期限切れ自動解放と全室一括強制チェックアウトを追加済み。
 5. **D棟地上フロアの間取りが設計書に無い**: 地上3層（1F=64/2F=71/3F=78、屋根84）の部屋割り・階段・EV仕様は未定義。→ 外周廊下＋中央区画、北玄関 `Z=40, X-2..1`、階段室 `X15..18, Z57..66`、各階の部屋は本計画のとおりAI設計。エレベーターは無く階段のみ。
 6. **D棟地下拡張の部屋数・独房番号が未定義**: 独房B〜E（既存の独房Aに続く番号）、集団房、証拠保管庫、保安前室、機械室、予備房、予備倉庫、B1F南帯6室をAI設計。既存MVP外壁 `X=8` への開口は B1F `Z47..48` / B2F `Z41..42`。
-7. **既存MVPの遠隔施錠の扱い**: 新設独房・集団房・証拠庫（7扉）は `Security` 以上のICカードで開く方式のみ。MVP独房の `security_tick`（不法侵入→収監）の遠隔ロックは新設室には未適用。
+7. **既存MVPの遠隔施錠の扱い**: Step 4-6 で `D2-LOCK-A〜E / G1 / EV1` の7扉を `tools/phase4/gen_security.py` とマーカー `cc_d2_lock` で統一管理。`security_tick`（収監）・`security_reset`（全開錠）・ロックダウン（全閉鎖）の対象に含めた。
 8. **非常用脱出サイロの仕様が未定義**: 設計書は「拡張枠」のみ。→ `X-23..-19, Z68..71` に B2F→B1F→1F の縦梯子シャフトとして仮実装。地上への直接出口ではなく1F西廊下（北壁 `Z=67, X-21..-20`）へ出る。
 9. **D棟地上への外部動線**: D棟1F北玄関は屋外（中央広場・A棟/C棟方面）に面するが、屋外は Phase 5 で未建築。現状はテレポート以外でB棟からD棟地上へ直接歩けない（地下は既存L字廊下＋Security扉で接続済み）。
 10. **時間帯サイクルの長さ・演出内容が未定義**: 1フェーズ=5分（6000tick）・1周20分、朝=1000/昼=6000/夜=13000/深夜=18000 はAI提案。`setup_world` の `advance_time false` 前提で毎フェーズ `time set`。
-11. **非常事態(9)の詳細が未定義**: 自動遷移せず `time_set_9` でのみ進入、`cc_alert=2`・全点灯・メッセージのみ。防火シャッター・ロックダウン扉・回転灯・BGMは未実装。
-12. **照明切替の対象範囲**: 消灯は Phase 4 で生成した廊下の `sea_lantern` **420灯** のみ。MVP 1F/2F・D棟既存MVP区画・A棟/C棟（未建築）は対象外。消灯は `sea_lantern`→`smooth_quartz`（D地下 `y=54/62` は `polished_deepslate`）の置換で表現。
+11. **非常事態(9)の詳細が未定義**: Step 4-6 で実装。`time_set_9`（自動遷移なし）で `lockdown_start` が全ロックダウン扉・シャッター・ホテル102室を閉鎖し、全照明を赤色警戒灯へ切替、20tickごとにサイレン。解除は `time_set_0〜3` で `time_apply` が `lockdown_end` を実行。
+12. **照明切替の対象範囲**: Step 4-6 で `cc_light` マーカー方式に移行し、全 `build_*.mcfunction` の `sea_lantern` **796灯**（廊下420灯・office 376灯）を対象にした。MVP 1F/2F は `sea_lantern` を置いていないため対象0灯。将来の A/C 棟・MVP は `sea_lantern` を置いて `build_light_markers` を再実行すれば自動で編入される。
 13. **業務クエストの報酬・条件が未定義**: 報酬 300/350/400 CR、必要ランク `cc_role>=1`（Employee 以上）、プレート式、進捗は `cc_job_status`/`cc_j_step1..2`。多人数の同時受注可。再受注可。
 14. **BGM・環境音・テクスチャ**: リソースパック未作成のためバニラ音（`note_block.pling/chime/bass`）のみ。`resourcepack/corp_campus_rp/POLISH_CHECKLIST.md` は未対応。
-15. **Phase 5 以降の未建築要素**: A棟・C棟・中央広場・B1Fプロムナード（駅）・スカイブリッジ（Y100）など。15F天井158のためスカイブリッジ接続は15Fより下の階で要検討。
+15. **Phase 5 以降の未建築要素**: A棟・C棟・中央広場・B1Fプロムナード（駅）・スカイブリッジなど。東北スカイブリッジは B6F(Y=98)・`Z=-24..-21`（610回避）で確定済み。
 16. **看板・客室内装の詳細**: 確定仕様（`docs/corporate_campus_resolution_spec.md` 5-5）に合わせて Step 4-8 で実装済み（下記「Step 4-8」参照）。看板は `oak_wall_sign`＋`data merge block`、客室家具は TV・lectern端末・メニュー看板。RP導入後に3Dモデルへ差し替える前提。
 
 ## Step 4-8: 看板・ホテル代表客室家具（確定仕様 課題16）
@@ -238,10 +280,12 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 生成器: `tools/phase4/gen_signs_furniture.py`（一覧は `tools/phase4/signs.json`）。実行順: 既存建築のあとに `build_signs` → `build_room_furniture`。
 
 ### 看板（`build_signs.mcfunction`、98枚）
+
 - 形式: `[フロア] ゾーン名` / `権限: ○○以上`（1行目 gold・太字、2行目 yellow）。`oak_wall_sign[facing=...]` を置き、`data merge block` で `front_text.messages`（4行）を設定。壁の内側・扉の上など、背面が固体ブロックの空気マスに設置。
 - 設置対象: B棟1F〜15Fの主要ゾーン（各室・受付・階段室・EV/フロント入口など）、D棟1F〜3F・B1F・B2Fの主要室（受付・指令室・監査室・独房B〜E・集団房G1・証拠保管庫EV-01・保安前室・サイロ出口など）。全座標は生成時にワールドシミュレータで「空気マス＋背面固体」を検証済み。
 
 ### ホテル代表客室家具（`build_room_furniture.mcfunction`）
+
 - 対象: 501（5Fスタンダード）／601（6Fスタンダード）／610（北西スイート）／611（南西スイート）／612（中央西スイート）。
 - TV: `black_concrete` 画面＋`smooth_quartz` 枠（3幅×3高、上段=枠・中段=画面・下段=枠）。
 - 社内端末: `lectern`（TV横の壁際）。
@@ -261,19 +305,23 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 ## 追加修正（2026-12-28: 看板・扉音・階段段差・EV表示/UI）
 
 ### 看板の文字欠け（Step 4-8 の修正）
+
 - 原因: 1.20以降の看板描画は1行を `maxTextLineWidth=90px` で分割し、先頭の分割片だけを描画する。90pxを超える行は後半が消える（書き込み画面には全文が残る）。太字は1文字あたり約1px増えるため、5F〜15Fの「権限: ホテル宿泊者以上」や「[14F] 展望ラウンジ」など65行が対象だった。
 - 修正: 全看板の文言を1行88px以内に短縮し、1行目の太字を廃止（gold・2行目yellowは維持）。例: `権限: ホテル宿泊者以上`→`権限: 宿泊者以上`、`[14F] 展望ラウンジ`→変更なし（太字解除で収まる）、`[5F] ホテルフロント受付`→`[5F] フロント受付`、`[14F] リラクゼーション`→`[14F] リラックス`。客室メニュー看板は `[5F] 客室メニュー` / `内線 501` / `朝食 7:00-10:00` / `権限: ホテル宿泊者`。
 - 生成器 `gen_signs_furniture.py` に幅チェック（>88pxで失敗）を追加。看板枚数は98枚のまま。
 
 ### 鉄ドアの開閉音
+
 - `door_tick` / `hotel_doors`（客室102室） / `d_door_tick` の扉開閉コマンド直後に `playsound minecraft:block.iron_door.open|close master @a <x> <y> <z> 0.8 1.0` を追加（下半分の開閉時のみ1回）。ICゲート（polished_blackstone_wall）は pitch 1.2 で同じ音。
 - 生成器 `gen_hotel_dp.py` / `gen_d.py` を更新。`door_tick.mcfunction` は直接追記。
 
 ### EV表示と専用UI（Mod）
+
 - `ElevatorBlock.floorLabel` を全17停対応に更新（例: `5F (Y=92)`、`14F (Y=146)`、`15F (Y=152)`）。
 - 右クリックで専用画面 `ElevatorScreen`（`com.corpcampus.client`）を開く。3列（幅520px未満は2列）のボタンに階名を表示し、現在階は無効表示。押すと `/corp_campus_ev x y z` を送って移動し画面を閉じる。空手（`useWithoutItem`）でも持物あり（`useItemOn`）でも開く。
 
 ### 階段の1ブロック段差（最小改造）
+
 - 原因: 各階の階段は「踊り場より1段低い位置」で終わり、次の階の踊り場（フルブロック）に上がる時だけ1ブロックジャンプが必要だった（1F→2Fの各階共通。ホテル5F〜15Fも同じ）。
 - 修正: 階段の段数・位置・階段室の大きさは変えず、**各階の踊り場の入口マス1マスを階段ブロックに置き換える**だけにした（B棟1F〜15F、D棟1F〜3F）。
   - B棟奇数階（3F/5F/…/15F）: 南踊り場 `Z=-23..-22` の `X=86..87, Z=-23` を下向き（facing=south）の階段に。
@@ -281,13 +329,12 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
   - D棟奇数階（3F）: `X=17..18, Z=65`。D棟偶数階（2F）: `X=15..16, Z=58`。
 - 検証: 生成関数を順に適用したシミュレーションで、全階の「下の階段最上段→到着段→踊り場床」が階段・床で連続することを確認（エラー0）。
 
-## 新規資料との差異（未適用・要判断）
+## 新規資料との同期状況（2026-12-28 同期済み）
 
-2026-12-28 に追加された `docs/corp_campus_systems_and_npc_spec.md` と `blueprint/corporate_campus_bd_expansion_blueprint.xlsx` を現状の建築と照合した結果:
+`blueprint/corporate_campus_bd_expansion_blueprint.xlsx` は `phase4_layout_plan.md` 準拠の最新版へ差し替え済み。2026-12-28 15:07 版で次を確認した。
 
-- **EV**: 新設計図の B5F/B6F のEVシャフトは `X43..46, Z21..24` で現状と一致（Step 4-5 で対応済み）。
-- **B棟5F・6F〜13F**: 新設計図の間取りは Step 4-2 の建築と大きく異なる（例: 5Fは北3室+東3室、フロント `X50..58, Z10..12`、階段 `X81..85, Z25..29`）。特に階段位置が既存の階段室 `X84..87, Z-31..-22`（1F〜4Fと接続）と食い違うため、そのまま再建築すると4Fからの動線が切れる。4F階段の付け替えを含む再設計が必要。
-- **D棟1F〜3F・B2F**: 新設計図は D 階段を `X10..12, Z41..43`（現状は梯子シャフト、既存階段は `X15..18, Z57..66`）、独房B〜Eを北西の2×2（`(-16,49,44)/(-16,49,52)/(-7,49,44)/(-7,49,52)`）、集団房G1を `(0,49,60)`、証拠庫EV-01を `(10,49,65)` に置く。現状の Step 4-3 建築（独房B〜Dは北帯 `X-14..2`、G1は `X-23..-15`、EV1は南帯）とは配置が違う。
-- **階段の矛盾（今回の最小修正と新設計図）**: 新設計図のB5F/B6F階段は `X81..85, Z25..29`（南東側）。現状の階段室は `X84..87, Z-31..-22`（北東側、1F〜4Fと接続）で、今回の段差修正もこの階段室を前提にしている。新設計図を採用する場合は、階段室の移設（4F階段の付け替え）と、移設先での「踊り場入口の到着段1マス」の追加が必要。
-- **D棟の矛盾**: 新設計図はD階段を `X10..12, Z41..43`（現状は梯子シャフト、既存階段は `X15..18, Z57..66`）、独房B〜Eを北西の2×2（`(-16,49,44)/(-16,49,52)/(-7,49,44)/(-7,49,52)`）、集団房G1を `(0,49,60)`、証拠庫EV-01を `(10,49,65)` に置く。現状のStep 4-3建築とは配置が違う。今回のD棟階段の段差修正は現状の階段室 `X15..18, Z57..66` にのみ適用している（新設計図の階段には未適用）。
-- **systems_and_npc_spec**: Step S-1〜S-6 は未着手（S-3がFreebuff担当、S-1/S-2/S-4/S-5/S-6がAntigravity担当）。Step 4-6（`cc_room_expire`、`D2-LOCK-*`統一、非常事態ロックダウン、`cc_light`）と Step 4-7（RP Tier A/B）も未着手。
+- B棟5F/6F: 間取り・フロント `X58..68, Z-8`・チェックインプレート `(64/62, 93, -5)`・EV西口 `X=43, Z=22..23`・階段 `X84..87, Z-31..-22`（40マス）が現状と一致。
+- D棟1F〜3F・B2F: 階段 `X15..18, Z57..66`（各40マス）、梯子 `X10..12, Z41..43`、D2ロック A〜E / G1 / EV1 の位置、脱出サイロ `X-23..-19, Z68..71` が現状と一致。
+- 東北スカイブリッジは `B6F Y=98`・610号室回避で `Z=-24..-21` 推奨で確定。座標リストの範囲列だけ旧案 `Z=-30..-24` の記載が残る（備考に推奨値を記載済み）。
+- 建築側の作り直しは不要と判断し、`docs/decisions.md` に記録した。
+- `docs/corp_campus_systems_and_npc_spec.md` の Step S-1〜S-6 は未着手。Step 4-6 は本計画のとおり実装済み（実機確認待ち）。Step 4-7（RP Tier A/B）は未着手。
