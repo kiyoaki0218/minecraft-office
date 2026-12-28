@@ -14,7 +14,7 @@
 | **現在のフェーズ** | **Phase A 実装＋不具合修正完了（実機再確認待ち）**。Phase 4 は Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み。次世代化は Phase A 完了、Phase B〜D 未着手 |
 | **直近で完了したStep** | **Phase A 不具合修正＋サイレン永続ループ修正＋ICカード未反映の原因特定（RP未読み込み。options正規化済み・Minecraft再起動でRP有効化待ち）** |
 | **次に着手するStep** | **Phase A 実機再確認**（問題なければ Phase B: 電源系統 `cc_pwr_main/backup`・監査ログ記録API に着手可） |
-| **最新Gitコミット** | `a524aaa` `docs: record root cause of IC card texture not loading (resource pack not loaded)`（前コミットは `1b9b141`） |
+| **最新Gitコミット** | `3f6d651` `fix: alarm siren inaudible due to vanilla event.raid.horn volume 0.01`（前コミットは `c37b536`） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
@@ -246,3 +246,11 @@
 | 2026-12-26 | Git初期設定 | Freebuff | 完了 | git init (main)・origin登録・Phase 0 / Phase 1 コミット（pushは未実行） |
 | 2026-12-26 | Step 0-1〜0-3 | Antigravity | 完了 | フォルダ構成・setup_world・mark_campus・RP骨格を作成 |
 | 2026-12-26 | 準備 | Gemini | 完了 | 全構想MD・Excel2冊・AGENTS.md・STATE.md 作成 |
+
+- **担当AI**：Buffy（警報音不具合修正）
+- **更新日**：2026-12-28
+  - **警報音が鳴らないバグ修正**:
+    - **原因**: `sfx.siren_loop` / `voice.alert_on` が `minecraft:event.raid.horn` を `type=event` で参照していた。バニラの `event.raid.horn` は volume=0.01 のため実効音量が 0.01 倍になり無音同然だった。
+    - **修正**: バニラの `raidhorn_01.ogg` / `raidhorn_02.ogg` を `resourcepack/corp_campus_rp/assets/corp_campus/sounds/event/raid/` に同梱し、`sounds.json` を `type=file` 参照（volume 1.0 / 0.8）に変更。`gen_security.py` の `lockdown_tick` を `cc_alert=2` の間 `as @a at @s` で約7秒周期ループ再生に統一、`alert_on`/`alert_off` も各プレイヤー位置で再生。`check_phase_a.py` は名前空間付き/デフォルト名前空間の raidhorn ファイル参照の両方を許容するよう修正。
+    - **検証**: `tools/phase_a/check_phase_a.py` OK。ワールド `saves/検証/datapacks/corp_campus` と `%APPDATA%\.minecraft\resourcepacks\corp_campus_rp` に同期済み（Mod jar 変更なし）。
+    - **実機確認依頼**: `/reload` 後、`/function corp_campus:time_set_9` でロックダウンしサイレンが約7秒周期で持続的に聞こえること、`/function corp_campus:time_set_0` で停止することを確認。
