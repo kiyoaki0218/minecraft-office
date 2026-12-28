@@ -232,8 +232,8 @@ MVP 2F への開口（既存テスト客室 `X40..54, Z0..14` は触らない）
 ### D2-LOCK-* 統一制御（security_tick）
 
 - `gen_security.py` の登録リストで `D2-LOCK-A〜E / G1 / EV1` の7扉を管理し、マーカー entity（`cc_d2_lock` / `cc_d2_<id>`）を `d2_locks_build` で配置する。
-- 個別関数 `d2_lock_<id>_close` / `d2_lock_<id>_open`、一括関数 `d2_locks_close` / `d2_locks_open` を生成する。
-- `security_tick`: 従来どおり立入禁止区画 `(56,65,19)` の侵入で `cc_alert=2`・60tick後に D棟B2F独房A へ転送する。独房Aの閉鎖は `d2_lock_A_close` を使用する。
+- 個別関数 `d2_lock_<id>_close` / `d2_lock_<id>_open`、一括関数 `d2_locks_close` / `d2_locks_open` を生成する。コマンド関数IDは小文字のみ有効のため、`<id>` は小文字（`a`〜`e` / `g1` / `ev1`）とする。
+- `security_tick`: 従来どおり立入禁止区画 `(56,65,19)` の侵入で `cc_alert=2`・60tick後に D棟B2F独房A へ転送する。独房Aの閉鎖は `d2_lock_a_close` を使用する。
 - `security_reset`: 収監解除に加え、通常時は `d2_locks_open` で D2 全7扉を開錠する。ロックダウン中は収監フラグのみ解除し、警報と扉は維持する（解除は `time_set_*`）。
 
 ### 非常事態ロックダウン（cc_time_phase=9）

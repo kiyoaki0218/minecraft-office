@@ -43,6 +43,16 @@ public class StatusHud implements HudElement {
     private record Segment(String text, int color) {
     }
 
+    private record Snapshot(int credit, int timePhase, int alert, int lockdown) {
+    }
+
+    private static volatile Snapshot synced;
+
+    /** サーバーから同期された最新のステータスを保持する。 */
+    public static void updateFromServer(int credit, int timePhase, int alert, int lockdown) {
+        synced = new Snapshot(credit, timePhase, alert, lockdown);
+    }
+
     @Override
     public void extractRenderState(GuiGraphicsExtractor extractor, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
@@ -52,13 +62,25 @@ public class StatusHud implements HudElement {
             return;
         }
 
-        Scoreboard sb = level.getScoreboard();
-        String playerName = player.getScoreboardName();
-
-        int credit = score(sb, "cc_credit", playerName, 0);
-        int phase = score(sb, "cc_time_phase", "#global", 0);
-        int alert = score(sb, "cc_alert", "#global", 0);
-        int lockdown = score(sb, "cc_lockdown", "#global", 0);
+        Snapshot snapshot = synced;
+        int credit;
+        int phase;
+        int alert;
+        int lockdown;
+        if (snapshot != null) {
+            credit = snapshot.credit();
+            phase = snapshot.timePhase();
+            alert = snapshot.alert();
+            lockdown = snapshot.lockdown();
+        } else {
+            // 初回パケット到着までのフォールバック（クライアント側スコアボード）
+            Scoreboard sb = level.getScoreboard();
+            String playerName = player.getScoreboardName();
+            credit = score(sb, "cc_credit", playerName, 0);
+            phase = score(sb, "cc_time_phase", "#global", 0);
+            alert = score(sb, "cc_alert", "#global", 0);
+            lockdown = score(sb, "cc_lockdown", "#global", 0);
+        }
 
         String floor = ElevatorBlock.floorLabel(ElevatorBlock.floorHeightAt(player.getY()));
         String phaseText = phaseLabel(phase);

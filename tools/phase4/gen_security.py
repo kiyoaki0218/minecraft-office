@@ -75,10 +75,11 @@ def gen_d2():
         open_lines = [f'# Step 4-6: {label} を開錠',
                       f'setblock {x} {y} {z} {door_block(f, "lower", True)}',
                       f'setblock {x} {y + 1} {z} {door_block(f, "upper", True)}']
-        save(f'd2_lock_{lid}_close.mcfunction', close_lines)
-        save(f'd2_lock_{lid}_open.mcfunction', open_lines)
-        all_close.append(f'function corp_campus:d2_lock_{lid}_close')
-        all_open.append(f'function corp_campus:d2_lock_{lid}_open')
+        fid = lid.lower()  # command function IDs must be lowercase [a-z0-9_.-]
+        save(f'd2_lock_{fid}_close.mcfunction', close_lines)
+        save(f'd2_lock_{fid}_open.mcfunction', open_lines)
+        all_close.append(f'function corp_campus:d2_lock_{fid}_close')
+        all_open.append(f'function corp_campus:d2_lock_{fid}_open')
     save('d2_locks_close.mcfunction', all_close)
     save('d2_locks_open.mcfunction', all_open)
 
@@ -102,7 +103,7 @@ def gen_security():
         '',
         '# --- 3. タイマーが1になったら D棟B2F独房A (12,49,50) へ転送＆収監 ---',
         '# D2-LOCK-A は統一制御関数で閉鎖する',
-        'execute as @a[scores={cc_jail_timer=1}] run function corp_campus:d2_lock_A_close',
+        'execute as @a[scores={cc_jail_timer=1}] run function corp_campus:d2_lock_a_close',
         'execute as @a[scores={cc_jail_timer=1}] run playsound corp_campus:sfx.door_heavy master @s ~ ~ ~ 1 0.8',
         'execute as @a[scores={cc_jail_timer=1}] run tp @s 12.5 49.0 50.5',
         'execute as @a[scores={cc_jail_timer=1}] run scoreboard players set @s cc_jailed 1',

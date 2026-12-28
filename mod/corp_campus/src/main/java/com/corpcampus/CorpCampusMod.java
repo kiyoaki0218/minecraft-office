@@ -2,9 +2,12 @@ package com.corpcampus;
 
 import com.corpcampus.block.ElevatorBlock;
 import com.corpcampus.block.ICCardReaderBlock;
+import com.corpcampus.network.StatusSync;
+import com.corpcampus.network.StatusSyncPayload;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -83,6 +86,10 @@ public class CorpCampusMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.clientboundPlay().register(
+                StatusSyncPayload.TYPE, StatusSyncPayload.STREAM_CODEC);
+        StatusSync.register();
+
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(Commands.literal("corp_campus_ev")
                         .then(Commands.argument("x", IntegerArgumentType.integer())

@@ -2,9 +2,11 @@ package com.corpcampus.client;
 
 import com.corpcampus.CorpCampusMod;
 import com.corpcampus.block.ElevatorBlock;
+import com.corpcampus.network.StatusSyncPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -24,6 +26,12 @@ public final class CorpCampusClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HudElementRegistry.addLast(STATUS_HUD_ID, new StatusHud());
+        ClientPlayNetworking.registerGlobalReceiver(StatusSyncPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> StatusHud.updateFromServer(
+                        payload.credit(),
+                        payload.timePhase(),
+                        payload.alert(),
+                        payload.lockdown())));
     }
 
     public static void openElevatorScreen(Level level, BlockPos pos) {

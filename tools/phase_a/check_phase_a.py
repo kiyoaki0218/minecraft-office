@@ -11,7 +11,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 RP = ROOT / "resourcepack" / "corp_campus_rp"
-DP_FN = ROOT / "datapack" / "corp_campus" / "data" / "corp_campus" / "function"
+DP = ROOT / "datapack" / "corp_campus"
+DP_FN = DP / "data" / "corp_campus" / "function"
 MOD_SRC = ROOT / "mod" / "corp_campus" / "src" / "main"
 MOD_RES = MOD_SRC / "resources"
 
@@ -39,6 +40,13 @@ for base in [RP, MOD_RES]:
         load_json(p)
 if not (MOD_RES / "fabric.mod.json").is_file():
     err("fabric.mod.json missing")
+
+# Minecraft 26.3 は min_format / max_format 必須（旧 pack_format/supported_formats は警告・非対応扱い）
+for pack_meta in [RP / "pack.mcmeta", DP / "pack.mcmeta"]:
+    meta = load_json(pack_meta) or {}
+    pack_section = meta.get("pack", {}) if isinstance(meta, dict) else {}
+    if "min_format" not in pack_section or "max_format" not in pack_section:
+        err(f"{pack_meta.relative_to(ROOT)}: min_format/max_format required for Minecraft 26.3")
 
 fabric = load_json(MOD_RES / "fabric.mod.json") or {}
 ep = fabric.get("entrypoints", {})
@@ -258,6 +266,8 @@ for role, card in enumerate(card_for_role):
     needle = f'minecraft:custom_model_data={{strings:["{card}"]}}'
     if needle not in txt:
         err(f"{fn.name}: missing {needle}")
+    if "}],minecraft:custom_model_data=" in txt:
+        err(f"{fn.name}: stray ']' after item_name component breaks command parsing")
     if paper_cases.get(card) != f"corp_campus:item/{card}":
         err(f"paper.json: case for {card} missing or mismatched")
     if not (RP / "assets" / "corp_campus" / "models" / "item" / f"{card}.json").is_file():
@@ -272,7 +282,23 @@ if stew_cases.get("bento") != "corp_campus:item/bento":
     err("rabbit_stew.json: bento case missing")
 
 # ---------------------------------------------------------------------------
-# 6. HUD floor mapping consistency (B3F..15F)
+# 6. Datapack function IDs / references (command function IDs must be lowercase)
+# ---------------------------------------------------------------------------
+for fn in sorted(DP_FN.glob("*.mcfunction")):
+    if not re.fullmatch(r"[a-z0-9_.-]+", fn.stem):
+        err(f"invalid datapack function filename (must be lowercase): {fn.name}")
+    for lineno, line in enumerate(fn.read_text(encoding="utf-8").splitlines(), 1):
+        if line.lstrip().startswith("#"):
+            continue
+        for m in re.finditer(r"(?:^|\brun\s+)function\s+corp_campus:([A-Za-z0-9_./-]+)", line):
+            target = m.group(1)
+            if not re.fullmatch(r"[a-z0-9_.-]+", target):
+                err(f"{fn.name}:{lineno}: invalid function id corp_campus:{target}")
+            elif not (DP_FN / f"{target}.mcfunction").is_file():
+                err(f"{fn.name}:{lineno}: unknown function corp_campus:{target}")
+
+# ---------------------------------------------------------------------------
+# 7. HUD floor mapping consistency (B3F..15F)
 # ---------------------------------------------------------------------------
 elevator_java = (MOD_SRC / "java" / "com" / "corpcampus" / "block" / "ElevatorBlock.java").read_text(encoding="utf-8")
 for y in [40, 48, 56, 64, 71, 78, 85, 92, 98, 104, 110, 116, 122, 128, 134, 140, 146, 152]:
@@ -289,6 +315,19 @@ for needle in ["floorHeightAt", "cc_credit", "cc_time_phase", "cc_alert", "cc_lo
 client_java = (MOD_SRC / "java" / "com" / "corpcampus" / "client" / "CorpCampusClient.java").read_text(encoding="utf-8")
 if re.search(r"private\s+CorpCampusClient\s*\(", client_java):
     err("CorpCampusClient: constructor must be public (Fabric client entrypoint)")
+
+# 非表示スコアボードはバニラが更新配信しないため Mod パケット同期が必須
+status_sync_path = MOD_SRC / "java" / "com" / "corpcampus" / "network" / "StatusSync.java"
+if not status_sync_path.is_file():
+    err("StatusSync.java missing (HUD scoreboard sync / legacy card migration)")
+else:
+    status_sync_java = status_sync_path.read_text(encoding="utf-8")
+    for needle in ["cc_credit", "cc_time_phase", "cc_alert", "cc_lockdown",
+                   "CUSTOM_MODEL_DATA", *card_for_role]:
+        if needle not in status_sync_java:
+            err(f"StatusSync.java: {needle} missing")
+if "StatusSyncPayload" not in client_java or "updateFromServer" not in client_java:
+    err("CorpCampusClient: StatusSyncPayload receiver registration missing")
 
 # ---------------------------------------------------------------------------
 # Report

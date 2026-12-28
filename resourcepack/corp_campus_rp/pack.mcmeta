@@ -1,7 +1,7 @@
 {
   "pack": {
-    "description": "コネクテッド・キャンパス型 高層複合本社 ResourcePack (corp_campus_rp) - Phase 0",
-    "pack_format": 46,
-    "supported_formats": [34, 120]
+    "description": "コネクテッド・キャンパス型 高層複合本社 ResourcePack (corp_campus_rp) - Phase A",
+    "min_format": [97, 1],
+    "max_format": [97, 1]
   }
 }

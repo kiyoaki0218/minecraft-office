@@ -11,16 +11,28 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | **Phase A 実装完了（実機確認待ち）**。Phase 4 は Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み。次世代化は Phase A 完了、Phase B〜D 未着手 |
-| **直近で完了したStep** | **Phase A（`corp_campus_evolution_plan.md`）: ピクセルテクスチャ18種＋ブロック3種・`paper.json`/`rabbit_stew.json` の select 表示経路・`sounds.json` 17ID＋lang・datapack/Mod 効果音配線・右上極細ステータスHUD。静的検証＋ModビルドOK・実機確認待ち** |
-| **次に着手するStep** | **Phase A 実機確認フィードバック対応**（問題なければ Phase B: 電源系統 `cc_pwr_main/backup`・監査ログ記録API に着手可） |
-| **最新Gitコミット** | `feat: Phase A pixel textures, sound events, status HUD`（Phase A 実装コミット。ベースラインは `7e67bf1`） |
+| **現在のフェーズ** | **Phase A 実装＋不具合修正完了（実機再確認待ち）**。Phase 4 は Step 4-6（契約期限・D2ロック統一・ロックダウン・cc_light）まで実装済み。次世代化は Phase A 完了、Phase B〜D 未着手 |
+| **直近で完了したStep** | **Phase A 不具合修正: HUDのModパケット同期（`status_sync`）・旧ICカードへの`CustomModelData`自動補完・`give_card_0..6`構文修正・D2ロック関数の小文字化・`pack.mcmeta`を`min_format`/`max_format`へ更新。静的検証＋ModビルドOK、jar/DP/RPを実機環境へ同期済み・実機再確認待ち** |
+| **次に着手するStep** | **Phase A 実機再確認**（問題なければ Phase B: 電源系統 `cc_pwr_main/backup`・監査ログ記録API に着手可） |
+| **最新Gitコミット** | `fix: Phase A runtime issues (status sync HUD, legacy card models, give_card syntax, lowercase D2 lock functions)`（Phase A 不具合修正コミット。前コミットは `f8bbf28`） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
 ---
 
 ## 2. 最新引き継ぎ（AIが毎回更新）
 
+- **担当AI**：Antigravity（Phase A 不具合修正）
+- **更新日**：2026-12-28
+  - **Phase A 実機報告3件＋ログ不具合の修正**:
+    - **HUD同期**: 非表示スコアボードはバニラがクライアントへ更新を配信しないため、Modに `StatusSyncPayload`（`status_sync`：`cc_credit` / `cc_time_phase` / `cc_alert` / `cc_lockdown`）を追加。`CorpCampusMod.onInitialize()` で `PayloadTypeRegistry.clientboundPlay()` 登録＋`StatusSync` の `ServerTickEvents.END_SERVER_TICK` を開始し、`CorpCampusClient` で `ClientPlayNetworking.registerGlobalReceiver` により `StatusHud.updateFromServer()` へ反映（未受信時は従来のクライアントスコアボード参照fallback）。
+    - **旧ICカード表示**: `StatusSync.migrateLegacyCards()` が1秒ごとに各プレイヤーのインベントリを走査し、`paper`＋`custom_data.cc_card=true` かつ `custom_model_data` 未設定の旧カードへ `role_level` 0..6 に応じた `ic_card_guest/emp/service/hotel/sec/exec/admin` の `CustomModelData`（strings index 0）を付与。変更時は `setChanged()`＋`containerMenu.broadcastChanges()` で同期。
+    - **`give_card` 構文**: `give_card_0..6.mcfunction` の `}],minecraft:custom_model_data=` を `},minecraft:custom_model_data=` に修正（ログのコマンド解析失敗を解消）。
+    - **D2ロック関数**: `d2_lock_{A,B,C,D,E,EV1,G1}_{close,open}.mcfunction` を小文字（例 `d2_lock_a_close`）へ改名し、`d2_locks_close/open`・`security_tick`・`tools/phase4/gen_security.py` の参照を更新（ログの invalid path / 参照解析失敗を解消）。
+    - **`pack.mcmeta`**: RP を `min_format: [97,1]` / `max_format: [97,1]`、DP を `min_format: 121` / `max_format: 121` へ更新（26.3 の必須形式。旧 `pack_format`/`supported_formats` の警告を解消）。
+    - **検査**: `tools/phase_a/check_phase_a.py` に pack.mcmeta 形式・D2関数名の小文字/参照存在・`give_card` の `]` 誤記・`StatusSync.java` の同期/移行キー検査を追加し、全件 OK。`gradlew.bat --offline build` は BUILD SUCCESSFUL。
+    - **同期済み**: 新 jar（`corp_campus-0.1.0.jar`）を `%APPDATA%\.minecraft\mods\`、datapack 106ファイルを `saves/検証/datapacks/corp_campus\`、`pack.mcmeta` を `%APPDATA%\.minecraft\resourcepacks\corp_campus_rp\` へコピー済み。
+    - **実機確認依頼**: ワールド再起動後に `/reload` → `/function corp_campus:give_card_0`〜`_6` でICカードの見た目と追加、既存ICカード7枚の見た目更新、右上HUDの時間帯・CR・警戒表示の更新を確認。RP（`corp_campus_rp`）が有効になっていることも確認。
+    - **次の1ステップ**: 実機再確認フィードバック対応。問題なければ Phase B（電源系統 `cc_pwr_main/backup`・監査ログ記録API）へ。
 - **担当AI**：Antigravity（Phase A 実装）
 - **更新日**：2026-12-28
   - **Phase A 実装（実機確認待ち）**:
