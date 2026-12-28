@@ -1,7 +1,7 @@
 # STATE.md — 現在の進捗・AI引き継ぎバトン
 
-> **運用ルール**：各AIは作業終了時に必ず「1. 現在地」と「2. 最新引き継ぎ」を上書き更新してください。  
-> **Git運用（2026-12-27〜）**：ステップ完了時はコミットとあわせて `git push` も行う（ユーザー指示）。  
+> **運用ルール**：各AIは作業終了時に必ず「1. 現在地」と「2. 最新引き継ぎ」を上書き更新してください。
+> **Git運用（2026-12-27〜）**：ステップ完了時はコミットとあわせて `git push` も行う（ユーザー指示）。
 > 次に別のAIへバトンを渡すときは、**「まず `AGENTS.md` と `STATE.md` を読んで、記載された次のステップだけ進めてください」** と伝えればOKです。
 
 ---
@@ -11,9 +11,9 @@
 | 項目 | 現在の状態 |
 | :--- | :--- |
 | **対象環境** | Minecraft Java **26.3** + **Fabric** |
-| **現在のフェーズ** | Phase 4 実装完了・追加修正（看板/扉音/階段/EV表示・UI）の実機確認待ち |
+| **現在のフェーズ** | Phase 4 実装完了・追加修正（看板/扉音/階段/EV表示・UI）の実機確認待ち。新設計図 `corporate_campus_bd_expansion_blueprint.xlsx` は `phase4_layout_plan.md` 準拠の最新版へ同期済み |
 | **直近で完了したStep** | **`Step 4-5`（B棟EVシャフト3F〜15F延伸・全17停 `build_elevator`。静的検証OK・実機確認待ち）** |
-| **次に着手するStep** | **Step 4-6（`cc_room_expire`・`D2-LOCK-*`統一・非常事態ロックダウン・`cc_light`）または新設計図（bd_expansion_blueprint）の適用判断** |
+| **次に着手するStep** | **Step 4-6（Freebuff担当: `cc_light` マーカー方式への照明移行、ほかはAntigravity担当）／Step S-3** |
 | **最新Gitコミット** | `0b1b3c4 fix: sign text width, door sounds, stair landing step, elevator UI`（Antigravity分の load/tick/security/mod基盤は未コミットのまま） |
 | **ワールド起動・動作状況** | `corp_campus-0.1.0.jar` と `fabric-api-0.170.0+26.3.jar` を `%APPDATA%\.minecraft\mods\` に配置済み |
 
@@ -23,6 +23,10 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-28
+  - **2026-12-28 新設計図の同期確認・方針確定**:
+    - `blueprint/corporate_campus_bd_expansion_blueprint.xlsx` を読み込み、`phase4_layout_plan.md` 準拠の最新版（2026-12-28 15:07 更新）であることを確認した。B5F/B6Fの間取り・EV西口 `X=43, Z=22..23`・階段40マス（B5F/B6F/D1F〜3F/DB2F）・D棟B2F独房B〜E/G1/EV-01・脱出サイロ `X-23..-19, Z68..71`・東北スカイブリッジ `B6F Y=98`（610回避で `Z=-24..-21` 推奨）が現状の建築・計画と一致。
+    - これにより **建築側の作り直し（6〜9ステップ案）は不要** と確定。今後の設計図は `docs/phase4_layout_plan.md` を正とし、Excelは同期済み版を維持する。`docs/decisions.md` に追記済み。
+    - 未反映だった `docs/phase4_layout_plan.md` の「新規資料との差異（未適用・要判断）」節は旧内容のまま（Antigravity更新分のため今回は未編集）。次回のドキュメント整理で「同期済み」へ更新する。
   - **2026-12-28 追加修正（看板の文字欠け・鉄ドア音・階段段差・EV表示/UI）**:
     - 看板: 看板描画が1行を90pxで切り、先頭片だけ描くため長い行の後半が消えていた。`gen_signs_furniture.py` の全看板（98枚＋客室メニュー5枚）を1行88px以内に短縮し、1行目の太字を廃止（gold・yellowは維持）。幅チェック（>88pxで失敗）を追加。例: `権限: 宿泊者以上`、`[5F] フロント受付`、`[14F] リラックス`、`[5F] 客室メニュー` / `内線 501` / `朝食 7:00-10:00`。
     - 鉄ドア音: `door_tick` / `hotel_doors`（客室102室） / `d_door_tick` の開閉時（下半分）に `playsound minecraft:block.iron_door.open|close master @a <x> <y> <z> 0.8 1.0` を追加。ICゲートは pitch 1.2。
