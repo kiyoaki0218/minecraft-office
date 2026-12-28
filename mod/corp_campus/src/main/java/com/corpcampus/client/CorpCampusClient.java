@@ -18,7 +18,7 @@ public final class CorpCampusClient implements ClientModInitializer {
     public static final Identifier STATUS_HUD_ID =
             Identifier.fromNamespaceAndPath(CorpCampusMod.MOD_ID, "status_hud");
 
-    private CorpCampusClient() {
+    public CorpCampusClient() {
     }
 
     @Override

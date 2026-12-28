@@ -285,6 +285,11 @@ for needle in ["floorHeightAt", "cc_credit", "cc_time_phase", "cc_alert", "cc_lo
     if needle not in hud_java:
         err(f"StatusHud.java: {needle} missing")
 
+# Fabric entrypoint は public な引数なしコンストラクタをリフレクション生成する
+client_java = (MOD_SRC / "java" / "com" / "corpcampus" / "client" / "CorpCampusClient.java").read_text(encoding="utf-8")
+if re.search(r"private\s+CorpCampusClient\s*\(", client_java):
+    err("CorpCampusClient: constructor must be public (Fabric client entrypoint)")
+
 # ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------
