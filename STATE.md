@@ -23,6 +23,13 @@
 
 - **担当AI**：Freebuff
 - **更新日**：2026-12-28
+  - **2026-12-28 追加修正（看板の文字欠け・鉄ドア音・階段段差・EV表示/UI）**:
+    - 看板: 看板描画が1行を90pxで切り、先頭片だけ描くため長い行の後半が消えていた。`gen_signs_furniture.py` の全看板（98枚＋客室メニュー5枚）を1行88px以内に短縮し、1行目の太字を廃止（gold・yellowは維持）。幅チェック（>88pxで失敗）を追加。例: `権限: 宿泊者以上`、`[5F] フロント受付`、`[14F] リラックス`、`[5F] 客室メニュー` / `内線 501` / `朝食 7:00-10:00`。
+    - 鉄ドア音: `door_tick` / `hotel_doors`（客室102室） / `d_door_tick` の開閉時（下半分）に `playsound minecraft:block.iron_door.open|close master @a <x> <y> <z> 0.8 1.0` を追加。ICゲートは pitch 1.2。
+    - 階段: 各階の階段が踊り場より1段低く終わり、登り終わりに1ブロックジャンプが必要だった。段数・階段室は変えず、**各階の踊り場入口1マスを階段ブロックに置換**（B棟1F〜15F、D棟1F〜3F）。`gen_b_low.py` / `gen_b_hotel.py` / `gen_d.py` を修正。シミュレーションで全階の連続性を確認（エラー0）。
+    - EV: `ElevatorBlock.floorLabel` を全17停対応（`5F (Y=92)` など）。右クリックで専用画面 `ElevatorScreen`（3列ボタン・現在階は無効表示・「閉じる」）を開くよう変更（`CorpCampusClient` 新規、`useWithoutItem`/`useItemOn` 両対応）。Mod は `BUILD SUCCESSFUL`、`%APPDATA%\.minecraft\mods\corp_campus-0.1.0.jar` 更新済み。
+    - ワールド `saves/検証` の datapack に変更関数（`build_b2f_ext`〜`build_b15f`, `build_d_above`, `build_signs`, `build_room_furniture`, `hotel_doors`, `d_door_tick`, `door_tick`）を同期済み。**ゲーム内確認は未実施**（看板の全文表示・扉音・階段・EV画面）。
+    - 新設計図 `corporate_campus_bd_expansion_blueprint.xlsx` は未変更。矛盾（B5F/B6F階段 `X81..85,Z25..29` と既存階段室 `X84..87,Z-31..-22`、D階段 `X10..12,Z41..43`、D独房・G1・EV1配置）は `docs/phase4_layout_plan.md` に記載。
   - **2026-12-28 新規資料受領**: `docs/corp_campus_systems_and_npc_spec.md`（Mod要素・NPC IDレジストリ、Step S-1〜S-6）と `blueprint/corporate_campus_bd_expansion_blueprint.xlsx`（B5F/B6F/D1F〜3F/DB2Fの1ブロック設計図）を配置。EV位置は現状と一致。B5F/B6Fの間取り・階段位置とD棟の階段・独房配置は現状のStep 4-2/4-3建築と食い違うため、再建築するかは要判断。差異は `docs/phase4_layout_plan.md`「新規資料との差異」に記載。
   - **Step 4-5（確定仕様 課題1・2）**: 生成器 `tools/phase4/gen_elevator.py` → `build_elevator.mcfunction`（109コマンド）。EVシャフト `X43..46, Z21..24` を 3F(Y78)〜15F(Y152) に延伸（床パッド `smooth_stone_slab`・外周 `gray_concrete`・出入口は西壁 `X=43, Z22..23`）。全17停（Y=48/56/64/71/78/85/92/98/104/110/116/122/128/134/140/146/152）の `(44, Y, 22)` に `corp_campus:elevator_block` を設置。B1Fは床がないため仮停止床 `polished_diorite` を追加。実行順は全建築のあとに `/function corp_campus:build_elevator`。既存3F〜15Fの壁・扉・家具・照明とはシャフト内で非衝突、各階の廊下アクセス（`X=42, Z22..23`）確認済み。`mod/`（未コミット）は触っておらず `ElevatorBlock.floorLabel` は 48/56/64/71 のままなので3F以上は「Y=○○」表示（移動は可能）。**ゲーム内確認は未実施**（`/reload` → 全建築 → `build_elevator` → シャフト内のブロックを右クリック）。
   - **2026-12-27 時間帯サイクルの修正**: `time_advance` が `#global cc_time_phase` を連続代入していたため1回で複数フェーズ進み、常に同じ時間帯（昼表示）になっていた。`#next` に次の値を入れてから `#global` へ反映する方式に変更。ワールドコピーへ同期済み。
@@ -153,6 +160,7 @@
 | 日付 | Step | 担当AI | 結果 | ひとことメモ |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-28 | Step 4-5 | Freebuff | 実装済み（静的検証OK） | B棟EVシャフト3F〜15F延伸＋全17停（Y48..152）。実機確認待ち |
+| 2026-12-28 | 追加修正 | Freebuff | 実装済み（ModビルドOK・静的検証OK） | 看板の文字欠け修正・鉄ドア開閉音・階段の1段段差修正（B/D棟）・EV階名表示と専用選択画面。実機確認待ち |
 | 2026-12-27 | Step 4-4 | Freebuff | 実装済み（静的検証OK） | 時間帯サイクル（5分/フェーズ）・廊下照明420灯切替・業務クエスト3種（300/350/400 CR）。実機確認待ち |
 | 2026-12-27 | Step 4-3 | Freebuff | 実装済み（静的検証OK） | D棟地上1F〜3F＋地下B1F/B2F拡張＋脱出サイロ＋保安扉7か所。実機確認待ち |
 | 2026-12-27 | Step 4-2 | Freebuff | 実装済み（静的検証OK） | B棟5F〜15F（6ピッチ）ホテル102室・スパ・レストラン＋予約/鍵関数。実機確認待ち |

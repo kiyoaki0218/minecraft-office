@@ -83,12 +83,17 @@ def d_stairwell(c, fy, odd, mat, top=False):
         c.fill(15, fy + 6, 57, 18, fy + 6, 66, AIR)
     if odd:
         c.fill(15, fy, 65, 18, fy, 66, mat)
+        # 下の階から上がった直後の1段（踊り場と同じ高さ。1Fは置かない）
+        if fy > 64:
+            c.fill(17, fy, 65, 18, fy, 65, STAIR_S)
         c.fill(19, fy + 1, 65, 19, fy + 3, 66, AIR)
         if not top:
             for i in range(6):
                 c.fill(15, fy + 1 + i, 64 - i, 16, fy + 1 + i, 64 - i, STAIR_N)
     else:
         c.fill(15, fy, 57, 18, fy, 58, mat)
+        # 下の階から上がった直後の1段
+        c.fill(15, fy, 58, 16, fy, 58, STAIR_N)
         c.fill(19, fy + 1, 57, 19, fy + 3, 58, AIR)
         for i in range(6):
             c.fill(17, fy + 1 + i, 59 + i, 18, fy + 1 + i, 59 + i, STAIR_S)
@@ -395,8 +400,10 @@ def build_under():
         wrong = f'@a[x={x-1},y={y},z={z-1},dx=2,dy=1,dz=2,tag=cc_has_card,scores={{cc_role=..3}}]'
         lines.append(f'# {label}')
         lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=true]')
+        lines.append(f'execute if entity {sel} if block {x} {y} {z} minecraft:iron_door[open=true] run playsound minecraft:block.iron_door.open master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute if entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=false] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=true]')
         lines.append(f'execute unless entity {sel} if block {x} {y} {z} minecraft:iron_door[open=true] run setblock {x} {y} {z} minecraft:iron_door[facing={f},half=lower,hinge=left,open=false]')
+        lines.append(f'execute unless entity {sel} if block {x} {y} {z} minecraft:iron_door[open=false] run playsound minecraft:block.iron_door.close master @a {x} {y} {z} 0.8 1.0')
         lines.append(f'execute unless entity {sel} if block {x} {y+1} {z} minecraft:iron_door[open=true] run setblock {x} {y+1} {z} minecraft:iron_door[facing={f},half=upper,hinge=left,open=false]')
         lines.append(f'execute as {wrong} unless score @s cc_door_cd matches 1.. run function corp_campus:door_deny')
     with open(os.path.join(OUT, 'd_door_tick.mcfunction'), 'w', encoding='utf-8', newline='\n') as f:

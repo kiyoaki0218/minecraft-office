@@ -102,12 +102,16 @@ def stairwell6(c, fy, odd, top=False):
         c.fill(84, fy + 5, -31, 87, fy + 5, -22, AIR)
     if odd:
         c.fill(84, fy, -23, 87, fy, -22, LGC)
+        # 下の階（偶数階の階段）から上がった直後の1段。踊り場と同じ高さでつなぐ（ジャンプ不要）。
+        c.fill(86, fy, -23, 87, fy, -23, STAIR_S)
         c.fill(83, fy + 1, -23, 83, fy + 3, -22, AIR)
         if not top:
             for i in range(5):
                 c.fill(84, fy + 1 + i, -24 - i, 85, fy + 1 + i, -24 - i, STAIR_N)
     else:
         c.fill(84, fy, -31, 87, fy, -29, LGC)
+        # 下の階（奇数階の階段）から上がった直後の1段。踊り場と同じ高さでつなぐ（ジャンプ不要）。
+        c.fill(84, fy, -29, 85, fy, -29, STAIR_N)
         c.fill(83, fy + 1, -31, 83, fy + 3, -30, AIR)
         for i in range(5):
             c.fill(86, fy + 1 + i, -28 + i, 87, fy + 1 + i, -28 + i, STAIR_S)

@@ -77,6 +77,7 @@ setblock 85 77 26 minecraft:sea_lantern
 fill 84 71 -31 87 71 -22 minecraft:air
 fill 84 77 -31 87 77 -22 minecraft:air
 fill 84 71 -31 87 71 -30 minecraft:polished_diorite
+fill 84 71 -30 85 71 -30 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
 fill 86 72 -29 87 72 -29 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 86 73 -28 87 73 -28 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 86 74 -27 87 74 -27 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]

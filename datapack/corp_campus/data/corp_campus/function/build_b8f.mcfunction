@@ -59,6 +59,7 @@ fill 83 111 15 83 112 16 minecraft:air
 fill 84 110 -31 87 110 -22 minecraft:air
 fill 84 115 -31 87 115 -22 minecraft:air
 fill 84 110 -31 87 110 -29 minecraft:light_gray_concrete
+fill 84 110 -29 85 110 -29 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
 fill 83 111 -31 83 113 -30 minecraft:air
 fill 86 111 -28 87 111 -28 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 86 112 -27 87 112 -27 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]

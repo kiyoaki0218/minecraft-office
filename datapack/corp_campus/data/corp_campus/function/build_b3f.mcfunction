@@ -83,6 +83,7 @@ fill 83 79 30 83 80 31 minecraft:air
 fill 84 78 -31 87 78 -22 minecraft:air
 fill 84 84 -31 87 84 -22 minecraft:air
 fill 84 78 -23 87 78 -22 minecraft:spruce_planks
+fill 86 78 -23 87 78 -23 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 84 79 -24 85 79 -24 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
 fill 84 80 -25 85 80 -25 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
 fill 84 81 -26 85 81 -26 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]

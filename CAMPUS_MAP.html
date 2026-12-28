@@ -101,7 +101,7 @@
   <div class="grid g4">
     <div class="card"><div class="small muted">Phase 0〜1</div><b>環境・MVP建築</b><br><span class="tag ok">完了</span><div class="small muted">B棟1F/2F、D棟B1F/B2F、L字裏廊下</div></div>
     <div class="card"><div class="small muted">Phase 2</div><b>基本ロジック</b><br><span class="tag ok">完了</span><div class="small muted">カード・POS・自動/権限ドア・警報と収監</div></div>
-    <div class="card"><div class="small muted">Phase 3</div><b>Mod最小機能</b><br><span class="tag ok">完了</span><div class="small muted">EVブロック、ICカードリーダー（Y48/56/64/71のみ）</div></div>
+    <div class="card"><div class="small muted">Phase 3</div><b>Mod最小機能</b><br><span class="tag ok">完了</span><div class="small muted">EVブロック（全17停・専用選択画面）、ICカードリーダー</div></div>
     <div class="card"><div class="small muted">Phase 4</div><b>B/D棟フル拡張＋都市リズム</b><br><span class="tag ok">実装済み</span> <span class="tag warn">実機確認待ち</span><div class="small muted">B棟1F〜15F、D棟地上3階・地下拡張、時間帯、業務</div></div>
   </div>
   <div class="card small">
@@ -141,7 +141,7 @@
     <text x="492" y="339" fill="#a58b52" font-size="10" text-anchor="middle">1F〜15F (Y64〜152)</text>
     <!-- B棟入口・EV -->
     <rect x="426" y="365" width="11" height="11" fill="#4fd1c5"/>
-    <text x="442" y="375" fill="#9ff0e6" font-size="10">EV (1F〜2Fのみ)</text>
+    <text x="442" y="375" fill="#9ff0e6" font-size="10">EV (全17停)</text>
     <circle cx="417" cy="336" r="4" fill="#63d68a"/>
     <text x="360" y="340" fill="#8fe8a9" font-size="9">1F表玄関</text>
     <!-- D棟 -->
@@ -236,7 +236,7 @@
     <div class="zone"><b>北側 X41..87, Z-31..-1</b>：厨房② <code>X41..51</code>（業務プレート 44,65,-22）／厨房③ <code>X53..63</code>／カフェ＆ベーカリー <code>X65..77</code>（受注 73,65,-27・配膳 70,65,-10）／倉庫 <code>X84..87, Z-20..-6</code>／北廊下 <code>Z-4..-1</code>／東通路 <code>X79..82</code></div>
     <div class="zone"><b>東側 X65..88, Z0..24</b>：東廊下 <code>X65..68</code>／売店・ドラッグストア <code>X70..87, Z1..10</code>／書店・雑貨 <code>X70..87, Z12..23</code></div>
     <div class="zone"><b>南側 X40..88, Z25..32</b>：南廊下 <code>Z25..26</code>（東廊下から壁Z=24の開口 X65..68 で接続）／配送・荷捌きセンター <code>X41..54, Z28..31</code>／売店バックヤード <code>X56..68</code>／書店倉庫・事務所 <code>X70..87</code></div>
-    <div class="zone"><b>階段室</b>：<code>X84..87, Z-31..-22</code>（西壁X=83の扉は奇数列の南踊り場 Z-23..-22）。</div>
+    <div class="zone"><b>階段室</b>：<code>X84..87, Z-31..-22</code>（西壁X=83の扉は奇数列の南踊り場 Z-23..-22）。各階の踊り場入口1マスを階段にして、登り終わりの1ブロックジャンプを解消。</div>
   </div>
 
   <div class="floor">
@@ -357,7 +357,7 @@
     <div class="feature">
       <h4>権限ゲート・自動ドア</h4>
       <div class="where">B棟1F中央ゲート・食堂ゲート・厨房扉／B棟2Fテスト客室／D棟保安扉</div>
-      <p>ICカードをメインハンドに持つと、rankに応じてゲートや鉄扉が開く。表玄関とコンビニ入口は誰でも通れる自動ドア。権限不足は低い音とメッセージ（40tickに1回）。</p>
+      <p>ICカードをメインハンドに持つと、rankに応じてゲートや鉄扉が開く（開閉音あり）。表玄関とコンビニ入口は誰でも通れる自動ドア。権限不足は低い音とメッセージ（40tickに1回）。</p>
     </div>
     <div class="feature">
       <h4>不法侵入 → 警報 → 収監 → 解除</h4>
@@ -367,7 +367,7 @@
     <div class="feature">
       <h4>エレベーター（Mod）</h4>
       <div class="where">B棟EVシャフト X43..46, Z21..24（全17停: Y48/56/64/71/78/85/92/98/104/110/116/122/128/134/140/146/152）</div>
-      <p><code>corp_campus:elevator_block</code> を右クリックすると行先選択メニューが出る。Step 4-5 でシャフトを 3F〜15F に伸ばし、<code>build_elevator</code> で全17停に停車ブロックを置く。3F以上のラベルは Mod 側の対応待ちで「Y=○○」と表示される。</p>
+      <p><code>corp_campus:elevator_block</code> を右クリックすると専用の行先選択画面（ボタン式）が開く。Step 4-5 でシャフトを 3F〜15F に伸ばし、<code>build_elevator</code> で全17停に停車ブロックを置く。階名は「5F (Y=92)」の形式で表示される。</p>
     </div>
     <div class="feature">
       <h4>ICカードリーダー（Mod）</h4>
@@ -377,7 +377,7 @@
     <div class="feature">
       <h4>看板・客室家具（Step 4-8）</h4>
       <div class="where">全主要ゾーンの壁看板98枚／ホテル代表客室5室（501・601・610・611・612）</div>
-      <p>看板は「[フロア] ゾーン名」「権限: ○○以上」の2行。代表客室にはTV（black_concrete＋枠）、社内端末（lectern）、メニュー看板（ルームサービス）を設置。<code>build_signs</code> と <code>build_room_furniture</code> で設置。</p>
+      <p>看板は「[フロア] ゾーン名」「権限: 宿泊者以上」などの2行（1行88px以内に短縮、文字欠けを修正）。代表客室にはTV（black_concrete＋枠）、社内端末（lectern）、メニュー看板（客室メニュー）を設置。<code>build_signs</code> と <code>build_room_furniture</code> で設置。鉄ドアは開閉時に <code>block.iron_door.open/close</code> の音が鳴る。</p>
     </div>
     <div class="feature">
       <h4>状態確認・カード発行</h4>
@@ -575,7 +575,7 @@
     <div class="card">
       <h3>調整候補・制限</h3>
       <ul class="small">
-        <li>EVは2F（Y71）まで。ホテル階へは階段室のみ。</li>
+        <li>EVは全17停（B2F〜15F）。ホテル階へはEVまたは階段室。</li>
         <li>B棟1F〜4Fは7ピッチ、5F〜15Fは6ピッチ。</li>
         <li>D棟1F北玄関は屋外（未建築）に面するため、現状はB棟から地上で直接行けない。</li>
         <li>非常事態（9）は警報・全点灯・メッセージのみ（防火シャッター等は未実装）。</li>

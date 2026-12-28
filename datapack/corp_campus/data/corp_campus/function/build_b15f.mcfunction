@@ -59,6 +59,7 @@ fill 83 153 -11 83 154 -10 minecraft:air
 fill 83 153 15 83 154 16 minecraft:air
 fill 84 152 -31 87 152 -22 minecraft:air
 fill 84 152 -23 87 152 -22 minecraft:light_gray_concrete
+fill 86 152 -23 87 152 -23 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 83 153 -23 83 155 -22 minecraft:air
 setblock 44 158 -22 minecraft:sea_lantern
 setblock 44 158 22 minecraft:sea_lantern

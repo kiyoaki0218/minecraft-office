@@ -61,15 +61,21 @@ def stairwell(c, fy, pitch, odd, mat):
     #   偶数階（北踊り場）→上りは南向き: X=86..87
     if odd:
         c.fill(84, fy, -23, 87, fy, -22, mat)
+        # 下の階から上がった直後の1段（踊り場と同じ高さ。1Fは下の階が無いので置かない）
+        if fy > 64:
+            c.fill(86, fy, -23, 87, fy, -23, STAIR_S)
         for i in range(pitch - 1):
             c.fill(84, fy + 1 + i, -24 - i, 85, fy + 1 + i, -24 - i, STAIR_N)
     else:
         if pitch == 7:
             c.fill(84, fy, -31, 87, fy, -30, mat)
+            # 下の階（奇数階）から上がった直後の1段（踊り場の入口マス z=-30）
+            c.fill(84, fy, -30, 85, fy, -30, STAIR_N)
             for i in range(6):
                 c.fill(86, fy + 1 + i, -29 + i, 87, fy + 1 + i, -29 + i, STAIR_S)
         else:
             c.fill(84, fy, -31, 87, fy, -29, mat)
+            c.fill(84, fy, -29, 85, fy, -29, STAIR_N)
             for i in range(5):
                 c.fill(86, fy + 1 + i, -28 + i, 87, fy + 1 + i, -28 + i, STAIR_S)
     # 西壁 X=83 の踊り場扉 (3高)

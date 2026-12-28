@@ -174,6 +174,7 @@ setblock 8 77 62 minecraft:sea_lantern
 fill 15 71 57 18 71 66 minecraft:air
 fill 15 77 57 18 77 66 minecraft:air
 fill 15 71 57 18 71 58 minecraft:polished_andesite
+fill 15 71 58 16 71 58 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
 fill 19 72 57 19 74 58 minecraft:air
 fill 17 72 59 18 72 59 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 17 73 60 18 73 60 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
@@ -250,6 +251,7 @@ setblock 8 84 49 minecraft:sea_lantern
 setblock 8 84 62 minecraft:sea_lantern
 fill 15 78 57 18 78 66 minecraft:air
 fill 15 78 65 18 78 66 minecraft:polished_andesite
+fill 17 78 65 18 78 65 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
 fill 19 79 65 19 81 66 minecraft:air
 
 tellraw @a [{"text":"[CorpCampus] ","color":"gold","bold":true},{"text":"Step 4-3 D棟 地上1F〜3F 総合防災センター (Y64/71/78) を生成しました。","color":"green"}]
